@@ -1,0 +1,22 @@
+# Large proprietary binaries and extracted ROM contents
+input/*.zip
+input/*.apk
+input/*.img
+input/*.bin
+input/*.tar*
+extracted/
+output/*.zip
+output/*.img
+*.img
+*.new.dat
+*.new.dat.br
+*.transfer.list
+*.patch.dat
+
+# Python / OS / IDE artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+Thumbs.db
+.DS_Store

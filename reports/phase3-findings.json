@@ -1,0 +1,98 @@
+[
+  {
+    "id": "SELINUX-001",
+    "component": "Active vendor_sepolicy.cil replaced with ASUS ROG 6D policy (38 vendor binaries unlabeled)",
+    "severity": "critical",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/selinux/vendor_sepolicy.cil:31-80",
+      "extracted/vendor/etc/selinux/selinux.zip",
+      "reports/sepolicy-findings.csv"
+    ],
+    "finding": "The porter backed up POCO M5's stock HyperOS /vendor/etc/selinux/ into /vendor/etc/selinux/selinux.zip and overwrote active vendor_sepolicy.cil with ASUS ROG Phone 6D Ultimate's vendor policy. This deleted 191 Xiaomi/MT6789 SELinux types, leaving 35 on-disk security.selinux types (38 executables in /vendor/bin and /vendor/bin/hw, including hal_dumpstate_impl_exec, touchfeature_exec, hal_micharge_default_exec, hal_misys_default_exec, mi_thermald_exec, and 9 IMS/VoLTE daemons) undefined. At runtime the kernel remaps them to 'unlabeled', causing them to execute inside 'u:r:init:s0' under permissive mode and fail to start under enforcing mode.",
+    "proposed_fix": "Append patches/sepolicy/poco_m5_restored_vendor_types.cil (191 types / 1,736 CIL statements extracted verbatim from selinux.zip) and patches/sepolicy/vendor_file_contexts.patch so all 38 vendor binaries regain valid labels and domain transitions.",
+    "validation": "Offline CIL symbol closure & xattr check verifying 0 undefined on-disk security.selinux types across all 9,123 inodes.",
+    "runtime_validation_required": true,
+    "limitations": "Runtime secilc compilation in init and absence of secondary runtime AVC denials require physical device dmesg verification before switching to enforcing."
+  },
+  {
+    "id": "SELINUX-002",
+    "component": "Vibrator HAL sysfs labeling conflict ('Haptics: Pass, permissive')",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/selinux/vendor_file_contexts",
+      "extracted/vendor/etc/selinux/selinux.zip:vendor_sepolicy.cil",
+      "patches/sepolicy/vendor_file_contexts.patch"
+    ],
+    "finding": "Active ASUS vendor_file_contexts relabels '/sys/class/leds/vibrator(/.*)?' to 'u:object_r:awinic_sysfs:s0' (for ROG 6D's Awinic RichTap driver) and drops POCO M5's 5 '(genfscon sysfs .../leds/vibrator (u object_r sysfs_vibrator ...))' rules. POCO M5's '/vendor/bin/hw/android.hardware.vibrator-service.mediatek' (hal_vibrator_default) is only granted access to 'sysfs_vibrator', explaining why Haptics only works when SELinux is permissive.",
+    "proposed_fix": "Apply patches/sepolicy/vendor_file_contexts.patch (disabling the ASUS awinic_sysfs override on /sys/class/leds/vibrator) and restore POCO M5's 5 sysfs_vibrator genfscon rules in poco_m5_restored_vendor_types.cil.",
+    "validation": "Static CIL + file_contexts check confirming /sys/.../leds/vibrator resolves to sysfs_vibrator and hal_vibrator has read/write/open permissions on sysfs_vibrator.",
+    "runtime_validation_required": true,
+    "limitations": "Confirming zero AVC denials on vibrator sysfs nodes requires physical device audit logs."
+  },
+  {
+    "id": "SELINUX-003",
+    "component": "Global permissive SELinux (vendor_boot cmdline + typepermissive init_31_0)",
+    "severity": "high",
+    "status": "BLOCKED",
+    "evidence": [
+      "reports/boot-image-audit.json:45",
+      "extracted/vendor/etc/selinux/vendor_sepolicy.cil",
+      "reports/phase3-summary.json:19-23"
+    ],
+    "finding": "vendor_boot.img cmdline forces 'androidboot.selinux=permissive', active vendor_sepolicy.cil declares '(typepermissive init_31_0)', and precompiled_sepolicy is absent (forcing boot-time secilc compilation against plat_sepolicy_vers 31.0). While SELINUX-001 and SELINUX-002 resolve the static domain/xattr blockers, runtime cross-OEM denials (ASUS Android 14 system vs Xiaomi MT6789 vendor) cannot be enumerated without live hardware audit logs.",
+    "proposed_fix": "Apply source-backed domain/context restorations first while retaining permissive mode for initial physical test boot; collect live 'avc: denied' logs on hardware before building an enforcing candidate.",
+    "validation": "Static CIL symbol & domain transition audit (reports/sepolicy-findings.csv).",
+    "runtime_validation_required": true,
+    "limitations": "Enforcing mode cannot be safely certified or forced offline without risking a bootloop on unobserved ioctl/binder/sysfs denials."
+  },
+  {
+    "id": "PRIVAPP-001",
+    "component": "Privileged permission allowlists (ro.control_privapp_permissions=enforce) & X.509 platform certs",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "reports/privapp-permissions.csv",
+      "extracted/vendor/build.prop:152,701"
+    ],
+    "finding": "Across all 322 bundled APKs (202 priv-app or sharedUserId packages; 326 framework-defined privileged permissions), 0 priv-app packages have missing privapp-permissions XML entries. All 70 android.uid.system APKs, 10 android.uid.phone APKs, and 2 android.uid.systemui APKs share a single consistent ASUS AI2203 release X.509 certificate (SHA-256 prefix f63e66425633e0bc) with zero test-keys.",
+    "proposed_fix": "Preserve ro.control_privapp_permissions=enforce and do not re-sign individual android.uid.system APKs (such as Settings.apk) with mismatched keys without re-signing the entire sharedUserId group.",
+    "validation": "Automated AXML manifest + PKCS#7 X.509 certificate audit in tools/audit/audit_phase3_security.py.",
+    "runtime_validation_required": false,
+    "limitations": "APEX-internal APKs mounted at runtime were not unpacked in static ext4 scan."
+  },
+  {
+    "id": "APPSEC-001",
+    "component": "Bundled third-party port APKs (TranssionCamera & Via Browser)",
+    "severity": "medium",
+    "status": "PASS",
+    "evidence": [
+      "reports/apk-manifest-inventory.json",
+      "reports/phase3-summary.json:1311-1373"
+    ],
+    "finding": "TranssionCamera (/system_ext/app/TranssionCamera/TranssionCamera.apk, com.transsion.camera v12.0.01.001, targetSdk 33, signed by InfinixMobility) and Via Browser (/product/app/AsusBrowser/AsusBrowser.apk, mark.via.gp v7.3.3, targetSdk 36, signed by Various Tu) are both installed in unprivileged 'app/' directories without sharedUserId. TranssionCamera requests 2 privileged permissions (silently not granted in app/) and exposes 20 exported components without explicit permission attributes.",
+    "proposed_fix": "Keep both apps in unprivileged 'app/' (never move third-party signed APKs into priv-app/). Audit TranssionCamera's exported components in Phase 5 for intent exposure.",
+    "validation": "Static APK placement, sharedUserId, and signature check.",
+    "runtime_validation_required": true,
+    "limitations": "Whether TranssionCamera loses optional features without those 2 privileged permissions requires runtime camera testing."
+  },
+  {
+    "id": "ROOTSEC-001",
+    "component": "KernelSU LKM + /force_debuggable & /adb_debug.prop in boot.img",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/boot/ramdisk/init",
+      "extracted/boot/ramdisk/kernelsu.ko",
+      "extracted/boot/ramdisk/force_debuggable",
+      "extracted/boot/ramdisk/adb_debug.prop:1-3",
+      "extracted/vendor/build.prop:170,692,703"
+    ],
+    "finding": "boot.img embeds ksuinit + kernelsu.ko (g1a879d6a866f, vermagic 5.10.252-dirty) alongside /force_debuggable and /adb_debug.prop (ro.debuggable=1, ro.force.debuggable=1, ro.adb.secure=0). Setting ro.adb.secure=0 disables RSA host-key authorization prompts for USB debugging whenever adbd runs, while vendor/build.prop:170,692 and vendor/odm/etc/build.prop:30 force persist.sys.usb.config=none (explaining why USB ADB did not start by default without an external module/toggle) and vendor/build.prop:703 spoofs ro.boot.verifiedbootstate=green.",
+    "proposed_fix": "Document root/debug exposure clearly; in Phase 6 review removing ro.adb.secure=0 (so ADB requires host RSA confirmation) while fixing default USB gadget config cleanly without duplicate external modules.",
+    "validation": "Static boot ramdisk & USB property audit.",
+    "runtime_validation_required": true,
+    "limitations": "First-stage init evaluation order of /force_debuggable against actual bootloader verifiedbootstate requires hardware verification."
+  }
+]

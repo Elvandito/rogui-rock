@@ -1,0 +1,384 @@
+{
+  "boot_img": {
+    "header_version": 4,
+    "header_size": 1584,
+    "page_size": 4096,
+    "kernel_size": 19553919,
+    "ramdisk_size": 1863796,
+    "boot_signature_size": 4096,
+    "os_version": "12.0.0",
+    "os_patch_level": "2023-11",
+    "cmdline": ""
+  },
+  "kernel_banners": [
+    "Linux version 5.10.198-android12-9-00085-g226a9632f13d-ab11136126 (build-user@build-host) (Android (7284624, based on r416183b) clang version 12.0.5 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), LLD 12.0.5 (/buildbot/src/android/llvm-toolchain/out/llvm-project/lld c935d99d7cf2016289302412d708641d52d2f7ee)) #1 SMP PREEMPT Wed Nov 22 14:16:37 UTC 2023"
+  ],
+  "kernel_ksu_indicators": [
+    "4checksum",
+    "Checksum",
+    "__skb_checksum_complete",
+    "checksum",
+    "checksum.",
+    "checksumming",
+    "chksum",
+    "chksum_offset",
+    "compress_chksum",
+    "hksu",
+    "hksum",
+    "hksum16",
+    "hksum32",
+    "inode_checksum",
+    "journal_checksum",
+    "ksum",
+    "nf_conntrack_checksum",
+    "nojournal_checksum",
+    "rx-checksum",
+    "sb_checksum",
+    "skb_checksum",
+    "skb_checksum_help",
+    "tx-checksum-fcoe-crc",
+    "tx-checksum-ip-generic",
+    "tx-checksum-ipv4",
+    "tx-checksum-ipv6",
+    "tx-checksum-sctp",
+    "utbl_chksum"
+  ],
+  "vendor_boot_img": {
+    "header_version": 4,
+    "header_size": 2128,
+    "page_size": 4096,
+    "kernel_addr": "0x40000000",
+    "ramdisk_addr": "0x66f00000",
+    "tags_addr": "0x47c80000",
+    "dtb_addr": "0x47c80000",
+    "vendor_ramdisk_size": 50595398,
+    "dtb_size": 197217,
+    "board_name": "",
+    "cmdline": "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive",
+    "bootconfig_size": 0,
+    "bootconfig": "",
+    "vendor_ramdisk_table": [
+      {
+        "index": 0,
+        "ramdisk_size": 50595398,
+        "ramdisk_offset": 0,
+        "ramdisk_type": 1,
+        "ramdisk_name": "",
+        "board_id_nonzero": []
+      }
+    ],
+    "first_stage_avb_keys": []
+  },
+  "kernel_module_vermagics": {
+    "5.10.101-perf-android12-9-00866-g9f4696fdbc7e SMP preempt mod_unload modversions aarch64": {
+      "count": 193,
+      "sample_files": [
+        "[vendor_ramdisk]/lib/modules/8250_mtk.ko",
+        "[vendor_ramdisk]/lib/modules/adapter_class.ko",
+        "[vendor_ramdisk]/lib/modules/aee_aed.ko",
+        "[vendor_ramdisk]/lib/modules/aee_hangdet.ko",
+        "[vendor_ramdisk]/lib/modules/aee_rs.ko"
+      ]
+    },
+    "5.10.168-perf-android12-9-gfcae2acd95a4 SMP preempt mod_unload modversions aarch64": {
+      "count": 2,
+      "sample_files": [
+        "[vendor_ramdisk]/lib/modules/flashlight.ko",
+        "[vendor_ramdisk]/lib/modules/flashlights-led191.ko"
+      ]
+    },
+    "5.10.198-perf-android12-9-g43b551a11afc SMP preempt mod_unload modversions aarch64": {
+      "count": 191,
+      "sample_files": [
+        "/vendor/lib/modules/zsmalloc.ko",
+        "/vendor/lib/modules/zram.ko",
+        "/vendor/lib/modules/xiaomi.ko",
+        "/vendor/lib/modules/wmt_drv.ko",
+        "/vendor/lib/modules/wmt_chrdev_wifi.ko"
+      ]
+    },
+    "5.10.168-perf-android12-9-g88973d306918 SMP preempt mod_unload modversions aarch64": {
+      "count": 7,
+      "sample_files": [
+        "/vendor/lib/modules/millet_sig.ko",
+        "/vendor/lib/modules/millet_pkg.ko",
+        "/vendor/lib/modules/millet_oem_cgroup.ko",
+        "/vendor/lib/modules/millet_hs.ko",
+        "/vendor/lib/modules/millet_core.ko"
+      ]
+    }
+  },
+  "avb": {
+    "boot.img": {
+      "has_avb_footer": true,
+      "footer_version": "1.0",
+      "image_size": 67108864,
+      "original_image_size": 21430272,
+      "vbmeta_offset": 21430272,
+      "vbmeta_size": 1600,
+      "vbmeta": {
+        "valid": true,
+        "total_bytes": 1600,
+        "libavb_version": "1.0",
+        "algorithm_type": 1,
+        "pubkey_bytes": 520,
+        "rollback_index": 0,
+        "flags": 0,
+        "flags_hex": "0x0",
+        "verification_disabled": false,
+        "hashtree_disabled": false,
+        "release_string": "avbtool 1.2.0",
+        "descriptors": [
+          {
+            "type": "hash",
+            "partition_name": "boot",
+            "image_size": 20942848,
+            "hash_algorithm": "sha256",
+            "flags": 0
+          },
+          {
+            "type": "property",
+            "key": "com.android.build.boot.fingerprint",
+            "value": "alps/mihal/mihal:12/TP1A.220624.014/V816.0.12.0.ULUMIXM:user/release-keys"
+          },
+          {
+            "type": "property",
+            "key": "com.android.build.boot.os_version",
+            "value": "12"
+          },
+          {
+            "type": "property",
+            "key": "com.android.build.boot.security_patch",
+            "value": "2024-10-01"
+          }
+        ]
+      }
+    },
+    "vendor_boot.img": {
+      "has_avb_footer": true,
+      "footer_version": "1.0",
+      "image_size": 67108864,
+      "original_image_size": 50806784,
+      "vbmeta_offset": 50806784,
+      "vbmeta_size": 640,
+      "vbmeta": {
+        "valid": true,
+        "total_bytes": 640,
+        "libavb_version": "1.0",
+        "algorithm_type": 0,
+        "pubkey_bytes": 0,
+        "rollback_index": 0,
+        "flags": 0,
+        "flags_hex": "0x0",
+        "verification_disabled": false,
+        "hashtree_disabled": false,
+        "release_string": "avbtool 1.2.0",
+        "descriptors": [
+          {
+            "type": "hash",
+            "partition_name": "vendor_boot",
+            "image_size": 50806784,
+            "hash_algorithm": "sha256",
+            "flags": 0
+          },
+          {
+            "type": "property",
+            "key": "com.android.build.vendor_boot.fingerprint",
+            "value": "POCO/twrp_rock/rock:99.87.36/SP2A.220405.004/runner09250312:eng/test-keys"
+          }
+        ]
+      }
+    },
+    "vbmeta.img": {
+      "valid": true,
+      "total_bytes": 8388608,
+      "libavb_version": "1.0",
+      "algorithm_type": 1,
+      "pubkey_bytes": 520,
+      "rollback_index": 0,
+      "flags": 3,
+      "flags_hex": "0x3",
+      "verification_disabled": true,
+      "hashtree_disabled": true,
+      "release_string": "avbtool 1.2.0",
+      "descriptors": [
+        {
+          "type": "chain_partition",
+          "partition_name": "vbmeta_system",
+          "rollback_index_location": 2,
+          "public_key_bytes": 520
+        },
+        {
+          "type": "chain_partition",
+          "partition_name": "vbmeta_vendor",
+          "rollback_index_location": 4,
+          "public_key_bytes": 520
+        },
+        {
+          "type": "chain_partition",
+          "partition_name": "boot",
+          "rollback_index_location": 3,
+          "public_key_bytes": 520
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.vendor_boot.fingerprint",
+          "value": "alps/mihal/mihal:12/SP1A.210812.016/FACTORY-ROCK-0817:userdebug/test-keys"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.dtbo.fingerprint",
+          "value": "Redmi/rock/rock:12/SP1A.210812.016/FACTORY-ROCK-0817:userdebug/test-keys"
+        },
+        {
+          "type": "hash",
+          "partition_name": "dtbo",
+          "image_size": 68816,
+          "hash_algorithm": "sha256",
+          "flags": 0
+        },
+        {
+          "type": "hash",
+          "partition_name": "vendor_boot",
+          "image_size": 21606400,
+          "hash_algorithm": "sha256",
+          "flags": 0
+        }
+      ]
+    },
+    "vbmeta_system.img": {
+      "valid": true,
+      "total_bytes": 8388608,
+      "libavb_version": "1.0",
+      "algorithm_type": 1,
+      "pubkey_bytes": 520,
+      "rollback_index": 0,
+      "flags": 0,
+      "flags_hex": "0x0",
+      "verification_disabled": false,
+      "hashtree_disabled": false,
+      "release_string": "avbtool 1.2.0",
+      "descriptors": [
+        {
+          "type": "property",
+          "key": "com.android.build.system.os_version",
+          "value": "14"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.system.fingerprint",
+          "value": "Android/missi_phone_global_ext4/missi:14/UP1A.231005.007/V816.0.12.0.ULUMIXM:user/release-keys"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.system.security_patch",
+          "value": "2024-10-01"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.product.os_version",
+          "value": "14"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.product.fingerprint",
+          "value": "Xiaomi/miproduct_rock_global/missi:14/UP1A.231005.007/V816.0.12.0.ULUMIXM:user/release-keys"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.product.security_patch",
+          "value": "2024-10-01"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.system_ext.os_version",
+          "value": "14"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.system_ext.fingerprint",
+          "value": "Android/missi_phone_global_ext4/missi:14/UP1A.231005.007/V816.0.12.0.ULUMIXM:user/release-keys"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.system_ext.security_patch",
+          "value": "2024-10-01"
+        },
+        {
+          "type": "hashtree",
+          "partition_name": "product",
+          "image_size": 4855414784,
+          "hash_algorithm": "sha256",
+          "flags": 0
+        },
+        {
+          "type": "hashtree",
+          "partition_name": "system",
+          "image_size": 1384751104,
+          "hash_algorithm": "sha256",
+          "flags": 0
+        },
+        {
+          "type": "hashtree",
+          "partition_name": "system_ext",
+          "image_size": 1137946624,
+          "hash_algorithm": "sha256",
+          "flags": 0
+        }
+      ]
+    },
+    "vbmeta_vendor.img": {
+      "valid": true,
+      "total_bytes": 8388608,
+      "libavb_version": "1.0",
+      "algorithm_type": 1,
+      "pubkey_bytes": 520,
+      "rollback_index": 0,
+      "flags": 0,
+      "flags_hex": "0x0",
+      "verification_disabled": false,
+      "hashtree_disabled": false,
+      "release_string": "avbtool 1.2.0",
+      "descriptors": [
+        {
+          "type": "property",
+          "key": "com.android.build.vendor.fingerprint",
+          "value": "alps/mihal/mihal:12/TP1A.220624.014/V816.0.12.0.ULUMIXM:user/release-keys"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.vendor.os_version",
+          "value": "12"
+        },
+        {
+          "type": "property",
+          "key": "com.android.build.vendor.security_patch",
+          "value": "2024-10-01"
+        },
+        {
+          "type": "hashtree",
+          "partition_name": "vendor",
+          "image_size": 1046204416,
+          "hash_algorithm": "sha256",
+          "flags": 0
+        }
+      ]
+    },
+    "system.img": {
+      "has_avb_footer": false,
+      "image_size": 4103729152
+    },
+    "system_ext.img": {
+      "has_avb_footer": false,
+      "image_size": 1299677184
+    },
+    "product.img": {
+      "has_avb_footer": false,
+      "image_size": 2071371776
+    },
+    "vendor.img": {
+      "has_avb_footer": false,
+      "image_size": 1091858432
+    }
+  }
+}

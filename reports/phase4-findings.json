@@ -1,0 +1,82 @@
+[
+  {
+    "id": "VOLTE-001",
+    "component": "IMS / VoLTE / VoWiFi stack (IMPLEMENTATION_PRESENT_UNVERIFIED)",
+    "severity": "medium",
+    "status": "UNKNOWN",
+    "evidence": [
+      "extracted/vendor/build.prop:120-127",
+      "reports/phase4-summary.json:571-589,843-991,1601-1625",
+      "reports/sepolicy-findings.csv"
+    ],
+    "finding": "VoLTE classification: IMPLEMENTATION_PRESENT_UNVERIFIED. /system_ext/priv-app/ImsService/ImsService.apk (com.mediatek.ims, android.uid.phone) includes HIDL vendor.mediatek.hardware.mtkradioex@3.0 bindings matching vendor's IMtkRadioEx@3.0 (imsSlot1/imsSlot2) and IRadio@1.6 (imsAospSlot1/imsAospSlot2), alongside all 9 vendor IMS/VoWiFi daemons (volte_ua, volte_stack, volte_imcb, volte_imsm_93, volte_md_status, wfca, epdg_wod, xcap, bip). However, all 9 vendor IMS daemons had undefined SELinux xattrs in active ASUS vendor_sepolicy.cil (restored in patches/sepolicy/poco_m5_restored_vendor_types.cil), and cross-generation mssi (Android 14 u0 ImsService vs s0 vendor RIL/modem) cannot be certified statically.",
+    "proposed_fix": "Apply patches/sepolicy/poco_m5_restored_vendor_types.cil so all 9 IMS daemons transition into their proper SELinux domains instead of u:r:init:s0; do not claim VoLTE works without live carrier testing.",
+    "validation": "Static VINTF interface + APK binding + SELinux transition audit.",
+    "runtime_validation_required": true,
+    "limitations": "Modem MBN carrier provisioning, IMS SIP registration, and voice/SMS-over-IMS call paths require live carrier SIM testing."
+  },
+  {
+    "id": "DT2W-001",
+    "component": "Double-Tap to Wake (ASUS framework vs Xiaomi TouchFeature HAL)",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/init/vendor.xiaomi.hardware.touchfeature@1.0-service.rc:6-15",
+      "extracted/system/system/etc/permissions/asus.hardware.touchgesture.double_tap.xml",
+      "reports/phase4-summary.json:2263-2267"
+    ],
+    "finding": "POCO M5 implements DT2W via kernel module nt36672c.ko exposing /dev/xiaomi-touch to vendor.xiaomi.hardware.touchfeature@1.0-service (ITouchFeature mode 14), whereas ASUS ROG system settings lack a Xiaomi TouchFeature client (explaining why an external DT2W fix module is required). Additionally, touchfeature-hal-1-0 had undefined xattr touchfeature_exec in active ASUS sepolicy (fixed in patches/sepolicy/). The separate DT2W module archive is not yet present in input/.",
+    "proposed_fix": "Restore touchfeature SELinux domain via patches/sepolicy/, and inspect the maintainer's DT2W module once downloaded in Phase 6 to ensure no wakelock or duplicate trigger issues.",
+    "validation": "Static kernel module, device-node, init service, and SELinux domain check.",
+    "runtime_validation_required": true,
+    "limitations": "Touch controller suspend state and power consumption during DT2W require physical hardware measurement."
+  },
+  {
+    "id": "FP-001",
+    "component": "Side-mounted capacitive fingerprint vs ASUS under-display FOD permission XML",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/etc/permissions/asus.hardware.fingerprint_on_display.xml",
+      "extracted/vendor/build.prop:669,708-711",
+      "reports/phase4-summary.json:2268-2284"
+    ],
+    "finding": "POCO M5 has a side-mounted capacitive FPC/Goodix fingerprint sensor (ro.hardware.fp.sideCap=true, persist.vendor.fingerprint.type=side), but /system/etc/permissions/asus.hardware.fingerprint_on_display.xml declares an optical under-display FOD sensor to ASUS Settings/SystemUI.",
+    "proposed_fix": "In Phase 5, verify ASUS Settings/SystemUI consumers of asus.hardware.fingerprint_on_display before gating/removing that XML so SystemUI does not render an on-screen FOD icon for a side-mounted sensor.",
+    "validation": "Static permission XML and SystemUI/Settings bytecode reference check.",
+    "runtime_validation_required": true,
+    "limitations": "Biometric enrollment and lockscreen UI rendering require physical fingerprint testing."
+  },
+  {
+    "id": "CAM-001",
+    "component": "Camera props, Google Lens OEM camera target, and TranssionCamera integration",
+    "severity": "low",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/build.prop:223-250",
+      "extracted/product/etc/build.prop:42",
+      "reports/phase4-summary.json:65-85"
+    ],
+    "finding": "The ROM bundles TranssionCamera (/system_ext/app/TranssionCamera/TranssionCamera.apk, com.transsion.camera v12.0.01.001) over POCO M5's 32-bit camerahalserver + MT6789 3A libraries, while product/etc/build.prop:42 sets ro.com.google.lens.oem_camera_package=com.asus.camera (absent) and system/build.prop:223-250 retains 28 ASUS 6-lens vendor.camera.* properties.",
+    "proposed_fix": "Preserve working camera HAL untouched; in Phase 5 review updating ro.com.google.lens.oem_camera_package to com.transsion.camera and auditing TranssionCamera's manifest/permissions.",
+    "validation": "Static package-name cross-reference check.",
+    "runtime_validation_required": true,
+    "limitations": "Actual photo/video/EIS capture across POCO M5 main/macro/depth/front sensors cannot be tested offline."
+  },
+  {
+    "id": "NFC-001",
+    "component": "NFC SKU gating (stone_p only) and world-writable /dev/nq-nci permissions",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/init/init.rock.nfc.rc:1-8",
+      "extracted/vendor/odm/etc/init/stone_p/android.hardware.nfc@1.2-service.rc:1",
+      "extracted/vendor/odm/etc/permissions/sku_stone_p/android.hardware.nfc.xml"
+    ],
+    "finding": "NFC HAL and feature declarations are properly gated to SKU stone_p (POCO M5 NFC regional variant), so non-NFC rock/rock_p units do not expose broken NFC toggles. However, /vendor/etc/init/init.rock.nfc.rc sets 'chmod 0777 /dev/nq-nci' and 'mkdir /data/vendor/nfc 0777 nfc nfc', making the NFC controller character device world-writable.",
+    "proposed_fix": "Tighten /dev/nq-nci to 0660 (owned by nfc:nfc) and /data/vendor/nfc to 0770 in patches/init/ without altering the stone_p SKU gating.",
+    "validation": "Static init.rc permission check confirming zero 0777 character device nodes.",
+    "runtime_validation_required": true,
+    "limitations": "Requires physical stone_p NFC device to confirm NfcNci runs solely as uid/gid nfc."
+  }
+]

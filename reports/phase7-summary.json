@@ -1,0 +1,224 @@
+{
+  "tuning_property_keys_audited": 144,
+  "conflicting_tuning_keys": [
+    {
+      "category": "art_dexopt",
+      "key": "pm.dexopt.boot-after-ota",
+      "values": "extract | verify",
+      "conflict": "YES",
+      "occurrences": 2,
+      "sources": "/system/build.prop:269=verify; [vendor_ramdisk]/prop.default:97=extract",
+      "finding": "Conflicting values across partitions/blocks: ['extract', 'verify']",
+      "recommended_action": "RESOLVE_CONFLICT",
+      "regression_risk": "medium"
+    },
+    {
+      "category": "art_dexopt",
+      "key": "pm.dexopt.first-boot",
+      "values": "extract | verify",
+      "conflict": "YES",
+      "occurrences": 2,
+      "sources": "/system/build.prop:268=verify; [vendor_ramdisk]/prop.default:96=extract",
+      "finding": "Conflicting values across partitions/blocks: ['extract', 'verify']",
+      "recommended_action": "RESOLVE_CONFLICT",
+      "regression_risk": "medium"
+    },
+    {
+      "category": "scheduler_boost",
+      "key": "ro.iorapd.enable",
+      "values": "false | true",
+      "conflict": "YES",
+      "occurrences": 2,
+      "sources": "/system/build.prop:207=false; [vendor_ramdisk]/prop.default:115=true",
+      "finding": "Conflicting values across partitions/blocks: ['false', 'true']",
+      "recommended_action": "RESOLVE_CONFLICT",
+      "regression_risk": "medium"
+    },
+    {
+      "category": "display_surfaceflinger",
+      "key": "ro.surface_flinger.enable_frame_rate_override",
+      "values": "0 | false",
+      "conflict": "YES",
+      "occurrences": 2,
+      "sources": "/product/etc/build.prop:58=0; /vendor/build.prop:634=false",
+      "finding": "Conflicting values across partitions/blocks: ['0', 'false']",
+      "recommended_action": "RESOLVE_CONFLICT",
+      "regression_risk": "medium"
+    },
+    {
+      "category": "display_surfaceflinger",
+      "key": "ro.surface_flinger.set_idle_timer_ms",
+      "values": "1500 | 3000",
+      "conflict": "YES",
+      "occurrences": 2,
+      "sources": "/product/etc/build.prop:55=1500; /vendor/build.prop:678=3000",
+      "finding": "Conflicting values across partitions/blocks: ['1500', '3000']",
+      "recommended_action": "RESOLVE_CONFLICT",
+      "regression_risk": "medium"
+    },
+    {
+      "category": "display_surfaceflinger",
+      "key": "ro.surface_flinger.set_touch_timer_ms",
+      "values": "1500 | 3000",
+      "conflict": "YES",
+      "occurrences": 2,
+      "sources": "/product/etc/build.prop:56=1500; /vendor/build.prop:677=3000",
+      "finding": "Conflicting values across partitions/blocks: ['1500', '3000']",
+      "recommended_action": "RESOLVE_CONFLICT",
+      "regression_risk": "medium"
+    }
+  ],
+  "disable_thermal_init_references": [],
+  "init_tuning_writes_count": 37,
+  "init_tuning_writes_sample": [
+    {
+      "source": "system/system/etc/init/hw/init.rc:195",
+      "statement": "write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 1"
+    },
+    {
+      "source": "system/system/etc/init/hw/init.rc:196",
+      "statement": "write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1"
+    },
+    {
+      "source": "system/system/etc/init/hw/init.rc:1094",
+      "statement": "write /proc/sys/vm/dirty_expire_centisecs 200"
+    },
+    {
+      "source": "system/system/etc/init/hw/init.rc:1095",
+      "statement": "write /proc/sys/vm/dirty_background_ratio  5"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:3",
+      "statement": "write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 2000000"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:4",
+      "statement": "write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 2200000"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:8",
+      "statement": "write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:9",
+      "statement": "write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:14",
+      "statement": "write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor sugov_ext"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:15",
+      "statement": "write /sys/devices/system/cpu/cpufreq/policy6/scaling_governor sugov_ext"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:19",
+      "statement": "write /dev/cpuctl/system/cpu.uclamp.min 100"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:20",
+      "statement": "write /dev/cpuctl/system/cpu.uclamp.latency_sensitive 1"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:21",
+      "statement": "write /dev/cpuctl/system-background/cpu.uclamp.min 100"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:22",
+      "statement": "write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 1"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:23",
+      "statement": "write /dev/cpuctl/foreground/cpu.uclamp.min 100"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:24",
+      "statement": "write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:25",
+      "statement": "write /dev/cpuctl/top-app/cpu.uclamp.min 100"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:26",
+      "statement": "write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:27",
+      "statement": "write /dev/cpuctl/background/cpu.uclamp.min 100"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:28",
+      "statement": "write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 1"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:34",
+      "statement": "write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:35",
+      "statement": "write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:37",
+      "statement": "write /dev/cpuctl/system/cpu.uclamp.min 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:38",
+      "statement": "write /dev/cpuctl/system/cpu.uclamp.latency_sensitive 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:39",
+      "statement": "write /dev/cpuctl/system-background/cpu.uclamp.min 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:40",
+      "statement": "write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:41",
+      "statement": "write /dev/cpuctl/foreground/cpu.uclamp.min 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:42",
+      "statement": "write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:43",
+      "statement": "write /dev/cpuctl/top-app/cpu.uclamp.min 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:44",
+      "statement": "write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:45",
+      "statement": "write /dev/cpuctl/background/cpu.uclamp.min 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.cgroup.rc:46",
+      "statement": "write /dev/cpuctl/background/cpu.uclamp.latency_sensitive 0"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.mt6789.rc:206",
+      "statement": "write /sys/block/zram0/comp_algorithm lz4"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.mt6789.rc:208",
+      "statement": "write /proc/sys/vm/swappiness 100"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.mt6789.rc:766",
+      "statement": "write /proc/sys/vm/dirty_writeback_centisecs 300"
+    },
+    {
+      "source": "vendor/etc/init/hw/init.mt6789.rc:1167",
+      "statement": "write /sys/devices/platform/charger/fast_chg_indicator ${persist.vendor.mediatek.fast_charging.support}"
+    },
+    {
+      "source": "vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-init.rc:716",
+      "statement": "write /proc/sys/vm/swappiness ${vendor.sys.vm.swappiness}"
+    }
+  ],
+  "zram_fstab": "/dev/block/zram0 none swap defaults zramsize=55%"
+}

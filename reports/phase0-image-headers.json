@@ -1,0 +1,49 @@
+{
+  "boot.img": {
+    "magic": "ANDROID!",
+    "header_version": 4,
+    "header_size": 1584,
+    "kernel_size": 19553919,
+    "ramdisk_size": 1863796,
+    "signature_size": 4096,
+    "os_version": "12.0.0",
+    "os_patch_level": "2023-11",
+    "cmdline": ""
+  },
+  "vendor_boot.img": {
+    "magic": "VNDRBOOT",
+    "header_version": 4,
+    "header_size": 2128,
+    "page_size": 4096,
+    "kernel_addr": "0x40000000",
+    "ramdisk_addr": "0x66f00000",
+    "vendor_ramdisk_size": 50595398,
+    "dtb_size": 197217,
+    "board_name": "",
+    "cmdline": "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive"
+  },
+  "vbmeta.img": {
+    "magic": "AVB0",
+    "libavb_version": "1.0",
+    "algorithm_type": 1,
+    "flags": 3,
+    "flags_hex": "0x3",
+    "release_string": "avbtool 1.2.0"
+  },
+  "vbmeta_system.img": {
+    "magic": "AVB0",
+    "libavb_version": "1.0",
+    "algorithm_type": 1,
+    "flags": 0,
+    "flags_hex": "0x0",
+    "release_string": "avbtool 1.2.0"
+  },
+  "vbmeta_vendor.img": {
+    "magic": "AVB0",
+    "libavb_version": "1.0",
+    "algorithm_type": 1,
+    "flags": 0,
+    "flags_hex": "0x0",
+    "release_string": "avbtool 1.2.0"
+  }
+}

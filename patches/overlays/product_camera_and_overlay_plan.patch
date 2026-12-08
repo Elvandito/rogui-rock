@@ -1,0 +1,10 @@
+--- a/product/etc/build.prop
++++ b/product/etc/build.prop
+@@ -39,7 +39,7 @@
+ asus.app-prebuilt.xrom=false
+ ro.com.google.clientidbase=android-asus
+ ro.com.google.clientidbase.ms=android-asus
+-ro.com.google.lens.oem_camera_package=com.asus.camera
++ro.com.google.lens.oem_camera_package=com.transsion.camera
+ ro.com.google.ime.config_file=/product/etc/gboardconfig-normal-screen.rc
+ ro.setupwizard.rotation_locked=true

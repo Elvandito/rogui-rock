@@ -1,0 +1,35 @@
+--- a/system/etc/permissions/asus.hardware.fingerprint_on_display.xml
++++ b/system/etc/permissions/asus.hardware.fingerprint_on_display.xml
+@@ -1,4 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <permissions>
+-    <feature name="asus.hardware.fingerprint_on_display" />
++    <!-- Disabled on POCO M5 (rock): hardware uses side-mounted capacitive FPC/Goodix sensor (ro.hardware.fp.sideCap=true) -->
++    <unavailable-feature name="asus.hardware.fingerprint_on_display" />
+ </permissions>
+--- a/system/build.prop
++++ b/system/build.prop
+@@ -46,18 +46,18 @@
+ ro.build.host=android-RS720-E10-RS12E
+ ro.build.tags=release-keys
+ ro.build.flavor=sys_mssi_64_ww_armv82-user
+-[buildinfo.sh] ASUS_BUILD_PROJECT=AI2203
+-[buildinfo.sh] BUILD_DISPLAY_ID=UP1A.231005.007.WW_Phone-34.0804.1204.107 release-keys
+-[buildinfo.sh] BUILD_NUMBER=34.0804.1204.107
+-[buildinfo.sh] ASUS_TARGET_PRODUCT=
+-[buildinfo.sh] ASUS_PROJECT_VERSION=34.0804.1204.107
+-[buildinfo.sh] TARGET_SKU=WW
+-[buildinfo.sh] ASUS_FOTA_VERSION=WW_AI2203-WW_user_34.0804.1204.107-user-20250304
++# [buildinfo.sh] ASUS_BUILD_PROJECT=AI2203
++# [buildinfo.sh] BUILD_DISPLAY_ID=UP1A.231005.007.WW_Phone-34.0804.1204.107 release-keys
++# [buildinfo.sh] BUILD_NUMBER=34.0804.1204.107
++# [buildinfo.sh] ASUS_TARGET_PRODUCT=
++# [buildinfo.sh] ASUS_PROJECT_VERSION=34.0804.1204.107
++# [buildinfo.sh] TARGET_SKU=WW
++# [buildinfo.sh] ASUS_FOTA_VERSION=WW_AI2203-WW_user_34.0804.1204.107-user-20250304
+ ro.build.display.id=UP1A.231005.007.WW_Phone-34.0804.1204.107 release-keys
+ ro.build.epad.project=
+ ro.product.locale.region=
+-[buildinfo.sh] SOFTWARE_VERSION=34_0804_1204_107
++# [buildinfo.sh] SOFTWARE_VERSION=34_0804_107
+ ro.build.software.version=34_0804_1204_107

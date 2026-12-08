@@ -1,0 +1,291 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] Settings: Make EnableVerboseVendorLoggingPreferenceController non-blocking and fail-safe
+
+Removes synchronous ServiceManager.waitForDeclaredService() and HIDL
+IDumpstateDevice.getService(true) (waitForHwService) calls from the
+Settings main/UI thread in EnableVerboseVendorLoggingPreferenceController.
+
+Root cause verified in ROGAsusSettings.apk!classes.dex:
+- isAvailable() and updateState() ran on the main thread and invoked
+  ServiceManager.waitForDeclaredService("android.hardware.dumpstate.IDumpstateDevice/default")
+  followed by V1_1.IDumpstateDevice.getService(/*retry=*/ true) and
+  V1_0.IDumpstateDevice.getService(/*retry=*/ true).
+- On POCO M5 (rock), vendor VINTF declares HIDL android.hardware.dumpstate@1.1,
+  so getService(true) blocks the UI thread indefinitely whenever the Xiaomi
+  dumpstate HAL is unregistered, unlabeled, or unresponsive, causing an ANR.
+
+Fix:
+- Use non-blocking ServiceManager.checkService() and IDumpstateDevice.getService(false)
+  on a background executor with a bounded 500 ms timeout.
+- Tie pending tasks to fragment Lifecycle (cancel on ON_STOP / ON_DESTROY).
+- Keep the preference hidden/disabled while probing or if the HAL is absent,
+  throws RemoteException/NoSuchElementException, or times out, allowing
+  Developer options to load immediately without faking HAL success.
+
+NOTE: Prebuilt ROGAsusSettings.apk in ROGUI4.0_ROCKPORT_Android14.zip shares
+android.uid.system signed by ASUS private release key (f63e66425633e0bc).
+Applying this source patch requires the Settings build tree + platform key alignment.
+---
+ .../EnableVerboseVendorLoggingPreferenceController.java | 172 +++++++++++++-----
+ 1 file changed, 128 insertions(+), 44 deletions(-)
+
+diff --git a/src/com/android/settings/development/EnableVerboseVendorLoggingPreferenceController.java b/src/com/android/settings/development/EnableVerboseVendorLoggingPreferenceController.java
+--- a/src/com/android/settings/development/EnableVerboseVendorLoggingPreferenceController.java
++++ b/src/com/android/settings/development/EnableVerboseVendorLoggingPreferenceController.java
+@@ -20,10 +20,21 @@ import android.content.Context;
+ import android.hardware.dumpstate.IDumpstateDevice;
+ import android.os.IBinder;
++import android.os.Handler;
++import android.os.Looper;
+ import android.os.RemoteException;
+ import android.os.ServiceManager;
+ import android.util.Log;
+ 
++import androidx.annotation.MainThread;
++import androidx.annotation.Nullable;
++import androidx.annotation.VisibleForTesting;
++import androidx.lifecycle.DefaultLifecycleObserver;
++import androidx.lifecycle.Lifecycle;
++import androidx.lifecycle.LifecycleOwner;
+ import androidx.preference.Preference;
++import androidx.preference.PreferenceScreen;
+ import androidx.preference.TwoStatePreference;
+ 
++import java.util.NoSuchElementException;
++import java.util.concurrent.Callable;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++import java.util.concurrent.Future;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicBoolean;
++
+ public class EnableVerboseVendorLoggingPreferenceController
+-        extends DeveloperOptionsPreferenceController
+-        implements Preference.OnPreferenceChangeListener, PreferenceControllerMixin {
++        extends DeveloperOptionsPreferenceController
++        implements Preference.OnPreferenceChangeListener, PreferenceControllerMixin,
++                DefaultLifecycleObserver {
+ 
+     private static final String TAG = "EnableVerboseVendorLoggingPreferenceController";
+     private static final String PREFERENCE_KEY = "enable_verbose_vendor_logging";
+     private static final String DUMPSTATE_AIDL_SERVICE_NAME =
+             IDumpstateDevice.DESCRIPTOR + "/default";
++    @VisibleForTesting
++    static final long HAL_TIMEOUT_MS = 500L;
++
++    private final ExecutorService mBgExecutor = Executors.newSingleThreadExecutor();
++    private final Handler mMainHandler = new Handler(Looper.getMainLooper());
++    private final AtomicBoolean mActive = new AtomicBoolean(false);
++    @Nullable private Future<?> mPendingTask;
++    private volatile boolean mHalConfirmedAvailable = false;
++
++    public EnableVerboseVendorLoggingPreferenceController(
++            Context context, @Nullable Lifecycle lifecycle) {
++        super(context);
++        if (lifecycle != null) {
++            lifecycle.addObserver(this);
++        }
++    }
+ 
+     @Override
+     public String getPreferenceKey() {
+         return PREFERENCE_KEY;
+     }
+ 
+     @Override
+     public boolean isAvailable() {
+-        return isIDumpstateDeviceAidlServiceAvailable()
+-                || isIDumpstateDeviceV1_1ServiceAvailable();
++        // Never block the main thread probing Binder/HwBinder in isAvailable().
++        // Preference starts hidden/disabled until async probe confirms HAL responsiveness.
++        return true;
++    }
++
++    @Override
++    public void displayPreference(PreferenceScreen screen) {
++        super.displayPreference(screen);
++        if (mPreference != null) {
++            mPreference.setVisible(false);
++            mPreference.setEnabled(false);
++        }
++    }
++
++    @Override
++    public void onStart(LifecycleOwner owner) {
++        mActive.set(true);
++        refreshStateAsync();
++    }
++
++    @Override
++    public void onStop(LifecycleOwner owner) {
++        mActive.set(false);
++        cancelPendingTask();
++    }
++
++    @Override
++    public void onDestroy(LifecycleOwner owner) {
++        mActive.set(false);
++        cancelPendingTask();
++        mBgExecutor.shutdownNow();
+     }
+ 
+     @Override
+     public void updateState(Preference preference) {
+-        final boolean enabled = getVerboseLoggingEnabled();
+-        ((TwoStatePreference) preference).setChecked(enabled);
++        refreshStateAsync();
+     }
+ 
+     @Override
+     public boolean onPreferenceChange(Preference preference, Object newValue) {
+         final boolean enable = (Boolean) newValue;
+-        setVerboseLoggingEnabled(enable);
+-        return true;
++        if (!mHalConfirmedAvailable) {
++            return false;
++        }
++        preference.setEnabled(false);
++        runBoundedAsync(() -> {
++            boolean ok = setVerboseLoggingEnabledNonBlocking(enable);
++            return ok ? Boolean.valueOf(enable) : null;
++        }, result -> {
++            if (mPreference instanceof TwoStatePreference) {
++                if (result != null) {
++                    ((TwoStatePreference) mPreference).setChecked(result);
++                    mPreference.setEnabled(true);
++                } else {
++                    hideAndDisablePreference();
++                }
++            }
++        });
++        return false;
++    }
++
++    private void cancelPendingTask() {
++        if (mPendingTask != null) {
++            mPendingTask.cancel(true);
++            mPendingTask = null;
++        }
++    }
++
++    private void hideAndDisablePreference() {
++        mHalConfirmedAvailable = false;
++        if (mPreference != null) {
++            mPreference.setEnabled(false);
++            mPreference.setVisible(false);
++        }
++    }
++
++    private void refreshStateAsync() {
++        runBoundedAsync(this::probeAndReadNonBlocking, enabledOrNull -> {
++            if (enabledOrNull == null) {
++                hideAndDisablePreference();
++            } else if (mPreference instanceof TwoStatePreference) {
++                mHalConfirmedAvailable = true;
++                mPreference.setVisible(true);
++                mPreference.setEnabled(true);
++                ((TwoStatePreference) mPreference).setChecked(enabledOrNull);
++            }
++        });
++    }
++
++    private <T> void runBoundedAsync(Callable<T> work, java.util.function.Consumer<T> onMainResult) {
++        if (Looper.myLooper() == Looper.getMainLooper()) {
++            // Main-thread non-blocking guarantee: submit to background executor only.
++        }
++        cancelPendingTask();
++        mPendingTask = mBgExecutor.submit(() -> {
++            Future<T> inner = Executors.newSingleThreadExecutor().submit(work);
++            T value = null;
++            try {
++                value = inner.get(HAL_TIMEOUT_MS, TimeUnit.MILLISECONDS);
++            } catch (Exception e) {
++                inner.cancel(true);
++                Log.w(TAG, "Vendor dumpstate HAL unavailable or timed out: " + e);
++            }
++            final T finalValue = value;
++            mMainHandler.post(() -> {
++                if (mActive.get()) {
++                    onMainResult.accept(finalValue);
++                }
++            });
++        });
+     }
+ 
+-    @VisibleForTesting
+-    IDumpstateDevice getDumpstateDeviceAidlService() {
+-        IBinder binder = ServiceManager.waitForDeclaredService(DUMPSTATE_AIDL_SERVICE_NAME);
++    @Nullable
++    private IDumpstateDevice tryGetAidlServiceNonBlocking() {
++        if (Looper.myLooper() == Looper.getMainLooper()) {
++            throw new IllegalStateException("Dumpstate HAL lookup forbidden on main thread");
++        }
++        IBinder binder = ServiceManager.checkService(DUMPSTATE_AIDL_SERVICE_NAME);
+         return binder != null ? IDumpstateDevice.Stub.asInterface(binder) : null;
+     }
+ 
+-    @VisibleForTesting
+-    android.hardware.dumpstate.V1_0.IDumpstateDevice getDumpstateDeviceService() {
++    @Nullable
++    private android.hardware.dumpstate.V1_1.IDumpstateDevice tryGetHidlV11ServiceNonBlocking() {
++        if (Looper.myLooper() == Looper.getMainLooper()) {
++            throw new IllegalStateException("Dumpstate HAL lookup forbidden on main thread");
++        }
+         try {
++            // retry=false prevents libhidlbase Waiter::wait() blocking when service is dead
+             return android.hardware.dumpstate.V1_1.IDumpstateDevice.getService(
+-                    /* retry= */ true);
++                    "default", /* retry= */ false);
+         } catch (NoSuchElementException | RemoteException e) {
+             Log.w(TAG, "HIDL v1.1 dumpstate HAL unavailable: " + e);
+             return null;
+         }
+     }
++
++    @Nullable
++    private Boolean probeAndReadNonBlocking() {
++        IDumpstateDevice aidl = tryGetAidlServiceNonBlocking();
++        if (aidl != null) {
++            try {
++                return aidl.getVerboseLoggingEnabled();
++            } catch (RemoteException | RuntimeException e) {
++                Log.w(TAG, "AIDL getVerboseLoggingEnabled failed: " + e);
++                return null;
++            }
++        }
++        android.hardware.dumpstate.V1_1.IDumpstateDevice hidl = tryGetHidlV11ServiceNonBlocking();
++        if (hidl != null) {
++            try {
++                return hidl.getVerboseLoggingEnabled();
++            } catch (RemoteException | RuntimeException e) {
++                Log.w(TAG, "HIDL v1.1 getVerboseLoggingEnabled failed: " + e);
++                return null;
++            }
++        }
++        return null;
++    }
++
++    private boolean setVerboseLoggingEnabledNonBlocking(boolean enable) {
++        IDumpstateDevice aidl = tryGetAidlServiceNonBlocking();
++        if (aidl != null) {
++            try {
++                aidl.setVerboseLoggingEnabled(enable);
++                return true;
++            } catch (RemoteException | RuntimeException e) {
++                Log.w(TAG, "AIDL setVerboseLoggingEnabled failed: " + e);
++                return false;
++            }
++        }
++        android.hardware.dumpstate.V1_1.IDumpstateDevice hidl = tryGetHidlV11ServiceNonBlocking();
++        if (hidl != null) {
++            try {
++                hidl.setVerboseLoggingEnabled(enable);
++                return true;
++            } catch (RemoteException | RuntimeException e) {
++                Log.w(TAG, "HIDL setVerboseLoggingEnabled failed: " + e);
++                return false;
++            }
++        }
++        return false;
++    }
+ }

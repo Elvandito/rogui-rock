@@ -1,0 +1,110 @@
+[
+  {
+    "id": "BOOT-001",
+    "component": "vendor_boot.img ramdisk provenance & kernel module vermagic mismatch",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "reports/boot-image-audit.json:20-23,73-110,185-188",
+      "extracted/boot/ramdisk/kernelsu.ko"
+    ],
+    "finding": "boot.img runs Google GKI kernel '5.10.198-android12-9-00085-g226a9632f13d-ab11136126' (AVB footer from HyperOS 1.0.12 V816.0.12.0.ULUMIXM) patched with ksuinit + kernelsu.ko (version=g1a879d6a866f, vermagic='5.10.252-dirty SMP preempt mod_unload modversions aarch64'). However, vendor_boot.img is a custom TWRP/recovery-repacked image ('POCO/twrp_rock/rock:99.87.36/SP2A.220405.004') bundling 193 first-stage .ko modules built against older '5.10.101-perf-android12-9-00866-g9f4696fdbc7e' and 2 flashlight modules from '5.10.168', whereas /vendor/lib/modules has 191 modules built against '5.10.198-perf-android12-9-g43b551a11afc' and 7 millet modules from '5.10.168'.",
+    "proposed_fix": "Do not blindly replace vendor_boot modules without physical boot logs (GKI KMI android12-9 + CONFIG_MODVERSIONS permits compatible symbol CRCs), but document the 5.10.101 vs 5.10.198 module split as a prime suspect if first-stage/flashlight/millet module symbol mismatches occur on kernel swaps.",
+    "validation": "Automated vermagic & KMI audit across boot, vendor_boot, and vendor modules in reports/boot-image-audit.json.",
+    "runtime_validation_required": true,
+    "limitations": "Actual insmod/modprobe success of all 193 first-stage modules and kernelsu.ko requires physical dmesg inspection."
+  },
+  {
+    "id": "BOOT-002",
+    "component": "AVB chain & stripped dynamic partition hashtrees",
+    "severity": "high",
+    "status": "PASS",
+    "evidence": [
+      "reports/boot-image-audit.json:192-383",
+      "extracted/boot/vendor_ramdisk/first_stage_ramdisk/fstab.mt6789:4-8"
+    ],
+    "finding": "system.img, system_ext.img, product.img, and vendor.img have stripped AVB hashtree footers (has_avb_footer=false), while vbmeta_system.img and vbmeta_vendor.img remain unmodified stock V816.0.12.0.ULUMIXM images (flags=0x0) referencing stock partition sizes. Boot succeeds only because top-level vbmeta.img sets flags=0x3 (VERIFICATION_DISABLED | HASHTREE_DISABLED) and first_stage_ramdisk/avb/ contains no GSI keys.",
+    "proposed_fix": "Preserve vbmeta.img flags=0x3 untouched; never enable AVB verification unless all four dynamic partitions are re-signed with matching avbtool add_hashtree_footer descriptors.",
+    "validation": "Offline AVB header/footer verification confirming vbmeta.img flags==0x3 whenever dynamic partition AVB footers are absent.",
+    "runtime_validation_required": true,
+    "limitations": "Bootloader unlocked-state handling of vbmeta flags=0x3 requires hardware boot verification."
+  },
+  {
+    "id": "FSTAB-001",
+    "component": "First-stage vs second-stage fstab.mt6789 discrepancy (ext4-only & FBE vs DFE)",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/boot/vendor_ramdisk/first_stage_ramdisk/fstab.mt6789:4-8,35",
+      "extracted/vendor/etc/fstab.mt6789:9-25,31"
+    ],
+    "finding": "First-stage fstab.mt6789 in vendor_boot only lists 'ext4' (omitting 'erofs') for system, system_ext, vendor, and product, and specifies 'fileencryption=aes-256-xts:...' (forced FBE) for /data, whereas second-stage /vendor/etc/fstab.mt6789 lists both ext4+erofs and patches /data to 'fileencryptable=...' (DFE / optional encryption). Repacking any partition as EROFS would break first-stage mount, and recovery reading vendor_boot's fstab sees forced fileencryption while Android userspace sees fileencryptable.",
+    "proposed_fix": "Enforce ext4-only guardrails in packaging CI unless first-stage fstab is updated in lockstep, and document the DFE ('fileencryptable') behavior prominently in release/recovery instructions.",
+    "validation": "Automated fstab cross-check verifying image filesystem magic matches first_stage_ramdisk/fstab.mt6789.",
+    "runtime_validation_required": true,
+    "limitations": "Orfox R12.0 /data decryption behavior on existing encrypted vs formatted userdata requires physical device testing."
+  },
+  {
+    "id": "FSTAB-002",
+    "component": "Dynamic partition sizes vs dynamic_partitions_op_list",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "extracted/images/dynamic_partitions_op_list:1-18",
+      "reports/phase2-summary.json:331-346"
+    ],
+    "finding": "Reconstructed byte sizes of system.img (4,103,729,152), system_ext.img (1,299,677,184), product.img (2,071,371,776), and vendor.img (1,091,858,432) match dynamic_partitions_op_list resize commands to the exact byte, and their sum (8,566,636,544 bytes) fits safely inside main super group limit (10,173,579,264 bytes) with 1,606,942,720 bytes (~1.50 GiB) headroom.",
+    "proposed_fix": "None required; maintain exact resize consistency in repack scripts.",
+    "validation": "Automated byte-size equality and super-group budget check.",
+    "runtime_validation_required": false,
+    "limitations": "Actual device super partition total capacity on all regional POCO M5 units is assumed >= 10.17 GB from stock op_list."
+  },
+  {
+    "id": "INIT-003",
+    "component": "Static init respawn-loop services (displayfeature, lbs_dbg, loghidlsysservice)",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/init/hw/init.mt6789.rc:1119,1147,1293,1302",
+      "extracted/vendor/etc/init/hw/init.connectivity.common.rc:54",
+      "extracted/system_ext/etc/init/loghidlsysservice.rc:3,9",
+      "reports/init-audit.csv"
+    ],
+    "finding": "Three normal-boot services lack 'oneshot' and target missing executables in /system/bin: (1) 'displayfeature' (/vendor/etc/init/hw/init.mt6789.rc:1293, class late_start, explicitly started when surfaceflinger runs at line 1302); (2) 'lbs_dbg' (/vendor/etc/init/hw/init.connectivity.common.rc:54, class main, superseded by /system_ext/bin/lbs_dbg_ext); (3) 'loghidlsysservice' (/vendor/etc/init/hw/init.mt6789.rc:1119 -> missing /system/bin/loghidlsysservice, colliding without 'override' against /system_ext/etc/init/loghidlsysservice.rc:3 -> valid /system_ext/bin/loghidlsysservice).",
+    "proposed_fix": "Disable or add 'disabled' + remove auto-start trigger for missing MIUI /system/bin/displayfeature and /system/bin/lbs_dbg in vendor init, and remove the stale duplicate loghidlsysservice block in init.mt6789.rc:1119 so system_ext's valid service definition wins.",
+    "validation": "Offline init-audit check confirming 0 non-updatable normal_boot services with RESTART_LOOP_RISK or DUPLICATE_NO_OVERRIDE.",
+    "runtime_validation_required": true,
+    "limitations": "Confirming absence of init respawn noise in dmesg requires physical boot."
+  },
+  {
+    "id": "INIT-004",
+    "component": "Stale start triggers targeting renamed/undefined vendor services",
+    "severity": "low",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/init/hw/init.aee.rc:9,10,26",
+      "extracted/vendor/etc/init/aee_aedv64_v2.rc:1,5",
+      "extracted/vendor/etc/init/vendor.xiaomi.hardware.mfidoca@1.0-service.rc:1,6"
+    ],
+    "finding": "init.aee.rc starts 'aee_aedv', 'aee_aedv64', and 'aeev_set_last_shutdown', whereas vendor only defines v2 service names ('aee_aedv64_v2', 'aeev_set_last_shutdown_v2'); vendor.xiaomi.hardware.mfidoca@1.0-service.rc defines 'service vendor.mfidoca' on line 1 but calls 'start fidoca' on line 6.",
+    "proposed_fix": "Document as vendor baseline defects from Xiaomi HyperOS vendor; patch only if minimal/safe without altering unrelated HAL lifecycle.",
+    "validation": "Static init trigger-to-service reference check in reports/init-audit.csv.",
+    "runtime_validation_required": true,
+    "limitations": "Impact on Xiaomi FIDO helper (mfidoca) cannot be verified without hardware."
+  },
+  {
+    "id": "PKG-001",
+    "component": "META-INF/com/google/android/updater-script safety & device assertions",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/images/META-INF/com/google/android/updater-script:1-62",
+      "extracted/images/META-INF/com/android/metadata:5-11"
+    ],
+    "finding": "updater-script has no getprop device assertion (allowing accidental flashing onto non-rock/stone devices before running remove_all_groups and raw A/B boot writes) and does not check the return status ('|| abort(...)') of any of its 10 package_extract_file writes to boot_{a,b}, vendor_boot_{a,b}, vbmeta_{a,b}, vbmeta_system_{a,b}, and vbmeta_vendor_{a,b}.",
+    "proposed_fix": "In Phase 9 packaging, add an explicit rock/stone/rock_p/stone_p device assertion and wrap all 10 raw partition writes in 'package_extract_file(...) || abort(...)' checks while preserving A/B slot flashing semantics.",
+    "validation": "Static edify script parser checking device assert presence and return-code guards on every block/raw write.",
+    "runtime_validation_required": true,
+    "limitations": "Actual Orfox R12.0 getprop values ('rock', 'stone', etc.) must match recovery's ro.product.device / ro.boot.hwname."
+  }
+]

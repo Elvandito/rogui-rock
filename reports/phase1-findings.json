@@ -1,0 +1,170 @@
+[
+  {
+    "id": "PROP-001",
+    "component": "vendor/odm SKU build properties",
+    "severity": "critical",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/build.prop:694",
+      "extracted/vendor/build_rock.prop:4-16",
+      "extracted/vendor/build_rock_p.prop:4-16",
+      "extracted/vendor/odm/etc/build.prop:32",
+      "extracted/vendor/odm/etc/build_rock.prop:4-15",
+      "extracted/vendor/odm/etc/build_rock_p.prop:4-15"
+    ],
+    "finding": "On non-NFC POCO M5 (ro.boot.product.hardware.sku=rock_p) and Redmi 11 Prime 4G (rock), init imports build_rock_p.prop or build_rock.prop in both /vendor and /vendor/odm/etc. Those four files have blanked ro.product.{vendor,odm}.{brand,device,model,name} values and malformed fingerprints ('//:14/UP1A.231005.007/OS2.0.20.0.UMOCNXM:user/release-keys'), whereas only build_stone_p.prop (NFC SKU) was populated.",
+    "proposed_fix": "Populate build_rock.prop and build_rock_p.prop in /vendor and /vendor/odm/etc consistently with valid target/port identity properties instead of blank strings and malformed '//:14/...' fingerprints.",
+    "validation": "Offline property parser check confirming non-empty ro.product.{vendor,odm}.* and valid 6-segment build fingerprints across all three rock/rock_p/stone_p SKU files.",
+    "runtime_validation_required": true,
+    "limitations": "Actual bootloader-supplied ro.boot.product.hardware.sku value on each POCO M5 regional variant requires physical device verification."
+  },
+  {
+    "id": "PROP-002",
+    "component": "ASUS project/device codename properties",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/build.prop:6,161",
+      "extracted/vendor/build.prop:179,726",
+      "extracted/vendor/build_stone_p.prop:4,6,8,13",
+      "extracted/vendor/odm/etc/build.prop:6,8,9,15",
+      "extracted/vendor/odm/etc/build_stone_p.prop:4,6,7,8,13"
+    ],
+    "finding": "system, system_ext, and product identify the ROG Phone 6D source device as 'ASUS_AI2203' (capital letter 'I'), but vendor and odm override ro.product.{vendor,odm}.device and ro.product.board with typo 'ASUS_A12203' (digit '1'). Because ro.product.property_source_order=odm,vendor,product,system, Build.DEVICE resolves to 'ASUS_A12203', breaking ASUS framework/app checks expecting 'ASUS_AI2203'.",
+    "proposed_fix": "Correct 'ASUS_A12203' / 'CN_A12203' / 'WW_A12203' typos in vendor and odm prop files (or adjust property_source_order/device props cleanly) after checking ASUS APK/framework callers in Phase 5.",
+    "validation": "Static property resolution check across ro.product.property_source_order verifying consistent device/model strings.",
+    "runtime_validation_required": true,
+    "limitations": "Runtime behavior of ROG Armoury Crate / SystemUI under corrected Build.DEVICE cannot be confirmed without booting."
+  },
+  {
+    "id": "PROP-003",
+    "component": "vendor/build.prop concatenated blocks & SDK/release override",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/build.prop:16-23,30",
+      "extracted/vendor/build.prop:173-195",
+      "extracted/vendor/vendor_dlkm/etc/build.prop:12-19",
+      "extracted/system_ext/apex/"
+    ],
+    "finding": "vendor/build.prop concatenates a '# mihal' block (Android 14 SDK 34, incremental 31.04.51.63, security patch 2024-10-01, ro.vndk.version=31) with a '# rock' block that overwrites ro.vendor.build.version.release=12 and ro.vendor.build.version.sdk=31 (SP1A.210812.016), while vendor_dlkm reports HyperOS 2.0 OS2.0.20.0.UMOCNXM (SDK 34). Note: VNDK v31 is satisfied by /system_ext/apex/com.android.vndk.v31.apex.",
+    "proposed_fix": "Deduplicate conflicting ro.vendor.build.* and duplicated keys inside vendor/build.prop while preserving ro.vndk.version=31 andro.board.first_api_level=31 required by MT6789 GRF HALs.",
+    "validation": "Static duplicate-property check on vendor/build.prop confirming zero conflicting redefinitions of ro.vendor.build.*.",
+    "runtime_validation_required": true,
+    "limitations": "Keymint/attestation patch-level checks against bootloader OS patch level require device boot verification."
+  },
+  {
+    "id": "PROP-004",
+    "component": "system/build.prop malformed lines and spoofed props",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/build.prop:49-55,59,399",
+      "extracted/vendor/build.prop:702-706",
+      "extracted/boot/ramdisk/adb_debug.prop:1-3",
+      "extracted/images/META-INF/com/android/metadata:5-11"
+    ],
+    "finding": "system/build.prop lines 49-55 and 59 contain literal '[buildinfo.sh] KEY=VAL' stdout lines (invalid Android property names); line 399 appends a Pixel 8 Pro fingerprint (google/husky/husky:14/...); boot ramdisk adb_debug.prop forces ro.debuggable=1 and ro.adb.secure=0 (conflicting with system/build.prop:216-220); OTA metadata still claims stone Android 13 V14.0.5.0.TLUIDXM.",
+    "proposed_fix": "Comment or remove invalid '[buildinfo.sh]' lines in system/build.prop, align OTA metadata with rock Android 14, and review spoof/debuggable props during Phase 3 security audit.",
+    "validation": "Static build.prop syntax check ensuring every non-comment, non-import line matches valid Android property key syntax.",
+    "runtime_validation_required": false,
+    "limitations": "Play Integrity / banking app effects ofhusky fingerprint removal cannot be tested offline."
+  },
+  {
+    "id": "VINTF-001",
+    "component": "VINTF device manifest vs framework compatibility matrix (FCM level 6)",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "reports/vintf-audit.json",
+      "extracted/vendor/etc/vintf/manifest.xml",
+      "extracted/system/system/etc/vintf/compatibility_matrix.6.xml"
+    ],
+    "finding": "Across 68 VINTF XML documents, vendor declares target FCM level 6 (Android 12/S shipping GRF level for MT6789), and all non-optional HALs required by compatibility_matrix.6.xml and device compatibility_matrix.xml are statically present in the respective manifests.",
+    "proposed_fix": "No VINTF manifest removal required; keep target-level 6.",
+    "validation": "Automated VINTF XML cross-check in tools/audit/audit_phase1_compatibility.py (0 missing required HALs, 0 XML parse errors).",
+    "runtime_validation_required": true,
+    "limitations": "Static manifest presence does not prove HAL binder registration or runtime stability."
+  },
+  {
+    "id": "VINTF-002",
+    "component": "android.hardware.dumpstate@1.1-service.xiaomi (Developer options ANR target)",
+    "severity": "high",
+    "status": "UNKNOWN",
+    "evidence": [
+      "extracted/vendor/etc/vintf/manifest/android.hardware.dumpstate@1.1-service.xiaomi.xml:1-11",
+      "extracted/vendor/etc/init/android.hardware.dumpstate@1.1-service.xiaomi.rc:1-5",
+      "reports/service-audit.csv:232"
+    ],
+    "finding": "Vendor declares HIDL android.hardware.dumpstate@1.1::IDumpstateDevice/default backed by /vendor/bin/hw/android.hardware.dumpstate@1.1-service.xiaomi (present in vendor.img, class hal, user system). Whether ASUS Android 14 Settings EnableVerboseVendorLoggingPreferenceController blocks on this Xiaomi HIDL 1.1 HAL (or fails SELinux/binder call) must be confirmed by decompiling Settings.apk and sepolicy in Phases 3 and 5.",
+    "proposed_fix": "Audit Settings.apk bytecode and dumpstate_hal_exec SELinux transitions before patching Settings or disabling/wrapping the call path.",
+    "validation": "Bytecode call-graph inspection of Settings.apk and sepolicy domain transition check.",
+    "runtime_validation_required": true,
+    "limitations": "Actual binder latency/deadlock when opening Developer options requires physical device testing."
+  },
+  {
+    "id": "INIT-001",
+    "component": "HBT zygote override on zygote64_32 MT6789 target",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system_ext/etc/init/init.hbt.rc:16-51",
+      "extracted/vendor/build.prop:57,231"
+    ],
+    "finding": "system_ext/etc/init/init.hbt.rc (meant for 64-bit-only ARMv9 SoCs using MediaTek HBT binary translation) uses 'override' on 'service surfaceflinger' and 'service zygote'. Because init 'override' applies unconditionally at parse time, it replaces init.zygote64_32.rc's zygote definition on MT6789 (Cortex-A76/A55 native 64+32-bit) and drops 'onrestart restart zygote_secondary'.",
+    "proposed_fix": "Disable or remove the unconditional 'service surfaceflinger' / 'service zygote' override blocks in init.hbt.rc if MT6789 uses native zygote64_32 (verify ro.vendor.mtk.hbt_* props and init.zygote64_32.rc in Phase 2).",
+    "validation": "Static init service graph check verifying zygote and zygote_secondary match init.zygote64_32.rc without clobbered onrestart hooks.",
+    "runtime_validation_required": true,
+    "limitations": "Zygote restart recovery and 32-bit app launch behavior require runtime testing."
+  },
+  {
+    "id": "INIT-002",
+    "component": "Init services referencing missing executables & duplicate service names",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "reports/service-audit.csv:39,48-50,85,104,114,141,233,266,270,285,291",
+      "extracted/vendor/etc/init/hw/init.mt6789.rc:1119,1293",
+      "extracted/vendor/etc/init/hw/init.connectivity.common.rc:54"
+    ],
+    "finding": "12 normal-boot init service definitions reference missing binaries, including 4 non-disabled services: displayfeature (/system/bin/displayfeature, class late_start, non-oneshot), lbs_dbg (/system/bin/lbs_dbg, class main, non-oneshot), bootlogoupdater (/system/bin/boot_logo_updater), and vendor_flash_recovery (/vendor/bin/install-recovery.sh). Additionally, loghidlsysservice is defined in both init.mt6789.rc:1119 (missing /system/bin path) and system_ext/etc/init/loghidlsysservice.rc:3 (valid /system_ext/bin path).",
+    "proposed_fix": "In Phase 2, inspect property/action triggers for missing non-oneshot services (displayfeature, lbs_dbg) and duplicate loghidlsysservice to prevent init restart loops or shadowed valid definitions.",
+    "validation": "Static init parser verifying zero active non-oneshot services point to missing executables and zero conflicting duplicate service names.",
+    "runtime_validation_required": true,
+    "limitations": "Runtime init service start order and logcat init warnings require device boot."
+  },
+  {
+    "id": "OVL-001",
+    "component": "Duplicate RRO overlays between /product/overlay (ROG 6D) and /vendor/overlay (rock)",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "reports/phase1-summary.json",
+      "extracted/images/product.img:/overlay/",
+      "extracted/images/vendor.img:/overlay/"
+    ],
+    "finding": "7 overlay APK names exist simultaneously in /product/overlay (ROG Phone 6D mt6983) and /vendor/overlay (POCO M5 mt6789): FrameworkResOverlay.apk, FrameworkResOverlayExt.apk, WifiResOverlay.apk, WifiResMainlineOverlay.apk, MtkSettingsResOverlay.apk, SettingsProviderResOverlay.apk, and CellbroadcastUIResOverlay.apk. Because /product outranks /vendor in RRO precedence (or collides on identical manifest package name), ROG 6D hardware configs can shadow POCO M5 hardware configs.",
+    "proposed_fix": "Decompile all 7 overlay pairs in Phase 5 to compare manifest package names, targetPackage, priority, and hardware-critical resources (power_profile, brightness, display cutout, Wi-Fi/tethering).",
+    "validation": "Static RRO manifest and resource table diff across all 52 overlays.",
+    "runtime_validation_required": true,
+    "limitations": "Actual idmap2 overlay resolution state requires runtime 'cmd overlay list' verification on hardware."
+  },
+  {
+    "id": "FEAT-001",
+    "component": "ASUS ROG Phone 6D hardware feature XMLs on POCO M5",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/etc/permissions/asus.hardware.fingerprint_on_display.xml",
+      "extracted/system/system/etc/permissions/asus.hardware.rogvision.xml",
+      "extracted/system/system/etc/permissions/asus.software.dual_wifi.xml",
+      "extracted/system/system/etc/permissions/asus.software.pixelworks.xml",
+      "extracted/vendor/build.prop:669,680,708"
+    ],
+    "finding": "system/etc/permissions declares ROG Phone 6D-only hardware features that contradict POCO M5 vendor capabilities, notably asus.hardware.fingerprint_on_display (POCO M5 has a side-mounted capacitive sensor: ro.hardware.fp.sideCap=true), asus.hardware.rogvision (no rear matrix display), asus.software.pixelworks (no Pixelworks chip), and asus.software.dual_wifi (ro.hardware.wlan.dbs=0).",
+    "proposed_fix": "Do not blindly delete in Phase 1; in Phase 4/5 trace which ASUS Settings/SystemUI components read each feature flag so unsupported UI toggles fail gracefully without breaking ROG UI.",
+    "validation": "Cross-reference feature strings against decompiled Settings/SystemUI/AsusSystemServer consumers before gating.",
+    "runtime_validation_required": true,
+    "limitations": "UI presentation of fingerprint prompt and Armoury Crate toggles requires physical device inspection."
+  }
+]

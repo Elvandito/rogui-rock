@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-08T08:29:43.060897+00:00",
+  "offline_only": true,
+  "device_tested": false,
+  "checks": [
+    {
+      "id": "CHK-01",
+      "name": "Input SHA-256 verification",
+      "status": "PASS",
+      "detail": "All 5 inputs match SHA-256 exactly"
+    },
+    {
+      "id": "CHK-02",
+      "name": "Archive CRC & dynamic partition size consistency",
+      "status": "PASS",
+      "detail": "crc_check_passed=True, dynamic_op_list_matches_reconstructed_imgs=True"
+    },
+    {
+      "id": "CHK-03",
+      "name": "Boot headers & AVB guardrail consistency",
+      "status": "PASS",
+      "detail": "boot_hdr_v=4, vendor_boot_hdr_v=4, vbmeta_flags=0x3"
+    },
+    {
+      "id": "CHK-04",
+      "name": "VINTF matrix alignment & XML well-formedness",
+      "status": "PASS",
+      "detail": "vintf_docs=68, target_fcm=6, xml_errors=0, missing_dev_hals=0, missing_fw_hals=0"
+    },
+    {
+      "id": "CHK-05",
+      "name": "SELinux restoration CIL syntax & balance",
+      "status": "PASS",
+      "detail": "balanced_sexprs=True, statements=1736"
+    },
+    {
+      "id": "CHK-06",
+      "name": "Privapp-permissions allowlist & APK inventory",
+      "status": "PASS",
+      "detail": "apks_parsed=322, privapp_allowlist_violations=0"
+    },
+    {
+      "id": "CHK-07",
+      "name": "Patch diff hygiene & zero ADB/fastboot guardrail",
+      "status": "PASS",
+      "detail": "patch_files=9, malformed_patches=[], forbidden_device_cmds=[]"
+    },
+    {
+      "id": "CHK-08",
+      "name": "Findings JSON schema & VoLTE discipline",
+      "status": "PASS",
+      "detail": "aggregated_findings=40, schema_errors=[]"
+    },
+    {
+      "id": "CHK-09",
+      "name": "Automated pytest offline unit & guardrail suite",
+      "status": "PASS",
+      "detail": "13 passed in 2.17s"
+    }
+  ],
+  "findings_count": 40
+}

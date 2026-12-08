@@ -1,0 +1,56 @@
+--- a/vendor/etc/init/hw/init.mt6789.rc
++++ b/vendor/etc/init/hw/init.mt6789.rc
+@@ -1116,13 +1116,6 @@
+     disabled
+     oneshot
+ 
+-service loghidlsysservice /system/bin/loghidlsysservice
+-    class main
+-    user root
+-    group system
+-    disabled
+-    oneshot
+-
+ service meta_tst /vendor/bin/meta_tst
+     class core
+     user root
+@@ -1290,19 +1283,10 @@
+     disabled
+ 
+ #L19A code for HQ-194194 by zhouhaitao at 20220516 start
+-service displayfeature /system/bin/displayfeature
+-     class late_start
+-     user root
+-     group root
+-
+-on property:init.svc.surfaceflinger=stopped
+-     stop displayfeature
+-
+-on property:init.svc.surfaceflinger=running
+-     start displayfeature
+-
+-on property:init.svc.surfaceflinger=restarting
+-     stop displayfeature
++# Disabled in ROGUI port: /system/bin/displayfeature (MIUI system daemon) does not exist;
++# leaving it active causes continuous init respawn failures when surfaceflinger is running.
++# Vendor displayfeature-hal-1-0 (/vendor/bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service)
++# remains active.
+ #L19A code for HQ-194194 by zhouhaitao at 20220516 end
+ 
+ #L19A code for HQ-192464 by liwen at 2022.4.15
+--- a/vendor/etc/init/hw/init.connectivity.common.rc
++++ b/vendor/etc/init/hw/init.connectivity.common.rc
+@@ -51,9 +51,10 @@
+     user gps
+     group gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock
+ 
+-service lbs_dbg /system/bin/lbs_dbg
+-    class main
+-    user shell
+-    group log system gps inet misc sdcard_rw sdcard_r media_rw radio
++# Disabled in Android 14 mssi port: /system/bin/lbs_dbg is superseded by
++# /system_ext/bin/lbs_dbg_ext (/system_ext/etc/init/init.lbs_dbg.rc).
++#service lbs_dbg /system/bin/lbs_dbg
++#    class main
++#    user shell
++#    group log system gps inet misc sdcard_rw sdcard_r media_rw radio

@@ -1,0 +1,2338 @@
+{
+  "audio_effect_xmls": [
+    "/system/etc/audio_effects.xml",
+    "/vendor/etc/audio_effects.xml"
+  ],
+  "loaded_audio_effects_count": 0,
+  "missing_audio_effect_libs": [],
+  "camera_libs_sample": [
+    "/vendor/lib64/libcam.hal3a.cctsvr.so",
+    "/vendor/lib64/libcam.hal3a.log.so",
+    "/vendor/lib64/libcam.hal3a.v3.ae.so",
+    "/vendor/lib64/libcam.hal3a.v3.ai3a.so",
+    "/vendor/lib64/libcam.hal3a.v3.awb.so",
+    "/vendor/lib64/libcam.hal3a.v3.dng.so",
+    "/vendor/lib64/libcam.hal3a.v3.fsmgr.so",
+    "/vendor/lib64/libcam.hal3a.v3.lscMgr.so",
+    "/vendor/lib64/libcam.hal3a.v3.lsctbl.50.so",
+    "/vendor/lib64/libcam.hal3a.v3.nvram.50.so",
+    "/vendor/lib64/libcam.hal3a.v3.platform.so",
+    "/vendor/lib64/libcam.hal3a.v3.resultpool.so",
+    "/vendor/lib64/libcam.hal3a.v3.so",
+    "/vendor/lib64/libcameracustom.camera.3a.so",
+    "/vendor/lib64/libcameracustom.camera.isp.so",
+    "/vendor/lib64/libcameracustom.camera.sensors.so",
+    "/vendor/lib64/libcameracustom.camera_exif.so",
+    "/vendor/lib64/libcameracustom.eis.so",
+    "/vendor/lib64/libcameracustom.flashlight.so",
+    "/vendor/lib64/libcameracustom.lens.so",
+    "/vendor/lib64/libcameracustom.plugin.so",
+    "/vendor/lib64/libcameracustom.so",
+    "/vendor/lib64/libmtkcam_modulefactory_aaa.so",
+    "/vendor/lib64/libmtkcam_modulefactory_custom.so",
+    "/vendor/lib64/libmtkcam_modulefactory_drv.so",
+    "/vendor/lib64/libmtkcam_modulefactory_utils.so",
+    "/vendor/lib64/libmtkcam_modulehelper.so"
+  ],
+  "flashlight_kos": [
+    "vendor_ramdisk/lib/modules/flashlight.ko",
+    "vendor_ramdisk/lib/modules/flashlights-led191.ko",
+    "/vendor/lib/modules/flashlight.ko",
+    "/vendor/lib/modules/flashlights-led191.ko"
+  ],
+  "camera_apks": [
+    {
+      "partition": "system",
+      "runtime_path": "/system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk",
+      "package": "com.android.cameraextensions",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:e17eab24e2d876aa"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 1,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system_ext",
+      "runtime_path": "/system_ext/app/TranssionCamera/TranssionCamera.apk",
+      "package": "com.transsion.camera",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "12.0.01.001",
+      "targetSdkVersion": 33,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:103dd5724ca663b1"
+      ],
+      "priv_perm_count": 2,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 20,
+      "selinux": "u:object_r:system_file:s0"
+    }
+  ],
+  "ims_apks": [
+    {
+      "partition": "system",
+      "runtime_path": "/system/app/ArmouryCrateAR/ArmouryCrateAR.apk",
+      "package": "com.moonshine.rogphonear_display",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "1.0.3",
+      "targetSdkVersion": 31,
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:23eab2cf6efe8a90"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 1,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAlternativeDisplayService/ImsAlternativeDisplayService.apk",
+      "package": "com.asus.ims.altdisplay",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:7053ebb4c10cd603"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusBrightnessService/ImsAsusBrightnessService.apk",
+      "package": "com.asus.ims.brightnessservice",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:ef7db46f798e2c37"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusConfigManager/ImsAsusConfigManager.apk",
+      "package": "com.asus.ims.configmanager",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:b68824f3eeb2b280"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusDevicePolicyManagerService/ImsAsusDevicePolicyManagerService.apk",
+      "package": "com.asus.ims.devicepolicymanager",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:9a4925ae15dcb2b0"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusEvtLogService/ImsAsusEvtLogService.apk",
+      "package": "com.asus.ims.evtlog",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:7ab45ab64b8fbf7a"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusForceDarkService/ImsAsusForceDarkService.apk",
+      "package": "com.asus.ims.forcedark",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:f8bbf5b4f0d95637"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusObserverService/ImsAsusObserverService.apk",
+      "package": "com.asus.ims.observer",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:c5ae7bf873d58d6b"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusOptiFlexService/ImsAsusOptiFlexService.apk",
+      "package": "com.asus.ims.asusoptiflexservice",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:341a5b8ef114b6e2"
+      ],
+      "priv_perm_count": 2,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusPackageInstallerProxyService/ImsAsusPackageInstallerProxyService.apk",
+      "package": "com.asus.ims.packageinstallerproxy",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:18f21500d304ab3b"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusPointerListenerProxyService/ImsAsusPointerListenerProxyService.apk",
+      "package": "com.asus.ims.pointerproxy",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:bf9c1eed8d393283"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusPowerCtrlService/ImsAsusPowerCtrlService.apk",
+      "package": "com.asus.ims.powerctrl",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:af090c28a779d5b5"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsAsusVibrationService/ImsAsusVibrationService.apk",
+      "package": "com.asus.ims.vibration",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:d039a2f96b9552fb"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsExtDispCtrlService/ImsExtDispCtrlService.apk",
+      "package": "com.asus.ims.extdispctrl",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:7ee09ee0bec02063"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsFreeformService/ImsFreeformService.apk",
+      "package": "com.asus.ims.freeform",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:c5077aae2b24d15c"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsPhyKeyCtrlService/ImsPhyKeyCtrlService.apk",
+      "package": "com.asus.ims.phykeyctrl",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:75f96810fdb8f3a7"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsRogAFKService/ImsRogAFKService.apk",
+      "package": "com.asus.ims.rogafkservice",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:fbc5b7da1da3da35"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsRogProxyService/ImsRogProxyService.apk",
+      "package": "com.asus.ims.rogproxy",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:d45752c7d8fc5110"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsSmartReadService/ImsSmartReadService.apk",
+      "package": "com.asus.ims.smartread",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:cd200d9a4812977a"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsTwinAppsService/ImsTwinAppsService.apk",
+      "package": "com.asus.ims.twinapps",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:0011dadc9e02cab3"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/ImsWatermarkService/ImsWatermarkService.apk",
+      "package": "com.asus.ims.watermark",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:3266350a8050ed32"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/MtkTeleService/MtkTeleService.apk",
+      "package": "com.android.phone",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.phone",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:bb400530a42050e4"
+      ],
+      "priv_perm_count": 44,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 37,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/MtkTelephonyProvider/MtkTelephonyProvider.apk",
+      "package": "com.android.providers.telephony",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.phone",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:d7841de34240db01"
+      ],
+      "priv_perm_count": 6,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 2,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system_ext",
+      "runtime_path": "/system_ext/priv-app/CarrierConfig/CarrierConfig.apk",
+      "package": "com.android.carrierconfig",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "1.0.0",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:7f8aa024f0c96e71"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system_ext",
+      "runtime_path": "/system_ext/priv-app/ImsService/ImsService.apk",
+      "package": "com.mediatek.ims",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.phone",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:a547046674b78849"
+      ],
+      "priv_perm_count": 7,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system_ext",
+      "runtime_path": "/system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk",
+      "package": "com.mediatek.telephony",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.phone",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:a0da70fb8c2799e7"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/app/ASUSAR/ASUSAR.apk",
+      "package": "com.moonshine.rogphonear",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "1.2",
+      "targetSdkVersion": 31,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "cert_blocks": [],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 1,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/TetheringOverlayRes.apk",
+      "package": "asusims.overlay.tethering",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.google.android.networkstack.tethering",
+      "overlay_priority": 1,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:3c381d4dd69cbb15"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/ServiceConnectivityResourcesOverlayRes.apk",
+      "package": "asusims.overlay.connectivity.resources",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.google.android.connectivity.resources",
+      "overlay_priority": 201,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:c5ffb43e4de3b02d"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/NetworkStackOverlayRes.apk",
+      "package": "asusims.overlay.networkstack",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.google.android.networkstack",
+      "overlay_priority": 1,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:8bf7cd174436452d"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/DocumentsUiAospOverlayRes.apk",
+      "package": "asusims.overlay.aosp.documentsui",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.android.documentsui",
+      "overlay_priority": 1,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:7b697eda0cc31b76"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/AsusImsOverlayRes.apk",
+      "package": "asusims.overlay.common",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "android",
+      "overlay_priority": 700,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:f47a3dea323b896e"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/priv-app/ImsServiceEntitlement/ImsServiceEntitlement.apk",
+      "package": "com.android.imsserviceentitlement",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:a37ff07ab7aa4202"
+      ],
+      "priv_perm_count": 2,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 4,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/priv-app/Phonesky/Phonesky.apk",
+      "package": "com.android.vending",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "43.5.26-29 [0] [PR] 693462648",
+      "targetSdkVersion": 35,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "cert_blocks": [],
+      "priv_perm_count": 35,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 92,
+      "selinux": "u:object_r:system_file:s0"
+    }
+  ],
+  "ims_apk_radio_interface_refs": {
+    "/system/priv-app/ImsAlternativeDisplayService/ImsAlternativeDisplayService.apk": [],
+    "/system/priv-app/ImsAsusBrightnessService/ImsAsusBrightnessService.apk": [],
+    "/system/priv-app/ImsAsusConfigManager/ImsAsusConfigManager.apk": [],
+    "/system/priv-app/ImsAsusDevicePolicyManagerService/ImsAsusDevicePolicyManagerService.apk": [],
+    "/system/priv-app/ImsAsusEvtLogService/ImsAsusEvtLogService.apk": [],
+    "/system/priv-app/ImsAsusForceDarkService/ImsAsusForceDarkService.apk": [],
+    "/system/priv-app/ImsAsusObserverService/ImsAsusObserverService.apk": [],
+    "/system/priv-app/ImsAsusOptiFlexService/ImsAsusOptiFlexService.apk": [],
+    "/system/priv-app/ImsAsusPackageInstallerProxyService/ImsAsusPackageInstallerProxyService.apk": [],
+    "/system/priv-app/ImsAsusPointerListenerProxyService/ImsAsusPointerListenerProxyService.apk": [],
+    "/system/priv-app/ImsAsusPowerCtrlService/ImsAsusPowerCtrlService.apk": [],
+    "/system/priv-app/ImsAsusVibrationService/ImsAsusVibrationService.apk": [],
+    "/system/priv-app/ImsExtDispCtrlService/ImsExtDispCtrlService.apk": [],
+    "/system/priv-app/ImsFreeformService/ImsFreeformService.apk": [],
+    "/system/priv-app/ImsPhyKeyCtrlService/ImsPhyKeyCtrlService.apk": [],
+    "/system/priv-app/ImsRogAFKService/ImsRogAFKService.apk": [],
+    "/system/priv-app/ImsRogProxyService/ImsRogProxyService.apk": [],
+    "/system/priv-app/ImsSmartReadService/ImsSmartReadService.apk": [],
+    "/system/priv-app/ImsTwinAppsService/ImsTwinAppsService.apk": [],
+    "/system/priv-app/ImsWatermarkService/ImsWatermarkService.apk": [],
+    "/system_ext/priv-app/ImsService/ImsService.apk": [
+      "android.hardware.radio.RadioConst",
+      "android.hardware.radio.RadioResponseInfo",
+      "android.hardware.radio.RadioResponseInfoModem",
+      "android.hardware.radio.messaging.CdmaBroadcastSmsConfigInfo",
+      "android.hardware.radio.messaging.CdmaSmsAck",
+      "android.hardware.radio.messaging.CdmaSmsAddress",
+      "android.hardware.radio.messaging.CdmaSmsMessage",
+      "android.hardware.radio.messaging.CdmaSmsSubaddress",
+      "android.hardware.radio.messaging.CdmaSmsWriteArgs",
+      "android.hardware.radio.messaging.GsmBroadcastSmsConfigInfo",
+      "android.hardware.radio.messaging.GsmSmsMessage",
+      "android.hardware.radio.messaging.ImsSmsMessage",
+      "android.hardware.radio.messaging.SendSmsResult",
+      "android.hardware.radio.messaging.SmsWriteArgs",
+      "android.hardware.radio.modem.ActivityStatsInfo",
+      "android.hardware.radio.modem.ActivityStatsTechSpecificInfo",
+      "android.hardware.radio.modem.HardwareConfig",
+      "android.hardware.radio.modem.HardwareConfigModem",
+      "android.hardware.radio.modem.HardwareConfigSim",
+      "android.hardware.radio.modem.ImeiInfo",
+      "android.hardware.radio.modem.NvWriteItem",
+      "android.hardware.radio.modem.RadioCapability",
+      "android.hardware.radio.network.AccessTechnologySpecificInfo.cdmaInfo",
+      "android.hardware.radio.network.AccessTechnologySpecificInfo.eutranInfo",
+      "android.hardware.radio.network.AccessTechnologySpecificInfo.geranDtmSupported",
+      "android.hardware.radio.network.AccessTechnologySpecificInfo.ngranNrVopsInfo",
+      "android.hardware.radio.network.AccessTechnologySpecificInfo.noinit",
+      "android.hardware.radio.network.BarringInfo",
+      "android.hardware.radio.network.BarringTypeSpecificInfo",
+      "android.hardware.radio.network.Cdma2000RegistrationInfo",
+      "android.hardware.radio.network.CdmaSignalStrength",
+      "android.hardware.radio.network.CellIdentity.cdma",
+      "android.hardware.radio.network.CellIdentity.gsm",
+      "android.hardware.radio.network.CellIdentity.lte",
+      "android.hardware.radio.network.CellIdentity.noinit",
+      "android.hardware.radio.network.CellIdentity.nr",
+      "android.hardware.radio.network.CellIdentity.tdscdma",
+      "android.hardware.radio.network.CellIdentity.wcdma",
+      "android.hardware.radio.network.CellIdentityCdma",
+      "android.hardware.radio.network.CellIdentityGsm"
+    ],
+    "/product/overlay/TetheringOverlayRes.apk": [],
+    "/product/overlay/ServiceConnectivityResourcesOverlayRes.apk": [],
+    "/product/overlay/NetworkStackOverlayRes.apk": [],
+    "/product/overlay/DocumentsUiAospOverlayRes.apk": [],
+    "/product/overlay/AsusImsOverlayRes.apk": [],
+    "/product/priv-app/ImsServiceEntitlement/ImsServiceEntitlement.apk": []
+  },
+  "radio_vintf_hals": [
+    {
+      "name": "android.hardware.radio",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "1.2"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadio",
+          "instances": [
+            "em1",
+            "em2",
+            "imsAospSlot1",
+            "imsAospSlot2",
+            "se1",
+            "se2",
+            "slot1",
+            "slot2"
+          ]
+        },
+        {
+          "name": "ISap",
+          "instances": [
+            "slot1",
+            "slot2"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@1.2::IRadio/em1",
+        "@1.2::IRadio/em2",
+        "@1.2::IRadio/imsAospSlot1",
+        "@1.2::IRadio/imsAospSlot2",
+        "@1.2::IRadio/se1",
+        "@1.2::IRadio/se2",
+        "@1.2::IRadio/slot1",
+        "@1.2::IRadio/slot2",
+        "@1.2::ISap/slot1",
+        "@1.2::ISap/slot2",
+        "@1.6::IRadio/em1",
+        "@1.6::IRadio/em2",
+        "@1.6::IRadio/imsAospSlot1",
+        "@1.6::IRadio/imsAospSlot2",
+        "@1.6::IRadio/se1",
+        "@1.6::IRadio/se2",
+        "@1.6::IRadio/slot1",
+        "@1.6::IRadio/slot2"
+      ]
+    },
+    {
+      "name": "android.hardware.radio.config",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "1.3"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadioConfig",
+          "instances": [
+            "default"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@1.3::IRadioConfig/default"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.mtkradioex",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IMtkRadioEx",
+          "instances": [
+            "imsSlot1",
+            "imsSlot2",
+            "mtkAssist1",
+            "mtkAssist2",
+            "mtkCap1",
+            "mtkCap2",
+            "mtkEm1",
+            "mtkEm2",
+            "mtkRcs1",
+            "mtkRcs2",
+            "mtkRsu1",
+            "mtkRsu2",
+            "mtkSe1",
+            "mtkSe2",
+            "mtkSlot1",
+            "mtkSlot2",
+            "mtkSmartRatSwitch1",
+            "mtkSmartRatSwitch2"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IMtkRadioEx/imsSlot1",
+        "@3.0::IMtkRadioEx/imsSlot2",
+        "@3.0::IMtkRadioEx/mtkAssist1",
+        "@3.0::IMtkRadioEx/mtkAssist2",
+        "@3.0::IMtkRadioEx/mtkCap1",
+        "@3.0::IMtkRadioEx/mtkCap2",
+        "@3.0::IMtkRadioEx/mtkEm1",
+        "@3.0::IMtkRadioEx/mtkEm2",
+        "@3.0::IMtkRadioEx/mtkRcs1",
+        "@3.0::IMtkRadioEx/mtkRcs2",
+        "@3.0::IMtkRadioEx/mtkRsu1",
+        "@3.0::IMtkRadioEx/mtkRsu2",
+        "@3.0::IMtkRadioEx/mtkSe1",
+        "@3.0::IMtkRadioEx/mtkSe2",
+        "@3.0::IMtkRadioEx/mtkSlot1",
+        "@3.0::IMtkRadioEx/mtkSlot2",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch1",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch2"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.videotelephony",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "1.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IVideoTelephony",
+          "instances": [
+            "default"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@1.0::IVideoTelephony/default"
+      ]
+    },
+    {
+      "name": "android.hardware.radio",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "1.2"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadio",
+          "instances": [
+            "em1",
+            "em2",
+            "em3",
+            "imsAospSlot1",
+            "imsAospSlot2",
+            "imsAospSlot3",
+            "se1",
+            "se2",
+            "se3",
+            "slot1",
+            "slot2",
+            "slot3"
+          ]
+        },
+        {
+          "name": "ISap",
+          "instances": [
+            "slot1",
+            "slot2",
+            "slot3"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@1.2::IRadio/em1",
+        "@1.2::IRadio/em2",
+        "@1.2::IRadio/em3",
+        "@1.2::IRadio/imsAospSlot1",
+        "@1.2::IRadio/imsAospSlot2",
+        "@1.2::IRadio/imsAospSlot3",
+        "@1.2::IRadio/se1",
+        "@1.2::IRadio/se2",
+        "@1.2::IRadio/se3",
+        "@1.2::IRadio/slot1",
+        "@1.2::IRadio/slot2",
+        "@1.2::IRadio/slot3",
+        "@1.2::ISap/slot1",
+        "@1.2::ISap/slot2",
+        "@1.2::ISap/slot3",
+        "@1.6::IRadio/em1",
+        "@1.6::IRadio/em2",
+        "@1.6::IRadio/em3",
+        "@1.6::IRadio/imsAospSlot1",
+        "@1.6::IRadio/imsAospSlot2",
+        "@1.6::IRadio/imsAospSlot3",
+        "@1.6::IRadio/se1",
+        "@1.6::IRadio/se2",
+        "@1.6::IRadio/se3",
+        "@1.6::IRadio/slot1",
+        "@1.6::IRadio/slot2",
+        "@1.6::IRadio/slot3"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.mtkradioex",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IMtkRadioEx",
+          "instances": [
+            "imsSlot1",
+            "imsSlot2",
+            "imsSlot3",
+            "mtkAssist1",
+            "mtkAssist2",
+            "mtkAssist3",
+            "mtkCap1",
+            "mtkCap2",
+            "mtkCap3",
+            "mtkEm1",
+            "mtkEm2",
+            "mtkEm3",
+            "mtkRcs1",
+            "mtkRcs2",
+            "mtkRcs3",
+            "mtkRsu1",
+            "mtkRsu2",
+            "mtkRsu3",
+            "mtkSe1",
+            "mtkSe2",
+            "mtkSe3",
+            "mtkSlot1",
+            "mtkSlot2",
+            "mtkSlot3",
+            "mtkSmartRatSwitch1",
+            "mtkSmartRatSwitch2",
+            "mtkSmartRatSwitch3"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IMtkRadioEx/imsSlot1",
+        "@3.0::IMtkRadioEx/imsSlot2",
+        "@3.0::IMtkRadioEx/imsSlot3",
+        "@3.0::IMtkRadioEx/mtkAssist1",
+        "@3.0::IMtkRadioEx/mtkAssist2",
+        "@3.0::IMtkRadioEx/mtkAssist3",
+        "@3.0::IMtkRadioEx/mtkCap1",
+        "@3.0::IMtkRadioEx/mtkCap2",
+        "@3.0::IMtkRadioEx/mtkCap3",
+        "@3.0::IMtkRadioEx/mtkEm1",
+        "@3.0::IMtkRadioEx/mtkEm2",
+        "@3.0::IMtkRadioEx/mtkEm3",
+        "@3.0::IMtkRadioEx/mtkRcs1",
+        "@3.0::IMtkRadioEx/mtkRcs2",
+        "@3.0::IMtkRadioEx/mtkRcs3",
+        "@3.0::IMtkRadioEx/mtkRsu1",
+        "@3.0::IMtkRadioEx/mtkRsu2",
+        "@3.0::IMtkRadioEx/mtkRsu3",
+        "@3.0::IMtkRadioEx/mtkSe1",
+        "@3.0::IMtkRadioEx/mtkSe2",
+        "@3.0::IMtkRadioEx/mtkSe3",
+        "@3.0::IMtkRadioEx/mtkSlot1",
+        "@3.0::IMtkRadioEx/mtkSlot2",
+        "@3.0::IMtkRadioEx/mtkSlot3",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch1",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch2",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch3"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.radio_op",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadioOp",
+          "instances": [
+            "OpImsRILd1",
+            "OpImsRILd2",
+            "OpImsRILd3",
+            "slot1",
+            "slot2",
+            "slot3"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IRadioOp/OpImsRILd1",
+        "@3.0::IRadioOp/OpImsRILd2",
+        "@3.0::IRadioOp/OpImsRILd3",
+        "@3.0::IRadioOp/slot1",
+        "@3.0::IRadioOp/slot2",
+        "@3.0::IRadioOp/slot3"
+      ]
+    },
+    {
+      "name": "android.hardware.radio",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "1.2"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadio",
+          "instances": [
+            "em1",
+            "imsAospSlot1",
+            "se1",
+            "slot1"
+          ]
+        },
+        {
+          "name": "ISap",
+          "instances": [
+            "slot1"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@1.2::IRadio/em1",
+        "@1.2::IRadio/imsAospSlot1",
+        "@1.2::IRadio/se1",
+        "@1.2::IRadio/slot1",
+        "@1.2::ISap/slot1",
+        "@1.6::IRadio/em1",
+        "@1.6::IRadio/imsAospSlot1",
+        "@1.6::IRadio/se1",
+        "@1.6::IRadio/slot1"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.mtkradioex",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IMtkRadioEx",
+          "instances": [
+            "imsSlot1",
+            "mtkAssist1",
+            "mtkCap1",
+            "mtkEm1",
+            "mtkRcs1",
+            "mtkRsu1",
+            "mtkSe1",
+            "mtkSlot1",
+            "mtkSmartRatSwitch1"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IMtkRadioEx/imsSlot1",
+        "@3.0::IMtkRadioEx/mtkAssist1",
+        "@3.0::IMtkRadioEx/mtkCap1",
+        "@3.0::IMtkRadioEx/mtkEm1",
+        "@3.0::IMtkRadioEx/mtkRcs1",
+        "@3.0::IMtkRadioEx/mtkRsu1",
+        "@3.0::IMtkRadioEx/mtkSe1",
+        "@3.0::IMtkRadioEx/mtkSlot1",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch1"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.radio_op",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadioOp",
+          "instances": [
+            "OpImsRILd1",
+            "slot1"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IRadioOp/OpImsRILd1",
+        "@3.0::IRadioOp/slot1"
+      ]
+    },
+    {
+      "name": "android.hardware.radio",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "1.2"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadio",
+          "instances": [
+            "em1",
+            "em2",
+            "em3",
+            "em4",
+            "imsAospSlot1",
+            "imsAospSlot2",
+            "imsAospSlot3",
+            "imsAospSlot4",
+            "se1",
+            "se2",
+            "se3",
+            "se4",
+            "slot1",
+            "slot2",
+            "slot3",
+            "slot4"
+          ]
+        },
+        {
+          "name": "ISap",
+          "instances": [
+            "slot1",
+            "slot2",
+            "slot3",
+            "slot4"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@1.2::IRadio/em1",
+        "@1.2::IRadio/em2",
+        "@1.2::IRadio/em3",
+        "@1.2::IRadio/em4",
+        "@1.2::IRadio/imsAospSlot1",
+        "@1.2::IRadio/imsAospSlot2",
+        "@1.2::IRadio/imsAospSlot3",
+        "@1.2::IRadio/imsAospSlot4",
+        "@1.2::IRadio/se1",
+        "@1.2::IRadio/se2",
+        "@1.2::IRadio/se3",
+        "@1.2::IRadio/se4",
+        "@1.2::IRadio/slot1",
+        "@1.2::IRadio/slot2",
+        "@1.2::IRadio/slot3",
+        "@1.2::IRadio/slot4",
+        "@1.2::ISap/slot1",
+        "@1.2::ISap/slot2",
+        "@1.2::ISap/slot3",
+        "@1.2::ISap/slot4",
+        "@1.6::IRadio/em1",
+        "@1.6::IRadio/em2",
+        "@1.6::IRadio/em3",
+        "@1.6::IRadio/em4",
+        "@1.6::IRadio/imsAospSlot1",
+        "@1.6::IRadio/imsAospSlot2",
+        "@1.6::IRadio/imsAospSlot3",
+        "@1.6::IRadio/imsAospSlot4",
+        "@1.6::IRadio/se1",
+        "@1.6::IRadio/se2",
+        "@1.6::IRadio/se3",
+        "@1.6::IRadio/se4",
+        "@1.6::IRadio/slot1",
+        "@1.6::IRadio/slot2",
+        "@1.6::IRadio/slot3",
+        "@1.6::IRadio/slot4"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.mtkradioex",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IMtkRadioEx",
+          "instances": [
+            "imsSlot1",
+            "imsSlot2",
+            "imsSlot3",
+            "imsSlot4",
+            "mtkAssist1",
+            "mtkAssist2",
+            "mtkAssist3",
+            "mtkAssist4",
+            "mtkCap1",
+            "mtkCap2",
+            "mtkCap3",
+            "mtkCap4",
+            "mtkEm1",
+            "mtkEm2",
+            "mtkEm3",
+            "mtkEm4",
+            "mtkRcs1",
+            "mtkRcs2",
+            "mtkRcs3",
+            "mtkRcs4",
+            "mtkRsu1",
+            "mtkRsu2",
+            "mtkRsu3",
+            "mtkRsu4",
+            "mtkSe1",
+            "mtkSe2",
+            "mtkSe3",
+            "mtkSe4",
+            "mtkSlot1",
+            "mtkSlot2",
+            "mtkSlot3",
+            "mtkSlot4",
+            "mtkSmartRatSwitch1",
+            "mtkSmartRatSwitch2",
+            "mtkSmartRatSwitch3",
+            "mtkSmartRatSwitch4"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IMtkRadioEx/imsSlot1",
+        "@3.0::IMtkRadioEx/imsSlot2",
+        "@3.0::IMtkRadioEx/imsSlot3",
+        "@3.0::IMtkRadioEx/imsSlot4",
+        "@3.0::IMtkRadioEx/mtkAssist1",
+        "@3.0::IMtkRadioEx/mtkAssist2",
+        "@3.0::IMtkRadioEx/mtkAssist3",
+        "@3.0::IMtkRadioEx/mtkAssist4",
+        "@3.0::IMtkRadioEx/mtkCap1",
+        "@3.0::IMtkRadioEx/mtkCap2",
+        "@3.0::IMtkRadioEx/mtkCap3",
+        "@3.0::IMtkRadioEx/mtkCap4",
+        "@3.0::IMtkRadioEx/mtkEm1",
+        "@3.0::IMtkRadioEx/mtkEm2",
+        "@3.0::IMtkRadioEx/mtkEm3",
+        "@3.0::IMtkRadioEx/mtkEm4",
+        "@3.0::IMtkRadioEx/mtkRcs1",
+        "@3.0::IMtkRadioEx/mtkRcs2",
+        "@3.0::IMtkRadioEx/mtkRcs3",
+        "@3.0::IMtkRadioEx/mtkRcs4",
+        "@3.0::IMtkRadioEx/mtkRsu1",
+        "@3.0::IMtkRadioEx/mtkRsu2",
+        "@3.0::IMtkRadioEx/mtkRsu3",
+        "@3.0::IMtkRadioEx/mtkRsu4",
+        "@3.0::IMtkRadioEx/mtkSe1",
+        "@3.0::IMtkRadioEx/mtkSe2",
+        "@3.0::IMtkRadioEx/mtkSe3",
+        "@3.0::IMtkRadioEx/mtkSe4",
+        "@3.0::IMtkRadioEx/mtkSlot1",
+        "@3.0::IMtkRadioEx/mtkSlot2",
+        "@3.0::IMtkRadioEx/mtkSlot3",
+        "@3.0::IMtkRadioEx/mtkSlot4",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch1",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch2",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch3",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch4"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.radio_op",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadioOp",
+          "instances": [
+            "OpImsRILd1",
+            "OpImsRILd2",
+            "OpImsRILd3",
+            "OpImsRILd4",
+            "slot1",
+            "slot2",
+            "slot3",
+            "slot4"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IRadioOp/OpImsRILd1",
+        "@3.0::IRadioOp/OpImsRILd2",
+        "@3.0::IRadioOp/OpImsRILd3",
+        "@3.0::IRadioOp/OpImsRILd4",
+        "@3.0::IRadioOp/slot1",
+        "@3.0::IRadioOp/slot2",
+        "@3.0::IRadioOp/slot3",
+        "@3.0::IRadioOp/slot4"
+      ]
+    },
+    {
+      "name": "android.hardware.radio",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "1.2"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadio",
+          "instances": [
+            "em1",
+            "em2",
+            "imsAospSlot1",
+            "imsAospSlot2",
+            "se1",
+            "se2",
+            "slot1",
+            "slot2"
+          ]
+        },
+        {
+          "name": "ISap",
+          "instances": [
+            "slot1",
+            "slot2"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@1.2::IRadio/em1",
+        "@1.2::IRadio/em2",
+        "@1.2::IRadio/imsAospSlot1",
+        "@1.2::IRadio/imsAospSlot2",
+        "@1.2::IRadio/se1",
+        "@1.2::IRadio/se2",
+        "@1.2::IRadio/slot1",
+        "@1.2::IRadio/slot2",
+        "@1.2::ISap/slot1",
+        "@1.2::ISap/slot2",
+        "@1.6::IRadio/em1",
+        "@1.6::IRadio/em2",
+        "@1.6::IRadio/imsAospSlot1",
+        "@1.6::IRadio/imsAospSlot2",
+        "@1.6::IRadio/se1",
+        "@1.6::IRadio/se2",
+        "@1.6::IRadio/slot1",
+        "@1.6::IRadio/slot2"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.mtkradioex",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IMtkRadioEx",
+          "instances": [
+            "imsSlot1",
+            "imsSlot2",
+            "mtkAssist1",
+            "mtkAssist2",
+            "mtkCap1",
+            "mtkCap2",
+            "mtkEm1",
+            "mtkEm2",
+            "mtkRcs1",
+            "mtkRcs2",
+            "mtkRsu1",
+            "mtkRsu2",
+            "mtkSe1",
+            "mtkSe2",
+            "mtkSlot1",
+            "mtkSlot2",
+            "mtkSmartRatSwitch1",
+            "mtkSmartRatSwitch2"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IMtkRadioEx/imsSlot1",
+        "@3.0::IMtkRadioEx/imsSlot2",
+        "@3.0::IMtkRadioEx/mtkAssist1",
+        "@3.0::IMtkRadioEx/mtkAssist2",
+        "@3.0::IMtkRadioEx/mtkCap1",
+        "@3.0::IMtkRadioEx/mtkCap2",
+        "@3.0::IMtkRadioEx/mtkEm1",
+        "@3.0::IMtkRadioEx/mtkEm2",
+        "@3.0::IMtkRadioEx/mtkRcs1",
+        "@3.0::IMtkRadioEx/mtkRcs2",
+        "@3.0::IMtkRadioEx/mtkRsu1",
+        "@3.0::IMtkRadioEx/mtkRsu2",
+        "@3.0::IMtkRadioEx/mtkSe1",
+        "@3.0::IMtkRadioEx/mtkSe2",
+        "@3.0::IMtkRadioEx/mtkSlot1",
+        "@3.0::IMtkRadioEx/mtkSlot2",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch1",
+        "@3.0::IMtkRadioEx/mtkSmartRatSwitch2"
+      ]
+    },
+    {
+      "name": "vendor.mediatek.hardware.radio_op",
+      "format": "hidl",
+      "optional": "false",
+      "max_level": "",
+      "transport": "hwbinder",
+      "versions": [
+        "3.0"
+      ],
+      "interfaces": [
+        {
+          "name": "IRadioOp",
+          "instances": [
+            "OpImsRILd1",
+            "OpImsRILd2",
+            "slot1",
+            "slot2"
+          ]
+        }
+      ],
+      "fqnames": [
+        "@3.0::IRadioOp/OpImsRILd1",
+        "@3.0::IRadioOp/OpImsRILd2",
+        "@3.0::IRadioOp/slot1",
+        "@3.0::IRadioOp/slot2"
+      ]
+    }
+  ],
+  "ril_bins_libs_sample": [
+    "/vendor/bin/epdg_wod",
+    "/vendor/bin/hw/mtkfusionrild",
+    "/vendor/bin/rcs_volte_stack",
+    "/vendor/bin/volte_clientapi_ua",
+    "/vendor/bin/volte_imcb",
+    "/vendor/bin/volte_imsm_93",
+    "/vendor/bin/volte_md_status",
+    "/vendor/bin/volte_rcs_ua",
+    "/vendor/bin/volte_stack",
+    "/vendor/bin/volte_ua",
+    "/vendor/bin/wfca",
+    "/vendor/etc/init/init.volte_imcb.rc",
+    "/vendor/etc/init/init.volte_imsm_93.rc",
+    "/vendor/etc/init/init.volte_md_status.rc",
+    "/vendor/etc/init/init.volte_stack.rc",
+    "/vendor/etc/init/init.volte_ua.rc",
+    "/vendor/etc/init/init.wfca.rc",
+    "/vendor/etc/init/volte_clientapi_ua.rc",
+    "/vendor/etc/init/volte_rcs_ua.rc",
+    "/vendor/lib/librcs_volte_core.so",
+    "/vendor/lib/libvolte_core_shr.so",
+    "/vendor/lib/libvolte_xdmc_shr.so",
+    "/vendor/lib64/libmtk-ril.so"
+  ],
+  "nfc_apks": [
+    {
+      "partition": "system",
+      "runtime_path": "/system/app/NfcNci/NfcNci.apk",
+      "package": "com.android.nfc",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.nfc",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:29ae79d333374f6e"
+      ],
+      "priv_perm_count": 15,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 1,
+      "selinux": "u:object_r:system_file:s0"
+    }
+  ],
+  "nfc_files_sample": [
+    "/system/app/NfcNci",
+    "/system/app/NfcNci/NfcNci.apk",
+    "/system/app/NfcNci/lib",
+    "/system/app/NfcNci/lib/arm64",
+    "/system/app/NfcNci/lib/arm64/libnfc_nci_jni.so",
+    "/system/etc/permissions/com.android.nfc_extras.xml",
+    "/system/framework/arm/boot-com.nxp.nfc.art",
+    "/system/framework/arm/boot-com.nxp.nfc.oat",
+    "/system/framework/arm/boot-com.nxp.nfc.vdex",
+    "/system/framework/arm64/boot-com.nxp.nfc.art",
+    "/system/framework/arm64/boot-com.nxp.nfc.oat",
+    "/system/framework/arm64/boot-com.nxp.nfc.vdex",
+    "/system/framework/boot-com.nxp.nfc.vdex",
+    "/system/framework/com.android.nfc_extras.jar",
+    "/system/lib/android.hardware.nfc-V1-ndk.so",
+    "/system/lib/android.hardware.nfc@1.0.so",
+    "/system/lib/android.hardware.nfc@1.1.so",
+    "/system/lib/android.hardware.nfc@1.2.so",
+    "/system/lib/libnfc-nci.so",
+    "/system/lib/libnfc_nci_jni.so",
+    "/system/lib/libstatslog_nfc.so",
+    "/system/lib/vendor.nxp.nxpnfc@2.0.so",
+    "/system/lib/vendor.nxp.nxpnfc_aidl-V1-ndk.so",
+    "/system/lib64/android.hardware.nfc-V1-ndk.so",
+    "/system/lib64/android.hardware.nfc@1.0.so",
+    "/system/lib64/android.hardware.nfc@1.1.so",
+    "/system/lib64/android.hardware.nfc@1.2.so",
+    "/system/lib64/libnfc-nci.so",
+    "/system/lib64/libnfc_nci_jni.so",
+    "/system/lib64/libstatslog_nfc.so",
+    "/system/lib64/vendor.nxp.nxpnfc@2.0.so",
+    "/system/lib64/vendor.nxp.nxpnfc_aidl-V1-ndk.so",
+    "/system_ext/etc/permissions/com.nxp.nfc.xml",
+    "/system_ext/framework/com.nxp.nfc.jar",
+    "/vendor/bin/hw/android.hardware.nfc@1.2-service",
+    "/vendor/etc/init/init.rock.nfc.rc",
+    "/vendor/etc/libnfc-nci.conf",
+    "/vendor/etc/libnfc-nxp.conf",
+    "/vendor/lib64/android.hardware.nfc@1.0.so",
+    "/vendor/lib64/android.hardware.nfc@1.1.so"
+  ],
+  "wifi_bt_firmware": [
+    "/vendor/firmware/BT_FW.cfg",
+    "/vendor/firmware/WIFI_RAM_CODE_soc2_2_1d_1.bin",
+    "/vendor/firmware/WIFI_RAM_CODE_soc2_2_1e_1.bin",
+    "/vendor/firmware/WMT_SOC.cfg",
+    "/vendor/firmware/soc2_2_ram_bt_1d_1_hdr.bin",
+    "/vendor/firmware/soc2_2_ram_bt_1e_1_hdr.bin",
+    "/vendor/firmware/soc2_2_ram_mcu_1d_1_hdr.bin",
+    "/vendor/firmware/soc2_2_ram_mcu_1e_1_hdr.bin",
+    "/vendor/firmware/soc2_2_ram_wifi_1d_1_hdr.bin",
+    "/vendor/firmware/soc2_2_ram_wifi_1e_1_hdr.bin",
+    "/vendor/firmware/soc_fm_v1_coeff.bin",
+    "/vendor/firmware/soc_fm_v1_patch.bin",
+    "/vendor/firmware/wifi.cfg"
+  ],
+  "tether_wifi_overlays": [
+    {
+      "partition": "system",
+      "runtime_path": "/system/app/AsusWifiPerfService/AsusWifiPerfService.apk",
+      "package": "com.asus.wifiperfservice",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.system",
+      "versionName": "14",
+      "targetSdkVersion": 33,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:fcda7b995ca69888"
+      ],
+      "priv_perm_count": 1,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 1,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "android.uid.networkstack",
+      "versionName": "14-10484568",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:a7ec91d3eb0019d7"
+      ],
+      "priv_perm_count": 3,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-xxxhdpi.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "",
+      "targetSdkVersion": null,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:3024e6dbd2df7f9a"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-xxhdpi.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "",
+      "targetSdkVersion": null,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:33f9b490c42662fd"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-xhdpi.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "",
+      "targetSdkVersion": null,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:4c54bf92aa0edc59"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-tvdpi.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "",
+      "targetSdkVersion": null,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:913f38f0118a9d81"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-mdpi.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "",
+      "targetSdkVersion": null,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:45fa8fbbc4efdc92"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-ldpi.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "",
+      "targetSdkVersion": null,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:e000213d75b45bf1"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-hdpi.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "",
+      "targetSdkVersion": null,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:7e7f2a58b0c1a0ea"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "system",
+      "runtime_path": "/system/priv-app/NetworkStackGoogle/NetworkStackGoogle-arm64_v8a.apk",
+      "package": "com.google.android.networkstack",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "",
+      "targetSdkVersion": null,
+      "abis": [
+        "arm64-v8a"
+      ],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:72a3c495fe5ef74f"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/TetheringOverlayRes.apk",
+      "package": "asusims.overlay.tethering",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.google.android.networkstack.tethering",
+      "overlay_priority": 1,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:3c381d4dd69cbb15"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/ServiceConnectivityResourcesOverlayRes.apk",
+      "package": "asusims.overlay.connectivity.resources",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.google.android.connectivity.resources",
+      "overlay_priority": 201,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:c5ffb43e4de3b02d"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/NetworkStackOverlayRes.apk",
+      "package": "asusims.overlay.networkstack",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.google.android.networkstack",
+      "overlay_priority": 1,
+      "sharedUserId": "",
+      "versionName": "14",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:8bf7cd174436452d"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/WifiResMainlineOverlay/WifiResMainlineOverlay.apk",
+      "package": "com.android.wifi.mainline.resources.overlay",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.google.android.wifi.resources",
+      "overlay_priority": 0,
+      "sharedUserId": "",
+      "versionName": "1.0",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:b0aa00fe8bf46bca"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/overlay/WifiResOverlay/WifiResOverlay.apk",
+      "package": "com.android.wifi.resources.overlay",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.android.wifi.resources",
+      "overlay_priority": 0,
+      "sharedUserId": "",
+      "versionName": "1.0",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:f885b56ce8d7c3f8"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "product",
+      "runtime_path": "/product/priv-app/TetheringEntitlement/TetheringEntitlement.apk",
+      "package": "com.google.android.tetheringentitlement",
+      "is_priv_app": true,
+      "is_overlay": false,
+      "overlay_target": "",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "104.1.629819076",
+      "targetSdkVersion": 34,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:9a5e79a9f72cd8e1"
+      ],
+      "priv_perm_count": 5,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 1,
+      "selinux": "u:object_r:system_file:s0"
+    },
+    {
+      "partition": "vendor",
+      "runtime_path": "/vendor/app/GoogleNetworkStackResOverlay/GoogleNetworkStackResOverlay.apk",
+      "package": "com.google.android.networkstack.overlay",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "com.google.android.networkstack",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "12",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:6c39085e16e0a0b8"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:vendor_app_file:s0"
+    },
+    {
+      "partition": "vendor",
+      "runtime_path": "/vendor/app/GoogleTetheringResOverlay/GoogleTetheringResOverlay.apk",
+      "package": "com.google.android.networkstack.tethering.overlay",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "com.google.android.networkstack.tethering",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "12",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:0f5d07041a7362f7"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:vendor_app_file:s0"
+    },
+    {
+      "partition": "vendor",
+      "runtime_path": "/vendor/app/InProcessTetheringResOverlay/InProcessTetheringResOverlay.apk",
+      "package": "com.android.networkstack.tethering.inprocess.overlay",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "com.android.networkstack.tethering.inprocess",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "12",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:cf541ca254e72e8c"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:vendor_app_file:s0"
+    },
+    {
+      "partition": "vendor",
+      "runtime_path": "/vendor/app/NetworkStackInProcessResOverlay/NetworkStackInProcessResOverlay.apk",
+      "package": "com.android.networkstack.inprocess.overlay",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "com.android.networkstack.inprocess",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "12",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:95033d75c1b33071"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:vendor_app_file:s0"
+    },
+    {
+      "partition": "vendor",
+      "runtime_path": "/vendor/app/NetworkStackResOverlay/NetworkStackResOverlay.apk",
+      "package": "com.android.networkstack.overlay",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "com.android.networkstack",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "12",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:0bb3a737b7a81308"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:vendor_app_file:s0"
+    },
+    {
+      "partition": "vendor",
+      "runtime_path": "/vendor/app/TetheringResOverlay/TetheringResOverlay.apk",
+      "package": "com.android.networkstack.tethering.overlay",
+      "is_priv_app": false,
+      "is_overlay": false,
+      "overlay_target": "com.android.networkstack.tethering",
+      "overlay_priority": null,
+      "sharedUserId": "",
+      "versionName": "12",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:698ee61fa9ea0699"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:vendor_app_file:s0"
+    },
+    {
+      "partition": "vendor",
+      "runtime_path": "/vendor/overlay/WifiResMainlineOverlay/WifiResMainlineOverlay.apk",
+      "package": "com.android.wifi.mainline.resources.overlay",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.google.android.wifi.resources",
+      "overlay_priority": 0,
+      "sharedUserId": "",
+      "versionName": "1.0",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:b0aa00fe8bf46bca"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:vendor_overlay_file:s0"
+    },
+    {
+      "partition": "vendor",
+      "runtime_path": "/vendor/overlay/WifiResOverlay/WifiResOverlay.apk",
+      "package": "com.android.wifi.resources.overlay",
+      "is_priv_app": false,
+      "is_overlay": true,
+      "overlay_target": "com.android.wifi.resources",
+      "overlay_priority": 0,
+      "sharedUserId": "",
+      "versionName": "1.0",
+      "targetSdkVersion": 31,
+      "abis": [],
+      "cert_blocks": [
+        "META-INF/CERT.RSA:f885b56ce8d7c3f8"
+      ],
+      "priv_perm_count": 0,
+      "missing_allowlist_perms": [],
+      "exported_unprotected_count": 0,
+      "selinux": "u:object_r:vendor_overlay_file:s0"
+    }
+  ],
+  "thermal_files_sample": [
+    "/system/lib/android.hardware.thermal-V1-ndk.so",
+    "/system/lib/android.hardware.thermal@1.0.so",
+    "/system/lib64/android.hardware.thermal-V1-ndk.so",
+    "/system/lib64/android.hardware.thermal@1.0.so",
+    "/system/lib64/android.hardware.thermal@2.0.so",
+    "/system_ext/bin/thermald",
+    "/system_ext/etc/init/init.thermald.rc",
+    "/vendor/bin/hw/android.hardware.thermal@2.0-service.mtk",
+    "/vendor/bin/mi_thermald",
+    "/vendor/bin/thermal_core",
+    "/vendor/bin/thermal_intf",
+    "/vendor/etc/init/android.hardware.thermal@2.0-service.mtk.rc",
+    "/vendor/etc/init/init.thermal_core.rc",
+    "/vendor/etc/thermal",
+    "/vendor/etc/thermal-arvr.conf",
+    "/vendor/etc/thermal-camera.conf",
+    "/vendor/etc/thermal-chg-only.conf",
+    "/vendor/etc/thermal-class0.conf",
+    "/vendor/etc/thermal-map.conf",
+    "/vendor/etc/thermal-mgame.conf",
+    "/vendor/etc/thermal-nolimits.conf",
+    "/vendor/etc/thermal-normal.conf",
+    "/vendor/etc/thermal-phone.conf",
+    "/vendor/etc/thermal-tgame.conf",
+    "/vendor/etc/thermal-video.conf",
+    "/vendor/etc/thermal-videochat.conf",
+    "/vendor/etc/thermal-youtube.conf",
+    "/vendor/etc/thermal/disable_skin_control.conf",
+    "/vendor/etc/thermal/disable_thermal.conf",
+    "/vendor/etc/thermal/disable_thermal_temp.conf",
+    "/vendor/etc/thermal/disable_throttling.conf",
+    "/vendor/etc/thermal/thermal.conf",
+    "/vendor/etc/thermal/thermal_mtbf.conf",
+    "/vendor/etc/thermal/thermal_policy_00.conf",
+    "/vendor/etc/thermal/thermal_policy_02.conf"
+  ],
+  "power_files_sample": [
+    "/system/lib64/android.hardware.health@1.0.so",
+    "/system/lib64/android.hardware.health@2.0.so",
+    "/system/lib64/android.hardware.health@2.1.so",
+    "/system_ext/lib/vendor.mediatek.hardware.mtkpower-V1-ndk.so",
+    "/system_ext/lib/vendor.mediatek.hardware.mtkpower@1.0.so",
+    "/system_ext/lib/vendor.mediatek.hardware.mtkpower@1.1.so",
+    "/system_ext/lib/vendor.mediatek.hardware.mtkpower@1.2.so",
+    "/system_ext/lib/vendor.mediatek.hardware.mtkpower_applist-V1-ndk.so",
+    "/system_ext/lib/vendor.mediatek.hardware.mtkpower_applist-V1-ndk.so.hbtf",
+    "/system_ext/lib64/vendor.mediatek.hardware.mtkpower-V1-ndk.so",
+    "/system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.0.so",
+    "/system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.1.so",
+    "/system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.2.so",
+    "/system_ext/lib64/vendor.mediatek.hardware.mtkpower_applist-V1-ndk.so",
+    "/vendor/bin/fuelgauged",
+    "/vendor/bin/fuelgauged_nvram",
+    "/vendor/bin/hw/android.hardware.health@2.1-service",
+    "/vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service",
+    "/vendor/bin/hw/vendor.xiaomi.hardware.micharge@1.0-service",
+    "/vendor/etc/init/android.hardware.health@2.1-service.rc",
+    "/vendor/etc/init/fuelgauged_init.rc",
+    "/vendor/etc/init/fuelgauged_nvram_init.rc",
+    "/vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-init.rc",
+    "/vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-service.rc",
+    "/vendor/etc/init/vendor.xiaomi.hardware.micharge@1.0-service.rc",
+    "/vendor/etc/vintf/manifest/android.hardware.health@2.1.xml",
+    "/vendor/etc/vintf/manifest/vendor.xiaomi.hardware.micharge@1.0.xml",
+    "/vendor/lib/android.hardware.health@1.0.so",
+    "/vendor/lib/android.hardware.health@2.0.so",
+    "/vendor/lib/android.hardware.health@2.1.so",
+    "/vendor/lib/hw/android.hardware.health@2.0-impl-2.1.so",
+    "/vendor/lib/hw/vendor.mediatek.hardware.mtkpower@1.2-impl.so",
+    "/vendor/lib/hw/vendor.xiaomi.hardware.micharge@1.0-impl.so",
+    "/vendor/lib/vendor.mediatek.hardware.mtkpower@1.0.so",
+    "/vendor/lib/vendor.mediatek.hardware.mtkpower@1.1.so"
+  ],
+  "touch_and_fp_kos": [
+    "vendor_ramdisk/lib/modules/nt36672c.ko",
+    "vendor_ramdisk/lib/modules/panel-nt36672c-tianma-fhdp-dsi-vdo-90hz-l19a.ko",
+    "/vendor/lib/modules/nt36672c.ko"
+  ],
+  "fp_files_sample": [
+    "/system/etc/permissions/asus.hardware.fingerprint_earlywakeup.xml",
+    "/system/etc/permissions/asus.hardware.fingerprint_on_display.xml",
+    "/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service",
+    "/vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc",
+    "/vendor/etc/permissions/android.hardware.fingerprint.xml",
+    "/vendor/etc/permissions/com.fingerprints.extension.xml",
+    "/vendor/etc/vintf/manifest/android.hardware.biometrics.fingerprint@2.1-service.xml",
+    "/vendor/framework/com.fingerprints.extension.jar",
+    "/vendor/lib64/android.hardware.biometrics.fingerprint@2.1.so",
+    "/vendor/lib64/com.fingerprints.extension@1.0.so",
+    "/vendor/lib64/hw/fingerprint.fpc.so",
+    "/vendor/lib64/hw/fingerprint.goodix.so",
+    "/vendor/lib64/libgoodixhwfingerprint.so",
+    "/vendor/lib64/libvendor.goodix.hardware.biometrics.fingerprint@2.1.so",
+    "/vendor/lib64/vendor.xiaomi.hardware.fingerprintextension@1.0.so"
+  ],
+  "asus_gesture_node_refs": [],
+  "kernel_config_highlights": [
+    "CONFIG_CGROUP_BPF=y",
+    "CONFIG_BPF=y",
+    "CONFIG_BPF_SYSCALL=y",
+    "CONFIG_ARCH_WANT_DEFAULT_BPF_JIT=y",
+    "CONFIG_BPF_JIT_ALWAYS_ON=y",
+    "CONFIG_BPF_JIT_DEFAULT_ON=y",
+    "CONFIG_KPROBES=y",
+    "CONFIG_HAVE_KPROBES=y",
+    "CONFIG_HAVE_ASM_MODVERSIONS=y",
+    "CONFIG_MODULES_USE_ELF_RELA=y",
+    "CONFIG_MODULES=y",
+    "CONFIG_MODVERSIONS=y",
+    "CONFIG_ASM_MODVERSIONS=y",
+    "CONFIG_MODULES_TREE_LOOKUP=y",
+    "CONFIG_NETFILTER_XT_MATCH_BPF=y",
+    "CONFIG_NET_CLS_BPF=y",
+    "CONFIG_NET_ACT_BPF=y",
+    "CONFIG_BPF_JIT=y",
+    "CONFIG_HAVE_EBPF_JIT=y",
+    "CONFIG_INPUT_TOUCHSCREEN=y",
+    "CONFIG_BPF_LIRC_MODE2=y",
+    "CONFIG_USB_OTG=y",
+    "CONFIG_TYPEC=y",
+    "CONFIG_TYPEC_TCPM=y",
+    "CONFIG_TYPEC_TCPCI=y",
+    "CONFIG_TYPEC_UCSI=y",
+    "CONFIG_F2FS_FS=y",
+    "CONFIG_F2FS_STAT_FS=y",
+    "CONFIG_F2FS_FS_XATTR=y",
+    "CONFIG_F2FS_FS_POSIX_ACL=y",
+    "CONFIG_F2FS_FS_SECURITY=y",
+    "CONFIG_F2FS_FS_COMPRESSION=y",
+    "CONFIG_F2FS_FS_LZO=y",
+    "CONFIG_F2FS_FS_LZ4=y",
+    "CONFIG_F2FS_FS_LZ4HC=y",
+    "CONFIG_F2FS_FS_ZSTD=y",
+    "CONFIG_F2FS_FS_LZORLE=y",
+    "CONFIG_EROFS_FS=y",
+    "CONFIG_EROFS_FS_XATTR=y",
+    "CONFIG_EROFS_FS_POSIX_ACL=y",
+    "CONFIG_EROFS_FS_SECURITY=y",
+    "CONFIG_EROFS_FS_ZIP=y",
+    "CONFIG_EROFS_FS_PCPU_KTHREAD=y",
+    "CONFIG_EROFS_FS_PCPU_KTHREAD_HIPRI=y",
+    "CONFIG_SECURITY_SELINUX=y",
+    "CONFIG_SECURITY_SELINUX_DEVELOP=y",
+    "CONFIG_SECURITY_SELINUX_AVC_STATS=y",
+    "CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE=0",
+    "CONFIG_SECURITY_SELINUX_SIDTAB_HASH_BITS=9",
+    "CONFIG_SECURITY_SELINUX_SID2STR_CACHE_SIZE=256"
+  ]
+}

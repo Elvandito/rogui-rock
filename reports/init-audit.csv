@@ -1,0 +1,495 @@
+context,type,name_or_target,source,line,status,detail
+normal_boot,import,/init.environ.rc,/system/etc/init/hw/init.rc,7,OK,present
+normal_boot,import,/system/etc/init/hw/init.usb.rc,/system/etc/init/hw/init.rc,8,OK,present
+normal_boot,import_dynamic,/init.${ro.hardware}.rc,/system/etc/init/hw/init.rc,9,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import_dynamic,/vendor/etc/init/hw/init.${ro.hardware}.rc,/system/etc/init/hw/init.rc,10,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import,/system/etc/init/hw/init.usb.configfs.rc,/system/etc/init/hw/init.rc,11,OK,present
+normal_boot,import_dynamic,/system/etc/init/hw/init.${ro.zygote}.rc,/system/etc/init/hw/init.rc,12,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import_dynamic,/system/etc/init/hw/init.boringssl.${ro.zygote}.rc,/system/etc/init/hw/init.rc,484,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import,/system/etc/init/hw/init.zygote64.rc,/system/etc/init/hw/init.zygote64_32.rc,1,OK,present
+normal_boot,import,/vendor/etc/ueventd.rc,/system/etc/ueventd.rc,1,OK,present
+normal_boot,import,/odm/etc/ueventd.rc,/system/etc/ueventd.rc,2,MISSING_IMPORT,MISSING
+meta_mode,import,/system_ext/etc/init/hw/vendor_init_as_system.rc,/system_ext/etc/init/hw/meta_init.system.rc,9,OK,present
+meta_mode,import,/init.environ.rc,/system_ext/etc/init/hw/meta_init.system.rc,10,OK,present
+meta_mode,import,/system_ext/etc/init/hw/init.aee.rc,/system_ext/etc/init/hw/meta_init.system.rc,11,OK,present
+meta_mode,import,/system/etc/init/apexd.rc,/system_ext/etc/init/hw/meta_init.system.rc,14,OK,present
+meta_mode,import,/system/etc/init/art_apex_boot_integrity.rc,/system_ext/etc/init/hw/meta_init.system.rc,15,MISSING_IMPORT,MISSING
+meta_mode,import,/system/etc/init/vold.rc,/system_ext/etc/init/hw/meta_init.system.rc,16,OK,present
+meta_mode,import,/system/etc/init/servicemanager.rc,/system_ext/etc/init/hw/meta_init.system.rc,17,OK,present
+meta_mode,import,/system/etc/init/hwservicemanager.rc,/system_ext/etc/init/hw/meta_init.system.rc,18,OK,present
+meta_mode,import,/system/etc/init/android.hidl.allocator@1.0-service.rc,/system_ext/etc/init/hw/meta_init.system.rc,19,OK,present
+meta_mode,import,/system_ext/etc/init/aee_aed.rc,/system_ext/etc/init/hw/meta_init.system.rc,23,OK,present
+meta_mode,import,/system_ext/etc/init/aee_aed64.rc,/system_ext/etc/init/hw/meta_init.system.rc,24,OK,present
+meta_mode,import,/system/etc/init/logd.rc,/system_ext/etc/init/hw/meta_init.system.rc,25,OK,present
+meta_mode,import,/system/etc/init/logd_e.rc,/system_ext/etc/init/hw/meta_init.system.rc,26,MISSING_IMPORT,MISSING
+meta_mode,import,/system/etc/init/logcatd.rc,/system_ext/etc/init/hw/meta_init.system.rc,27,MISSING_IMPORT,MISSING
+meta_mode,import,/system/etc/init/storagemanagerd.rc,/system_ext/etc/init/hw/meta_init.system.rc,28,MISSING_IMPORT,MISSING
+meta_mode,import,/system_ext/etc/init/mobile_log_d.rc,/system_ext/etc/init/hw/meta_init.system.rc,29,OK,present
+meta_mode,import,/system/etc/init/android.system.suspend-service.rc,/system_ext/etc/init/hw/meta_init.system.rc,30,OK,present
+meta_mode,import,/system/etc/init/wait_for_keymaster.rc,/system_ext/etc/init/hw/meta_init.system.rc,31,MISSING_IMPORT,MISSING
+meta_mode,import,/system/etc/init/keystore2.rc,/system_ext/etc/init/hw/meta_init.system.rc,32,OK,present
+meta_mode,import,/system_ext/etc/init/emdlogger.rc,/system_ext/etc/init/hw/meta_init.system.rc,33,OK,present
+meta_mode,import,/vendor/etc/init/hw/meta_init.vendor.rc,/system_ext/etc/init/hw/meta_init.system.rc,37,OK,present
+meta_mode,import,/vendor/etc/init/android.hardware.boot-service.mtk.rc,/system_ext/etc/init/hw/meta_init.system.rc,38,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.boot-service.mtk-service-lazy.rc,/system_ext/etc/init/hw/meta_init.system.rc,39,MISSING_IMPORT,MISSING
+meta_mode,exec,/system/bin/bootstrap/linkerconfig,/system_ext/etc/init/hw/meta_init.system.rc,58,MISSING_EXEC_BINARY,trigger='early-init' mode=N/A
+normal_boot,exec,/system/bin/tzdatacheck,/system_ext/etc/init/hw/vendor_init_as_system.rc,273,MISSING_EXEC_BINARY,trigger='post-fs-data' mode=N/A
+normal_boot,import,/system/etc/init/hw/mediaserver.zygote64.rc,/system_ext/etc/init/mediaserver_dynamic.rc,11,OK,present
+normal_boot,import,/system/etc/init/hw/mediaserver.zygote64_32.rc,/system_ext/etc/init/mediaserver_dynamic.rc,12,OK,present
+factory_mode,import,/vendor/etc/init/hw/factory_init.connectivity.common.rc,/vendor/etc/init/hw/factory_init.connectivity.rc,1,OK,present
+factory_mode,import,/vendor/etc/init/hw/init.mtkgki.rc,/vendor/etc/init/hw/factory_init.project.rc,1,OK,present
+factory_mode,import,/system_ext/etc/init/hw/vendor_init_as_system.rc,/vendor/etc/init/hw/factory_init.rc,6,OK,present
+factory_mode,import_dynamic,${ro.vendor.rc}factory_init.connectivity.rc,/vendor/etc/init/hw/factory_init.rc,7,DYNAMIC_PROP,Runtime property-interpolated import
+factory_mode,import_dynamic,${ro.vendor.rc}factory_init.thp.rc,/vendor/etc/init/hw/factory_init.rc,8,DYNAMIC_PROP,Runtime property-interpolated import
+factory_mode,import,/init.environ.rc,/vendor/etc/init/hw/factory_init.rc,9,OK,present
+factory_mode,import,/vendor/etc/init/trustonic.rc,/vendor/etc/init/hw/factory_init.rc,10,MISSING_IMPORT,MISSING
+factory_mode,import_dynamic,${ro.vendor.rc}init.nvdata.rc,/vendor/etc/init/hw/factory_init.rc,11,DYNAMIC_PROP,Runtime property-interpolated import
+factory_mode,import,/vendor/etc/init/microtrust.rc,/vendor/etc/init/hw/factory_init.rc,12,OK,present
+factory_mode,import,/vendor/etc/init/hw/init.aee.rc,/vendor/etc/init/hw/factory_init.rc,13,OK,present
+factory_mode,import,/system_ext/etc/init/hw/init.aee.rc,/vendor/etc/init/hw/factory_init.rc,14,OK,present
+factory_mode,import,/vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-service.rc,/vendor/etc/init/hw/factory_init.rc,15,OK,present
+factory_mode,import,/vendor/etc/init/android.hardware.boot@1.2-service.rc,/vendor/etc/init/hw/factory_init.rc,16,OK,present
+factory_mode,import,/vendor/etc/init/android.hardware.boot@1.2-service-lazy.rc,/vendor/etc/init/hw/factory_init.rc,17,MISSING_IMPORT,MISSING
+factory_mode,import,/vendor/etc/init/vendor.mediatek.hardware.thp@1.0-service.rc,/vendor/etc/init/hw/factory_init.rc,18,MISSING_IMPORT,MISSING
+factory_mode,import,/vendor/etc/init/android.hardware.health@2.1-service.rc,/vendor/etc/init/hw/factory_init.rc,19,OK,present
+factory_mode,import,/vendor/etc/init/hw/init.stnfc.rc,/vendor/etc/init/hw/factory_init.rc,22,MISSING_IMPORT,MISSING
+factory_mode,import,/system/etc/init/apexd.rc,/vendor/etc/init/hw/factory_init.rc,25,OK,present
+factory_mode,import,/system/etc/init/art_apex_boot_integrity.rc,/vendor/etc/init/hw/factory_init.rc,26,MISSING_IMPORT,MISSING
+factory_mode,import,/system/etc/init/vold.rc,/vendor/etc/init/hw/factory_init.rc,28,OK,present
+factory_mode,import,/vendor/etc/init/hw/factory_init.project.rc,/vendor/etc/init/hw/factory_init.rc,30,OK,present
+factory_mode,import,/system/etc/init/servicemanager.rc,/vendor/etc/init/hw/factory_init.rc,31,OK,present
+factory_mode,import,/system/etc/init/hwservicemanager.rc,/vendor/etc/init/hw/factory_init.rc,32,OK,present
+factory_mode,import,/system/etc/init/android.hidl.allocator@1.0-service.rc,/vendor/etc/init/hw/factory_init.rc,33,OK,present
+factory_mode,import_dynamic,${ro.vendor.rc}multi_init.rc,/vendor/etc/init/hw/factory_init.rc,35,DYNAMIC_PROP,Runtime property-interpolated import
+factory_mode,exec,/system/bin/bootstrap/linkerconfig,/vendor/etc/init/hw/factory_init.rc,56,MISSING_EXEC_BINARY,trigger='early-init' mode=N/A
+factory_mode,exec,/vendor/etc/partition_permission.sh,/vendor/etc/init/hw/factory_init.rc,485,NON_EXECUTABLE_MODE,trigger='post-fs-data' mode=0o100644
+normal_boot,import,/vendor/etc/init/hw/init_connectivity.rc,/vendor/etc/init/hw/init.connectivity.rc,3,OK,present
+normal_boot,import,/vendor/etc/init/hw/init.connectivity.common.rc,/vendor/etc/init/hw/init.connectivity.rc,4,OK,present
+normal_boot,import_dynamic,${ro.vendor.rc}init.connectivity.rc,/vendor/etc/init/hw/init.mt6789.rc,3,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import_dynamic,${ro.vendor.rc}init.mt6789.usb.rc,/vendor/etc/init/hw/init.mt6789.rc,4,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import,/vendor/etc/init/hw/init.project.rc,/vendor/etc/init/hw/init.mt6789.rc,5,OK,present
+normal_boot,import,/system_ext/etc/init/hw/init.aee.rc,/vendor/etc/init/hw/init.mt6789.rc,6,OK,present
+normal_boot,import,/FWUpgradeInit.rc,/vendor/etc/init/hw/init.mt6789.rc,7,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/hw/init.aee.rc,/vendor/etc/init/hw/init.mt6789.rc,8,OK,present
+normal_boot,import_dynamic,${ro.vendor.rc}init.volte.rc,/vendor/etc/init/hw/init.mt6789.rc,9,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import_dynamic,${ro.vendor.rc}init.mal.rc,/vendor/etc/init/hw/init.mt6789.rc,10,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import_dynamic,${ro.vendor.rc}${ro.vendor.init.sensor.rc},/vendor/etc/init/hw/init.mt6789.rc,11,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import_dynamic,${ro.vendor.rc}init.cgroup.rc,/vendor/etc/init/hw/init.mt6789.rc,12,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import_dynamic,${ro.vendor.rc}init.modem.rc,/vendor/etc/init/hw/init.mt6789.rc,15,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import,init.mishow.ctl.rc,/vendor/etc/init/hw/init.mt6789.rc,19,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/hw/init.mtkgki.rc,/vendor/etc/init/hw/init.project.rc,1,OK,present
+normal_boot,import_dynamic,/vendor/odm/etc/init/${ro.boot.product.hardware.sku}/android.hardware.nfc@1.2-service.rc,/vendor/etc/init/hw/init.project.rc,6,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import_dynamic,/vendor/odm/etc/init/${ro.boot.product.hardware.sku}/android.hardware.secure_element@1.2-service-mediatek.rc,/vendor/etc/init/hw/init.project.rc,7,DYNAMIC_PROP,Runtime property-interpolated import
+normal_boot,import,/vendor/etc/init/waelos.rc,/vendor/etc/init/hw/init.project.rc,8,OK,present
+meta_mode,import,/vendor/etc/init/hw/meta_init.connectivity.common.rc,/vendor/etc/init/hw/meta_init.connectivity.rc,1,OK,present
+meta_mode,import,/vendor/etc/init/hw/init.mtkgki.rc,/vendor/etc/init/hw/meta_init.project.rc,1,OK,present
+meta_mode,import,/vendor/etc/init/hw/init.aee.rc,/vendor/etc/init/hw/meta_init.rc,9,OK,present
+meta_mode,import,/vendor/etc/init/trustonic.rc,/vendor/etc/init/hw/meta_init.rc,10,MISSING_IMPORT,MISSING
+meta_mode,import_dynamic,${ro.vendor.rc}meta_init.connectivity.rc,/vendor/etc/init/hw/meta_init.rc,11,DYNAMIC_PROP,Runtime property-interpolated import
+meta_mode,import,/vendor/etc/init/hw/meta_init.project.rc,/vendor/etc/init/hw/meta_init.rc,12,OK,present
+meta_mode,import,/vendor/etc/init/microtrust.rc,/vendor/etc/init/hw/meta_init.rc,13,OK,present
+meta_mode,import,/vendor/etc/init/android.hardware.boot@1.2-service.rc,/vendor/etc/init/hw/meta_init.rc,14,OK,present
+meta_mode,import,/vendor/etc/init/android.hardware.boot@1.2-service-lazy.rc,/vendor/etc/init/hw/meta_init.rc,15,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.health@2.1-service.rc,/vendor/etc/init/hw/meta_init.rc,16,OK,present
+meta_mode,import,/vendor/etc/init/aee_aedv.rc,/vendor/etc/init/hw/meta_init.rc,21,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/aee_aedv64.rc,/vendor/etc/init/hw/meta_init.rc,22,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/storageproxyd.rc,/vendor/etc/init/hw/meta_init.rc,23,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@3.0-service.rc,/vendor/etc/init/hw/meta_init.rc,24,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@3.0-service.trustonic.rc,/vendor/etc/init/hw/meta_init.rc,25,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.rc,/vendor/etc/init/hw/meta_init.rc,26,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.trustonic.rc,/vendor/etc/init/hw/meta_init.rc,27,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.rc,/vendor/etc/init/hw/meta_init.rc,28,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.lite.rc,/vendor/etc/init/hw/meta_init.rc,29,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.trustkernel.rc,/vendor/etc/init/hw/meta_init.rc,30,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.mtee.rc,/vendor/etc/init/hw/meta_init.rc,31,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.rc,/vendor/etc/init/hw/meta_init.rc,32,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.trustonic.rc,/vendor/etc/init/hw/meta_init.rc,33,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.rc,/vendor/etc/init/hw/meta_init.rc,34,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.lite.rc,/vendor/etc/init/hw/meta_init.rc,35,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.trustkernel.rc,/vendor/etc/init/hw/meta_init.rc,36,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.security.keymint-service.rc,/vendor/etc/init/hw/meta_init.rc,37,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/vendor.mediatek.hardware.keymanage@1.0-service.rc,/vendor/etc/init/hw/meta_init.rc,39,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.audio.service.mediatek.rc,/vendor/etc/init/hw/meta_init.rc,40,OK,present
+meta_mode,import,/vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc,/vendor/etc/init/hw/meta_init.rc,41,OK,present
+meta_mode,import,/vendor/etc/init/android.hardware.nfc@1.2-service-st.rc,/vendor/etc/init/hw/meta_init.rc,42,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/tee.rc,/vendor/etc/init/hw/meta_init.rc,43,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc,/vendor/etc/init/hw/meta_init.rc,44,OK,present
+meta_mode,import,/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice-lazy.rc,/vendor/etc/init/hw/meta_init.rc,45,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.light@2.0-service-mediatek.rc,/vendor/etc/init/hw/meta_init.rc,46,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.light@2.0-service-mediatek-lazy.rc,/vendor/etc/init/hw/meta_init.rc,47,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/lights-mtk-default.rc,/vendor/etc/init/hw/meta_init.rc,48,OK,present
+meta_mode,import,/vendor/etc/init/lights-mtk-lazy.rc,/vendor/etc/init/hw/meta_init.rc,49,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/merged_hal_service.rc,/vendor/etc/init/hw/meta_init.rc,50,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/spm_script.rc,/vendor/etc/init/hw/meta_init.rc,51,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/nvram_daemon.rc,/vendor/etc/init/hw/meta_init.rc,52,OK,present
+meta_mode,import,/vendor/etc/init/microtrust.bp_kmsetkey_ca.rc,/vendor/etc/init/hw/meta_init.rc,53,OK,present
+meta_mode,import,/vendor/etc/init/vendor.microtrust.hardware.thh@2.0-service.rc,/vendor/etc/init/hw/meta_init.rc,54,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/microtrust.init_thh.rc,/vendor/etc/init/hw/meta_init.rc,55,MISSING_IMPORT,MISSING
+meta_mode,import_dynamic,${ro.vendor.rc}meta_init.modem.rc,/vendor/etc/init/hw/meta_init.rc,59,DYNAMIC_PROP,Runtime property-interpolated import
+meta_mode,exec,/vendor/etc/partition_permission.sh,/vendor/etc/init/hw/meta_init.rc,233,NON_EXECUTABLE_MODE,trigger='post-fs-data' mode=0o100644
+meta_mode,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.mtee.rc,/vendor/etc/init/hw/meta_init.vendor.rc,7,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.security.keymint-service.trustonic.rc,/vendor/etc/init/hw/meta_init.vendor.rc,8,MISSING_IMPORT,MISSING
+meta_mode,import,/vendor/etc/init/android.hardware.security.keymint-service.beanpod.rc,/vendor/etc/init/hw/meta_init.vendor.rc,9,OK,present
+meta_mode,import,/vendor/etc/init/hw/meta_init.rc,/vendor/etc/init/hw/meta_init.vendor.rc,11,OK,present
+normal_boot,import,/system_ext/etc/init/aee_aed.rc,/vendor/etc/init/hw/multi_init.rc,3,OK,present
+normal_boot,import,/system_ext/etc/init/aee_aed64.rc,/vendor/etc/init/hw/multi_init.rc,4,OK,present
+normal_boot,import,/vendor/etc/init/aee_aedv.rc,/vendor/etc/init/hw/multi_init.rc,5,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/aee_aedv64.rc,/vendor/etc/init/hw/multi_init.rc,6,MISSING_IMPORT,MISSING
+normal_boot,import,/system/etc/init/logd.rc,/vendor/etc/init/hw/multi_init.rc,7,OK,present
+normal_boot,import,/system/etc/init/logd_e.rc,/vendor/etc/init/hw/multi_init.rc,8,MISSING_IMPORT,MISSING
+normal_boot,import,/system/etc/init/logcatd.rc,/vendor/etc/init/hw/multi_init.rc,9,MISSING_IMPORT,MISSING
+normal_boot,import,/system/etc/init/storagemanagerd.rc,/vendor/etc/init/hw/multi_init.rc,10,MISSING_IMPORT,MISSING
+normal_boot,import,/system/etc/init/mobile_log_d.rc,/vendor/etc/init/hw/multi_init.rc,11,MISSING_IMPORT,MISSING
+normal_boot,import,/system/etc/init/android.system.suspend@1.0-service.rc,/vendor/etc/init/hw/multi_init.rc,12,MISSING_IMPORT,MISSING
+normal_boot,import,/system/etc/init/wait_for_keymaster.rc,/vendor/etc/init/hw/multi_init.rc,13,MISSING_IMPORT,MISSING
+normal_boot,import,/system/etc/init/keystore2.rc,/vendor/etc/init/hw/multi_init.rc,14,OK,present
+normal_boot,import,/vendor/etc/init/storageproxyd.rc,/vendor/etc/init/hw/multi_init.rc,15,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@3.0-service.rc,/vendor/etc/init/hw/multi_init.rc,16,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@3.0-service.trustonic.rc,/vendor/etc/init/hw/multi_init.rc,17,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.rc,/vendor/etc/init/hw/multi_init.rc,18,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.trustonic.rc,/vendor/etc/init/hw/multi_init.rc,19,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.rc,/vendor/etc/init/hw/multi_init.rc,20,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.lite.rc,/vendor/etc/init/hw/multi_init.rc,21,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.trustkernel.rc,/vendor/etc/init/hw/multi_init.rc,22,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.0-service.mtee.rc,/vendor/etc/init/hw/multi_init.rc,23,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.rc,/vendor/etc/init/hw/multi_init.rc,24,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.trustonic.rc,/vendor/etc/init/hw/multi_init.rc,25,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.rc,/vendor/etc/init/hw/multi_init.rc,26,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.lite.rc,/vendor/etc/init/hw/multi_init.rc,27,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.trustkernel.rc,/vendor/etc/init/hw/multi_init.rc,28,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.keymaster@4.1-service.mtee.rc,/vendor/etc/init/hw/multi_init.rc,29,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.security.keymint-service.rc,/vendor/etc/init/hw/multi_init.rc,30,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.security.keymint-service.trustonic.rc,/vendor/etc/init/hw/multi_init.rc,31,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.security.keymint-service.beanpod.rc,/vendor/etc/init/hw/multi_init.rc,32,OK,present
+normal_boot,import,/vendor/etc/init/vendor.mediatek.hardware.keymanage@1.0-service.rc,/vendor/etc/init/hw/multi_init.rc,34,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.audio.service.mediatek.rc,/vendor/etc/init/hw/multi_init.rc,35,OK,present
+normal_boot,import,/vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc,/vendor/etc/init/hw/multi_init.rc,36,OK,present
+normal_boot,import,/vendor/etc/init/android.hardware.nfc@1.2-service-st.rc,/vendor/etc/init/hw/multi_init.rc,37,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/tee.rc,/vendor/etc/init/hw/multi_init.rc,38,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc,/vendor/etc/init/hw/multi_init.rc,39,OK,present
+normal_boot,import,/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice-lazy.rc,/vendor/etc/init/hw/multi_init.rc,40,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.light@2.0-service-mediatek.rc,/vendor/etc/init/hw/multi_init.rc,41,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/android.hardware.light@2.0-service-mediatek-lazy.rc,/vendor/etc/init/hw/multi_init.rc,42,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/lights-mtk-default.rc,/vendor/etc/init/hw/multi_init.rc,43,OK,present
+normal_boot,import,/vendor/etc/init/lights-mtk-lazy.rc,/vendor/etc/init/hw/multi_init.rc,44,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/merged_hal_service.rc,/vendor/etc/init/hw/multi_init.rc,45,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/spm_script.rc,/vendor/etc/init/hw/multi_init.rc,46,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/nvram_daemon.rc,/vendor/etc/init/hw/multi_init.rc,47,OK,present
+normal_boot,import,/vendor/etc/init/microtrust.bp_kmsetkey_ca.rc,/vendor/etc/init/hw/multi_init.rc,48,OK,present
+normal_boot,import,/vendor/etc/init/vendor.microtrust.hardware.thh@2.0-service.rc,/vendor/etc/init/hw/multi_init.rc,49,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/microtrust.init_thh.rc,/vendor/etc/init/hw/multi_init.rc,50,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/init.factory.common.rc,/vendor/etc/init/init.factory.rc,3,MISSING_IMPORT,MISSING
+normal_boot,import,/vendor/etc/init/init.factory.mtk.rc,/vendor/etc/init/init.factory.rc,5,MISSING_IMPORT,MISSING
+normal_boot,exec,/data/vendor/ipsec/wo,/vendor/etc/init/init.wod.rc,2,MISSING_EXEC_BINARY,trigger='post-fs-data' mode=N/A
+recovery_or_vendor_ramdisk,import,/init.microtrust.rc,[vendor_ramdisk]/init.recovery.mt6789.rc,1,MISSING_IMPORT,MISSING
+recovery_or_vendor_ramdisk,exec,/system/bin/mtk_plpath_utils,[vendor_ramdisk]/init.recovery.mt6789.rc,38,MISSING_EXEC_BINARY,trigger='post-fs' mode=N/A
+recovery_or_vendor_ramdisk,import,/init.recovery.logd.rc,[vendor_ramdisk]/system/etc/init/hw/init.rc,1,MISSING_IMPORT,MISSING
+recovery_or_vendor_ramdisk,import,/init.recovery.ldconfig.rc,[vendor_ramdisk]/system/etc/init/hw/init.rc,2,MISSING_IMPORT,MISSING
+recovery_or_vendor_ramdisk,import,/init.recovery.mksh.rc,[vendor_ramdisk]/system/etc/init/hw/init.rc,3,MISSING_IMPORT,MISSING
+recovery_or_vendor_ramdisk,import,/init.recovery.usb.rc,[vendor_ramdisk]/system/etc/init/hw/init.rc,4,MISSING_IMPORT,MISSING
+recovery_or_vendor_ramdisk,import,/init.recovery.service.rc,[vendor_ramdisk]/system/etc/init/hw/init.rc,5,MISSING_IMPORT,MISSING
+recovery_or_vendor_ramdisk,import_dynamic,/init.recovery.${ro.hardware}.rc,[vendor_ramdisk]/system/etc/init/hw/init.rc,6,DYNAMIC_PROP,Runtime property-interpolated import
+recovery_or_vendor_ramdisk,import,/vendor/etc/ueventd.rc,[vendor_ramdisk]/system/etc/ueventd.rc,1,OK,present
+recovery_or_vendor_ramdisk,import,/odm/etc/ueventd.rc,[vendor_ramdisk]/system/etc/ueventd.rc,2,MISSING_IMPORT,MISSING
+normal_boot,service,AsusFocusService (/system/bin/AsusFocusService),/system/etc/init/AsusFocusService.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,AsusRouteMonitor (/system/bin/AsusRouteMonitor),/system/etc/init/AsusRouteMonitor.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,adbd (/system/bin/adbd),/system/etc/init/hw/init.usb.rc,15,MISSING_BINARY|RESTART_LOOP_RISK,class=core disabled=True oneshot=False override=False mode=MISSING
+normal_boot,service,aee-reinit (/system_ext/bin/aee_aed),/system_ext/etc/init/aee_aed.rc,5,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aee-reinit_v2 (/system_ext/bin/aee_aed64_v2),/system_ext/etc/init/aee_aed64_v2.rc,5,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aee.log-1-1 (/vendor/bin/hw/vendor.mediatek.hardware.aee@1.1-service),/vendor/etc/init/vendor.mediatek.hardware.aee@1.1-service.rc,1,OK,class=hal disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aee_aed (/system_ext/bin/aee_aed),/system_ext/etc/init/aee_aed.rc,1,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,aee_aed64 (/system_ext/bin/aee_aed64),/system_ext/etc/init/aee_aed64.rc,1,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,aee_aed64_v2 (/system_ext/bin/aee_aed64_v2),/system_ext/etc/init/aee_aed64_v2.rc,1,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,aee_aedv64_v2 (/vendor/bin/aee_aedv64_v2),/vendor/etc/init/aee_aedv64_v2.rc,1,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,aee_callback (/system_ext/bin/aee),/system_ext/etc/init/aee_aed.rc,23,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aee_callback_v2 (/system_ext/bin/aee_v2),/system_ext/etc/init/aee_aed64_v2.rc,23,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aee_set_md_ver_prop (/system_ext/bin/aee),/system_ext/etc/init/aee_aed.rc,17,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aee_set_md_ver_prop_v2 (/system_ext/bin/aee_v2),/system_ext/etc/init/aee_aed64_v2.rc,17,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aeedump (/system_ext/bin/aee),/system_ext/etc/init/aee_aed.rc,29,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aeedump_v2 (/system_ext/bin/aee),/system_ext/etc/init/aee_aed64_v2.rc,29,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,aeev_set_last_shutdown_v2 (/vendor/bin/aeev_v2),/vendor/etc/init/aee_aedv64_v2.rc,5,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,agpsd (/vendor/bin/mtk_agpsd),/vendor/etc/init/mtk_agpsd_p.rc,4,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,android-hardware-media-c2-hal-1-2 (/vendor/bin/hw/android.hardware.media.c2@1.2-mediatek),/vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,anrdump (/system_ext/bin/aee),/system_ext/etc/init/aee_aed.rc,11,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,anrdump_v2 (/system_ext/bin/aee_v2),/system_ext/etc/init/aee_aed64_v2.rc,11,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,apexd (/system/bin/apexd),/system/etc/init/apexd.rc,1,OK,class=core disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,apexd-bootstrap (/system/bin/apexd),/system/etc/init/apexd.rc,13,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,apexd-snapshotde (/system/bin/apexd),/system/etc/init/apexd.rc,23,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,asus_chk_asdf (/system/bin/sh),/system/etc/init/init.asus.sys_debug.rc,68,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,atcid-daemon-u (/vendor/bin/atcid),/vendor/etc/init/atcid.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,audio-daemon (/vendor/bin/audiocmdservice_atci),/vendor/etc/init/audiocmdservice_atci.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,audioserver (/system/bin/audioserver),/system/etc/init/audioserver.rc,1,OK,class=core disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,backup_batinfo (/system/bin/backup_batinfo.sh),/system/etc/init/init.asus.sys.rc,108,MISSING_BINARY,class=core disabled=True oneshot=True override=False mode=MISSING
+normal_boot,service,batterywarning (/system/system_ext/bin/batterywarning),/system_ext/etc/init/batterywarning.rc,2,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,beanpod_check_keybox_service (/vendor/bin/bp_kmsetkey_ca),/vendor/etc/init/microtrust.bp_kmsetkey_ca.rc,1,OK,class=late_start disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,blank_screen (/system/bin/blank_screen),/system/etc/init/blank_screen.rc,1,OK,class=default disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,bluetooth-1-1 (/vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek),/vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,board_id (/vendor/bin/boardid_bin),/vendor/etc/init/boardid.rc,2,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,bootanim (/system/bin/bootanimation),/system/etc/init/bootanim.rc,1,OK,class=core animation disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,bootlogoupdater (/system/bin/boot_logo_updater),/system_ext/etc/init/bootlogoupdater.rc,3,MISSING_BINARY,class=core disabled=False oneshot=True override=False mode=MISSING
+normal_boot,service,boottrace (/system/bin/atrace),/system/etc/init/atrace.rc,542,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,boringssl_self_test32 (/system/bin/boringssl_self_test32),/system/etc/init/hw/init.rc,486,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,boringssl_self_test32_vendor (/vendor/bin/boringssl_self_test32),/vendor/etc/init/boringssl_self_test.rc,7,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,boringssl_self_test64 (/system/bin/boringssl_self_test64),/system/etc/init/hw/init.rc,493,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,boringssl_self_test64_vendor (/vendor/bin/boringssl_self_test64),/vendor/etc/init/boringssl_self_test.rc,12,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,boringssl_self_test_apex32 (/apex/com.android.conscrypt/bin/boringssl_self_test32),/system/etc/init/hw/init.rc,500,OK,class=default disabled=False oneshot=False override=False mode=APEX_RUNTIME
+normal_boot,service,boringssl_self_test_apex64 (/apex/com.android.conscrypt/bin/boringssl_self_test64),/system/etc/init/hw/init.rc,507,OK,class=default disabled=False oneshot=False override=False mode=APEX_RUNTIME
+normal_boot,service,bpfloader (/system/bin/bpfloader),/system/etc/init/bpfloader.rc,20,OK,class=default disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,bsplogstart (/system_ext/bin/mobile_log_d),/system_ext/etc/init/mobile_log_d.rc,14,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,bugreport (/system/bin/dumpstate),/vendor/etc/init/hw/init.mt6789.rc,1042,OK,class=late_start disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,bugreportd (/system/bin/dumpstate),/system/etc/init/dumpstate.rc,23,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,camerahalserver (/vendor/bin/hw/camerahalserver),/vendor/etc/init/camerahalserver.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o120755
+normal_boot,service,cameraserver (/system/bin/cameraserver),/system/etc/init/cameraserver.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,ccci3_mdinit (/vendor/bin/ccci_mdinit),/vendor/etc/init/init.cccimdinit.rc,39,OK,class=core disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,ccci_mdinit (/vendor/bin/ccci_mdinit),/vendor/etc/init/init.cccimdinit.rc,31,OK,class=core disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,charge_logger (/vendor/bin/charge_logger),/vendor/etc/init/hw/init.mt6789.rc,1150,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,charger (/system/bin/charger),/vendor/etc/init/hw/init.mt6789.rc,1315,OK,class=charger disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,clear-bcb (/system/bin/uncrypt),/system/etc/init/uncrypt.rc,13,OK,class=main disabled=True oneshot=True override=False mode=0o100750
+normal_boot,service,closepocket (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1238,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,connsyslogger (/system_ext/bin/connsyslogger),/system_ext/etc/init/consyslogger.rc,4,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,console (/system/bin/sh),/system/etc/init/hw/init.rc,1287,OK,class=core disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,cplogstart (/system_ext/bin/mobile_log_d),/system_ext/etc/init/mobile_log_d.rc,18,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,cppreopts (/system/bin/cppreopts.sh),/system/etc/init/cppreopts.rc,15,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,credstore (/system/bin/credstore),/system/etc/init/credstore.rc,1,OK,class=core disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,digpio (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1274,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,disablefreqhop (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1250,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,disableswtp (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1262,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,displayfeature (/system/bin/displayfeature),/vendor/etc/init/hw/init.mt6789.rc,1293,MISSING_BINARY|RESTART_LOOP_RISK,class=late_start disabled=False oneshot=False override=False mode=MISSING
+normal_boot,service,displayfeature-hal-1-0 (/vendor/bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service),/vendor/etc/init/vendor.xiaomi.hardware.displayfeature@1.0-service.rc,5,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,dmc_core (/vendor/bin/dmc_core),/vendor/etc/init/dmc_core.rc,2,OK,class=hal disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,dmesgd (/system/bin/dmesgd),/system/etc/init/dmesgd.rc,16,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,drm (/system/bin/drmserver),/system/etc/init/drmserver.rc,1,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,drm64 (/system/bin/drmserver64),/system/etc/init/drmserver.rc,14,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,dumpstate (/system/bin/dumpstate),/system/etc/init/dumpstate.rc,6,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,dumpstatez (/system/bin/dumpstate),/system/etc/init/dumpstate.rc,15,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,eara-io (/vendor/bin/eara_io_service),/vendor/etc/init/eara-io-service.rc,4,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,emdlogger (/system/system_ext/bin/emdlogger),/system_ext/etc/init/emdlogger.rc,6,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,emhidl_user (/vendor/bin/em_hidl),/vendor/etc/init/em_hidl_user.rc,1,OK,class=hal disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,enablefreqhop (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1244,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,enableswtp (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1256,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,erase_batinfo (/system/bin/erase_batinfo.sh),/system/etc/init/init.asus.sys.rc,116,MISSING_BINARY,class=core disabled=True oneshot=True override=False mode=MISSING
+normal_boot,service,factory_no_image (/vendor/bin/factory),/vendor/etc/init/hw/init.mt6789.rc,1135,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,fpsgo (/vendor/bin/fpsgo),/vendor/etc/init/fpsgo.rc,2,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,fuelgauged (/vendor/bin/fuelgauged),/vendor/etc/init/fuelgauged_init.rc,1,OK,class=core disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,fuelgauged_nvram (/vendor/bin/fuelgauged_nvram),/vendor/etc/init/fuelgauged_nvram_init.rc,1,OK,class=main disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,fuse_usbotg (/system/bin/sdcard),/vendor/etc/init/hw/init.project.rc,99,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,gaogpio (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1268,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,gatekeeperd (/system/bin/gatekeeperd),/system/etc/init/gatekeeperd.rc,1,OK,class=late_start disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,gbe (/vendor/bin/gbe),/vendor/etc/init/gbe.rc,2,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,getgameserver (/vendor/bin/getgameserver),/vendor/etc/init/getgameserver.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,gpu (/system/bin/gpuservice),/system/etc/init/gpuservice.rc,1,OK,class=core disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,gsid (/system/bin/gsid),/system/etc/init/gsid.rc,1,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,headset_in_screenmode (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1323,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,headset_out_screenmode (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1329,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,health-hal-2-1 (/vendor/bin/hw/android.hardware.health@2.1-service),/vendor/etc/init/android.hardware.health@2.1-service.rc,1,OK,class=hal charger disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,heapprofd (/system/bin/heapprofd),/system/etc/init/heapprofd.rc,14,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,heapprofd_secondary (/system/bin/heapprofd),/system/etc/init/heapprofd.rc,30,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,hidl_memory (/system/bin/hw/android.hidl.allocator@1.0-service),/system/etc/init/android.hidl.allocator@1.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,hostapd (/vendor/bin/hw/hostapd),/vendor/etc/init/hostapd.android.rc,14,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,hqreadsvc (/vendor/bin/hqread_vndr),/vendor/etc/init/init.miui.cit.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,hwservicemanager (/system/bin/hwservicemanager),/system/etc/init/hwservicemanager.rc,1,OK,class=animation disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,idmap2d (/system/bin/idmap2d),/system/etc/init/idmap2d.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,incidentd (/system/bin/incidentd),/system/etc/init/incidentd.rc,15,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,initprop_bin (/system/vendor/bin/initprop_bin),/vendor/etc/init/hw/init.mt6789.rc,1182,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,insmod_sh (/vendor/bin/init.insmod.sh),/vendor/etc/init/hw/init.mtkgki.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,installd (/system/bin/installd),/system/etc/init/installd.rc,2,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,ipsec_mon (/vendor/bin/ipsec_mon),/vendor/etc/init/ipsec_mon.rc,1,OK,class=main disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,keymaster_attestation-1-1 (/vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service),/vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc,1,OK,class=hal disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,keystore2 (/system/bin/keystore2),/system/etc/init/keystore2.rc,9,OK,class=early_hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,kpoc_adbd (/apex/com.android.adbd/bin/adbd),/system_ext/etc/init/hw/init.usb.rc,1,OK,class=core disabled=True oneshot=False override=True mode=APEX_RUNTIME
+normal_boot,service,kpoc_charger (/system_ext/bin/kpoc_charger),/system_ext/etc/init/kpoc_charger.rc,9,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,lbs_dbg (/system/bin/lbs_dbg),/vendor/etc/init/hw/init.connectivity.common.rc,54,MISSING_BINARY|RESTART_LOOP_RISK,class=main disabled=False oneshot=False override=False mode=MISSING
+normal_boot,service,lbs_dbg_ext (/system_ext/bin/lbs_dbg_ext),/system_ext/etc/init/init.lbs_dbg.rc,2,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,lbs_hidl_service (/vendor/bin/lbs_hidl_service),/vendor/etc/init/lbs_hidl_service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,llkd-0 (/system/bin/llkd),/system/etc/init/llkd.rc,37,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,lmkd (/system/bin/lmkd),/system/etc/init/lmkd.rc,1,OK,class=core disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,logcat (/system/bin/logcat),/system/etc/init/init.asus.sys_debug.rc,41,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,logcat-events (/system/bin/logcat),/system/etc/init/init.asus.sys_debug.rc,34,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,logcat-radio (/system/bin/logcat),/system/etc/init/init.asus.sys_debug.rc,26,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,logd (/system/bin/logd),/system/etc/init/logd.rc,1,OK,class=default disabled=False oneshot=False override=False mode=0o100550
+normal_boot,service,logd-auditctl (/system/bin/auditctl),/system/etc/init/logd.rc,22,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,logd-reinit (/system/bin/logd),/system/etc/init/logd.rc,14,OK,class=default disabled=True oneshot=True override=False mode=0o100550
+normal_boot,service,loghidlsysservice (/system_ext/bin/loghidlsysservice),/system_ext/etc/init/loghidlsysservice.rc,3,DUPLICATE_NO_OVERRIDE,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,loghidlsysservice (/system/bin/loghidlsysservice),/vendor/etc/init/hw/init.mt6789.rc,1119,MISSING_BINARY|RESTART_LOOP_RISK|DUPLICATE_NO_OVERRIDE,class=main disabled=True oneshot=False override=False mode=MISSING
+normal_boot,service,loghidlvendorservice (/vendor/bin/loghidlvendorservice),/vendor/etc/init/loghidlvendorservice.rc,3,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,lpdumpd (/system/bin/lpdumpd),/system/etc/init/lpdumpd.rc,17,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,magt (/system_ext/bin/magt),/system_ext/etc/init/magt.rc,2,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,maxcurrentIncall (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1286,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,maxcurrentNocall (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1280,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,md_monitor (/vendor/bin/md_monitor),/vendor/etc/init/md_monitor.rc,8,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mdlogger (/system/system_ext/bin/mdlogger),/system_ext/etc/init/mdlogger.rc,5,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mdnsd (/system/bin/mdnsd),/system/etc/init/mdnsd.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,media (/system_ext/bin/mediahelper),/system_ext/etc/init/mediaserver_dynamic.rc,4,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,media32 (/system/bin/mediaserver32),/system/etc/init/hw/mediaserver.zygote64_32.rc,1,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,media64 (/system/bin/mediaserver64),/system/etc/init/hw/mediaserver.zygote64.rc,1,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,mediacodec (/vendor/bin/hw/android.hardware.media.omx@1.0-service),/vendor/etc/init/android.hardware.media.omx@1.0-service.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,mediaextractor (/system/bin/mediaextractor),/system/etc/init/mediaextractor.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,mediametrics (/system/bin/mediametrics),/system/etc/init/mediametrics.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,meta_tst (/vendor/bin/meta_tst),/vendor/etc/init/hw/init.mt6789.rc,1126,OK,class=core disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mi_ic (/vendor/bin/MI_IC),/vendor/etc/init/mi_ic.rc,5,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mi_ric_file (/vendor/bin/MI_RIC),/vendor/etc/init/mi_ric.rc,20,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mi_ric_init (/vendor/bin/MI_RIC),/vendor/etc/init/mi_ric.rc,9,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mi_ric_run (/vendor/bin/MI_RIC),/vendor/etc/init/mi_ric.rc,15,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,mi_thermald (/system/vendor/bin/mi_thermald),/vendor/etc/init/hw/init.mt6789.rc,1309,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,micharge-hal-1-0 (/vendor/bin/hw/vendor.xiaomi.hardware.micharge@1.0-service),/vendor/etc/init/vendor.xiaomi.hardware.micharge@1.0-service.rc,81,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,mimd-service (/vendor/bin/hw/vendor.xiaomi.hardware.mimd@1.0-service),/vendor/etc/init/vendor.xiaomi.hardware.mimd@1.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,mm_events (/system/bin/mm_events),/system/etc/init/perfetto.rc,81,OK,class=late_start disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mmagent-1-1 (/vendor/bin/hw/vendor.mediatek.hardware.mmagent@1.1-service),/vendor/etc/init/vendor.mediatek.hardware.mmagent@1.1-service.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mms-1-6 (/vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service),/vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mnld (/vendor/bin/mnld),/vendor/etc/init/hw/init.connectivity.common.rc,46,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,mobile_log_d (/system_ext/bin/mobile_log_d),/system_ext/etc/init/mobile_log_d.rc,11,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,mobile_log_d_contorl (/system_ext/bin/mobile_log_d),/system_ext/etc/init/mobile_log_d.rc,26,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mobile_log_d_sublog_config (/system_ext/bin/mobile_log_d),/system_ext/etc/init/mobile_log_d.rc,30,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mtk.plpath.utils.link (/system_ext/bin/mtk_plpath_utils),/system_ext/etc/init/mtk-plpath-utils.rc,33,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,mtk_pkm_service (/vendor/bin/mtk_pkm_service),/vendor/etc/init/mtk_pkm_service.rc,3,OK,class=core disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,mtk_secure_element_hal_service (/vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek),/vendor/odm/etc/init/stone_p/android.hardware.secure_element@1.2-service-mediatek.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,mtpd (/system/bin/mtpd),/system/etc/init/mtpd.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,netd (/system/bin/netd),/system/etc/init/netd.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,netdagent (/vendor/bin/netdagent),/vendor/etc/init/netdagent.rc,1,OK,class=late_start disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,netdiag (/system_ext/bin/netdiag),/system_ext/etc/init/netdiag.rc,27,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,neuralnetworks_hal_service_shim_mtk (/vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk),/vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc,1,OK,class=hal disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,nvram-hidl-1-1 (/vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service),/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,nvram_daemon (/vendor/bin/nvram_daemon),/vendor/etc/init/nvram_daemon.rc,1,OK,class=core disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,odsign (/system/bin/odsign),/system/etc/init/odsign.rc,1,OK,class=core disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,openpocket (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1232,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,osi (/system/bin/osi),/vendor/etc/init/hw/init.mt6789.rc,1174,MISSING_BINARY,class=main disabled=True oneshot=True override=False mode=MISSING
+normal_boot,service,panel-info-sh (/system/vendor/bin/sh),/vendor/etc/init/hw/init.project.rc,104,OK,class=main disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,panel_color (/vendor/bin/panelcolor_bin),/vendor/etc/init/panelcolor.rc,2,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,perfetto_trace_on_boot (/system/bin/perfetto),/system/etc/init/perfetto.rc,119,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,power-hal-1-0 (/vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service),/vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,pq-2-2 (/vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service),/vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,prng_seeder (/system/bin/prng_seeder),/system/etc/init/prng_seeder.rc,8,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,racoon (/system/bin/racoon),/system/etc/init/racoon.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,restore_batinfo (/system/bin/restore_batinfo.sh),/system/etc/init/init.asus.sys.rc,124,MISSING_BINARY,class=core disabled=True oneshot=True override=False mode=MISSING
+normal_boot,service,rss_hwm_reset (/system/bin/rss_hwm_reset),/system/etc/init/rss_hwm_reset.rc,15,OK,class=late_start disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,sarcalisvc (/vendor/bin/sns_sensors_test_and_cal),/vendor/etc/init/init.miui.cit.rc,14,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,savelogmtp_sys (/system/bin/sh),/system/etc/init/init.asus.sys_debug.rc,58,OK,class=late_start disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,savelogs (/system/bin/sh),/system/etc/init/init.asus.sys_debug.rc,50,OK,class=late_start disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,screenmode0 (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1214,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,screenmode1 (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1220,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,screenmode3 (/system/vendor/bin/factory_bin),/vendor/etc/init/hw/init.mt6789.rc,1226,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,service_nv_protect (/vendor/bin/misc_writer),/vendor/etc/init/hw/init.project.rc,131,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,servicemanager (/system/bin/servicemanager),/system/etc/init/servicemanager.rc,1,OK,class=core animation disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,setsarcal (/system/vendor/bin/setsarcal.sh),/vendor/etc/init/hw/init.project.rc,123,OK,class=main disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,setup-bcb (/system/bin/uncrypt),/system/etc/init/uncrypt.rc,7,OK,class=main disabled=True oneshot=True override=False mode=0o100750
+normal_boot,service,snapuserd (/system/bin/snapuserd),/system/etc/init/snapuserd.rc,1,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,snapuserd_proxy (/system/bin/snapuserd),/system/etc/init/snapuserd.rc,10,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,soter-1-0 (/vendor/bin/hw/vendor.microtrust.hardware.soter@1.0-service),/vendor/etc/init/vendor.microtrust.hardware.soter@1.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,ssr_cfg (/system/bin/ssr_cfg.sh),/system/etc/init/init.asus.sys_debug.rc,80,OK,class=core disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,storaged (/system/bin/storaged),/system/etc/init/storaged.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,stp_dump (/vendor/bin/stp_dump3),/vendor/etc/init/hw/init_connectivity.rc,42,OK,class=core disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,surfaceflinger (/system/bin/surfaceflinger),/system/etc/init/surfaceflinger.rc,1,OK,class=core animation disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,surfaceflinger (/system/bin/surfaceflinger),/system_ext/etc/init/init.hbt.rc,16,OVERRIDES_BASE_SERVICE,class=core animation disabled=False oneshot=False override=True mode=0o100755
+normal_boot,service,system_suspend (/system/bin/hw/android.system.suspend-service),/system/etc/init/android.system.suspend-service.rc,1,OK,class=early_hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,tcpdump-warp (/system/bin/netlog),/system/etc/init/init.asus.sys.rc,87,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,teei_daemon (/vendor/bin/teei_daemon),/vendor/etc/init/microtrust.rc,2,OK,class=core disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,terservice (/system_ext/bin/terservice),/system_ext/etc/init/terserver.rc,4,OK,class=core disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,tetheroffloadservice (/vendor/bin/hw/tetheroffloadservice),/vendor/etc/init/tetheroffloadservice.rc,1,OK,class=hal disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,thermald (/system_ext/bin/thermald),/system_ext/etc/init/init.thermald.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,tombstoned (/system/bin/tombstoned),/system/etc/init/tombstoned.rc,1,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,touchfeature-hal-1-0 (/vendor/bin/hw/vendor.xiaomi.hardware.touchfeature@1.0-service),/vendor/etc/init/vendor.xiaomi.hardware.touchfeature@1.0-service.rc,11,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,trace_buf_off (/system_ext/bin/mobile_log_d),/system_ext/etc/init/mobile_log_d.rc,22,OK,class=default disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,traced (/system/bin/traced),/system/etc/init/perfetto.rc,15,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,traced_perf (/system/bin/traced_perf),/system/etc/init/traced_perf.rc,23,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,traced_probes (/system/bin/traced_probes),/system/etc/init/perfetto.rc,24,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,ueventd (/system/bin/ueventd),/system/etc/init/hw/init.rc,1280,OK,class=core disabled=False oneshot=False override=False mode=0o120755
+normal_boot,service,uncrypt (/system/bin/uncrypt),/system/etc/init/uncrypt.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100750
+normal_boot,service,update_engine (/system/bin/update_engine),/system/etc/init/update_engine.rc,1,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,update_verifier (/system/bin/update_verifier),/system/etc/init/update_verifier.rc,7,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,update_verifier_nonencrypted (/system/bin/update_verifier),/system/etc/init/update_verifier.rc,1,OK,class=default disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,usbd (/system/bin/usbd),/system/etc/init/usbd.rc,1,OK,class=late_start disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,v3avpud (/vendor/bin/v3avpud),/vendor/etc/init/v3avpud.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o120755
+normal_boot,service,vendor.atrace-hal-1-0 (/vendor/bin/hw/android.hardware.atrace@1.0-service),/vendor/etc/init/android.hardware.atrace@1.0-service.rc,13,OK,class=early_hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.audio-hal (/vendor/bin/hw/android.hardware.audio.service.mediatek),/vendor/etc/init/android.hardware.audio.service.mediatek.rc,4,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.bip (/vendor/bin/bip),/vendor/etc/init/init.bip.rc,19,OK,class=core disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.bip_ap (/vendor/bin/bip_ap),/vendor/etc/init/init.bip_ap.rc,19,OK,class=core disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.boot-hal-1-2 (/vendor/bin/hw/android.hardware.boot@1.2-service),/vendor/etc/init/android.hardware.boot@1.2-service.rc,1,OK,class=early_hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.cas-hal-1-2 (/vendor/bin/hw/android.hardware.cas@1.2-service-lazy),/vendor/etc/init/android.hardware.cas@1.2-service-lazy.rc,1,OK,class=hal disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.ccci_rpcd (/vendor/bin/ccci_rpcd),/vendor/etc/init/init.cccirpcd.rc,3,OK,class=core disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.drm-clearkey-hal-1-4 (/vendor/bin/hw/android.hardware.drm@1.4-service.clearkey),/vendor/etc/init/android.hardware.drm@1.4-service.clearkey.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.drm-widevine-hal-1-4 (/vendor/bin/hw/android.hardware.drm@1.4-service.widevine),/vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc,12,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.dumpstate-1-1 (/vendor/bin/hw/android.hardware.dumpstate@1.1-service.xiaomi),/vendor/etc/init/android.hardware.dumpstate@1.1-service.xiaomi.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.epdg_wod (/vendor/bin/epdg_wod),/vendor/etc/init/init.wod.rc,35,OK,class=late_start disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.fps_hal (/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service),/vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc,1,OK,class=late_start disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.gatekeeper-1-0 (/vendor/bin/hw/android.hardware.gatekeeper@1.0-service),/vendor/etc/init/android.hardware.gatekeeper@1.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.gnss-default (/vendor/bin/hw/android.hardware.gnss-service.mediatek),/vendor/etc/init/android.hardware.gnss-service.mediatek.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.gralloc-4-0 (/vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek),/vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc,1,OK,class=hal animation disabled=False oneshot=False override=False mode=0o120755
+normal_boot,service,vendor.gsm0710muxd (/vendor/bin/gsm0710muxd),/vendor/etc/init/gsm0710muxd.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.hwcomposer-2-3 (/vendor/bin/hw/android.hardware.graphics.composer@2.3-service),/vendor/etc/init/android.hardware.graphics.composer@2.3-service.rc,1,OK,class=hal animation disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.ir-hal-1-0 (/vendor/bin/hw/android.hardware.ir@1.0-service),/vendor/etc/init/android.hardware.ir@1.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.keymint-beanpod (/vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod),/vendor/etc/init/android.hardware.security.keymint-service.beanpod.rc,1,OK,class=early_hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.light-default (/vendor/bin/hw/android.hardware.lights-service.mediatek),/vendor/etc/init/lights-mtk-default.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.memtrack-default (/vendor/bin/hw/android.hardware.memtrack-service.mediatek),/vendor/etc/init/memtrack-mediatek.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.mfidoca (/vendor/bin/fidoca),/vendor/etc/init/vendor.xiaomi.hardware.mfidoca@1.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.misys (/vendor/bin/hw/vendor.xiaomi.hardware.misys@1.0-service),/vendor/etc/init/vendor.xiaomi.hardware.misys@1.0-service.rc,5,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.misys@2.0 (/vendor/bin/hw/vendor.xiaomi.hardware.misys@2.0-service),/vendor/etc/init/vendor.xiaomi.hardware.misys@2.0-service.rc,5,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.misys@3.0 (/vendor/bin/hw/vendor.xiaomi.hardware.misys@3.0-service),/vendor/etc/init/vendor.xiaomi.hardware.misys@3.0-service.rc,5,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.misys@4.0 (/vendor/bin/hw/vendor.xiaomi.hardware.misys@4.0-service),/vendor/etc/init/vendor.xiaomi.hardware.misys@4.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.mlipay-1-1 (/vendor/bin/mlipayd@1.1),/vendor/etc/init/vendor.xiaomi.hardware.mlipay@1.1-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.move_data_sh (/system/bin/move_widevine_data.sh),/vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc,5,MISSING_BINARY,class=late_start disabled=True oneshot=True override=False mode=MISSING
+normal_boot,service,vendor.mrmd (/vendor/bin/mrmd_isee),/vendor/etc/init/mrm_isee.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.mtdservice-1-3 (/vendor/bin/mtd@1.3),/vendor/etc/init/vendor.xiaomi.hardware.mtdservice@1.3-service.rc,1,OK,class=hal disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.muxreport-daemon (/vendor/bin/muxreport),/vendor/etc/init/muxreport.rc,1,OK,class=core disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.nfc_hal_service (/vendor/bin/hw/android.hardware.nfc@1.2-service),/vendor/odm/etc/init/stone_p/android.hardware.nfc@1.2-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.ril-daemon-mtk (/vendor/bin/hw/mtkfusionrild),/vendor/etc/init/mtkrild.rc,5,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.sensors-hal-2-0-multihal (/vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek),/vendor/etc/init/android.hardware.sensors@2.0-service.multihal-mediatek.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.thermal-hal-2-0.mtk (/vendor/bin/hw/android.hardware.thermal@2.0-service.mtk),/vendor/etc/init/android.hardware.thermal@2.0-service.mtk.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.tidaservice-1-1 (/vendor/bin/tidad@1.1),/vendor/etc/init/vendor.xiaomi.hardware.tidaservice@1.1-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.usb-hal-1-2 (/vendor/bin/hw/android.hardware.usb@1.2-service-mediatekv2),/vendor/etc/init/android.hardware.usb@1.2-service-mediatekv2.rc,9,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.vibrator-default (/vendor/bin/hw/android.hardware.vibrator-service.mediatek),/vendor/etc/init/vibrator-mtk-default.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.volte_imcb (/vendor/bin/volte_imcb),/vendor/etc/init/init.volte_imcb.rc,3,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.volte_stack (/vendor/bin/volte_stack),/vendor/etc/init/init.volte_stack.rc,4,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.volte_ua (/vendor/bin/volte_ua),/vendor/etc/init/init.volte_ua.rc,3,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.vsimservice (/vendor/bin/vsimd),/vendor/etc/init/vendor.xiaomi.hardware.vsimapp@1.0-service.rc,1,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vendor.wifi_hal_legacy (/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy),/vendor/etc/init/android.hardware.wifi@1.0-service-lazy.rc,1,OK,class=hal disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor.xcap (/vendor/bin/xcap),/vendor/etc/init/init.xcap.rc,19,OK,class=core disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,vendor_flash_recovery (/vendor/bin/install-recovery.sh),/vendor/etc/init/vendor_flash_recovery.rc,1,MISSING_BINARY,class=main disabled=False oneshot=True override=False mode=MISSING
+normal_boot,service,vndservicemanager (/vendor/bin/vndservicemanager),/vendor/etc/init/vndservicemanager.rc,1,OK,class=core disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,vold (/system/bin/vold),/system/etc/init/vold.rc,1,OK,class=core disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,volte_clientapi_ua (/vendor/bin/volte_clientapi_ua),/vendor/etc/init/volte_clientapi_ua.rc,10,OK,class=hal disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,volte_imsm_93 (/vendor/bin/volte_imsm_93),/vendor/etc/init/init.volte_imsm_93.rc,51,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,volte_md_status (/system/vendor/bin/volte_md_status),/vendor/etc/init/init.volte_md_status.rc,8,OK,class=core disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,volte_rcs_ua (/vendor/bin/volte_rcs_ua),/vendor/etc/init/volte_rcs_ua.rc,11,OK,class=hal disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,vtservice (/system_ext/bin/vtservice),/system_ext/etc/init/init.vtservice.rc,3,OK,class=main disabled=True oneshot=False override=False mode=0o100755
+normal_boot,service,vtservice_hidl (/vendor/bin/hw/vtservice_hidl),/vendor/etc/init/init.vtservice_hidl.rc,3,OK,class=hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,wfca (/vendor/bin/wfca),/vendor/etc/init/init.wfca.rc,5,OK,class=core disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,wificond (/system/bin/wificond),/system/etc/init/wificond.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,wlan_assistant (/vendor/bin/wlan_assistant),/vendor/etc/init/wlan_assistant.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,wmt_launcher (/vendor/bin/wmt_launcher),/vendor/etc/init/hw/init_connectivity.rc,16,OK,class=early_hal disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,wmt_loader (/vendor/bin/wmt_loader),/vendor/etc/init/hw/init_connectivity.rc,10,OK,class=early_hal disabled=False oneshot=True override=False mode=0o100755
+normal_boot,service,wpa_supplicant (/vendor/bin/hw/wpa_supplicant),/vendor/etc/init/android.hardware.wifi.supplicant-service.rc,1,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,writekey (/vendor/bin/writekey),/system/etc/init/init.asus.unlock.rc,2,MISSING_BINARY,class=core disabled=True oneshot=True override=False mode=MISSING
+normal_boot,service,zygote (/system/bin/app_process),/system/etc/init/hw/init.zygote32.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o120755
+normal_boot,service,zygote (/system/bin/app_process64),/system/etc/init/hw/init.zygote64.rc,1,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,service,zygote (/system/bin/app_process),/system_ext/etc/init/init.hbt.rc,29,OVERRIDES_BASE_SERVICE,class=main disabled=False oneshot=False override=True mode=0o120755
+normal_boot,service,zygote_HBT (/system_ext/bin/hbt_translator),/system_ext/etc/init/init.hbt.rc,66,OK,class=main disabled=True oneshot=True override=False mode=0o100755
+normal_boot,service,zygote_secondary (/system/bin/app_process32),/system/etc/init/hw/init.zygote64_32.rc,3,OK,class=main disabled=False oneshot=False override=False mode=0o100755
+normal_boot,start_undefined,aee_aedv,/vendor/etc/init/hw/init.aee.rc,9,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,aee_aedv64,/vendor/etc/init/hw/init.aee.rc,10,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,aeev_set_last_shutdown,/vendor/etc/init/hw/init.aee.rc,26,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,audio_amp_cal,/system/etc/init/init.asus.sys.rc,187,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,audio_amp_reg_dump,/system/etc/init/init.asus.sys.rc,196,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,audio_proxy_service,/system/etc/init/audioserver.rc,36,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,audio_proxy_service,/system/etc/init/audioserver.rc,43,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,audio_proxy_service,/system/etc/init/audioserver.rc,57,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,audiologsizewatcher,/system/etc/init/init.asus.sys.rc,443,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,fidoca,/vendor/etc/init/vendor.xiaomi.hardware.mfidoca@1.0-service.rc,6,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,llkd-${ro.debuggable:-0},/system/etc/init/llkd.rc,35,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,msensord,/vendor/etc/init/hw/init.mt6789.rc,1010,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,msensord,/vendor/etc/init/hw/init.mt6789.rc,1015,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,permission_check,/vendor/etc/init/hw/init.mt6789.rc,1011,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,permission_check,/vendor/etc/init/hw/init.mt6789.rc,1016,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,saveaudio,/system/etc/init/init.asus.sys.rc,445,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,spm_script,/vendor/etc/init/hw/init.mt6789.rc,86,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,statsd,/system/etc/init/hw/init.rc,1069,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,statsd,/system/etc/init/hw/init.rc,1078,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,statsd,/system/etc/init/hw/init.rc,1087,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-effect-hal-aidl,/system/etc/init/audioserver.rc,34,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-effect-hal-aidl,/system/etc/init/audioserver.rc,41,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-effect-hal-aidl,/system/etc/init/audioserver.rc,55,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-hal-4-0-msd,/system/etc/init/audioserver.rc,35,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-hal-4-0-msd,/system/etc/init/audioserver.rc,42,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-hal-4-0-msd,/system/etc/init/audioserver.rc,56,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-hal-aidl,/system/etc/init/audioserver.rc,33,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-hal-aidl,/system/etc/init/audioserver.rc,40,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files
+normal_boot,start_undefined,vendor.audio-hal-aidl,/system/etc/init/audioserver.rc,54,UNDEFINED_SERVICE,start/restart targets service not defined in normal_boot rc files

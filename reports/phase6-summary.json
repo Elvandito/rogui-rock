@@ -1,0 +1,172 @@
+{
+  "new_input_hashes": {
+    "input/adb_enable.zip": {
+      "size_bytes": 2318,
+      "sha256": "f431cff87717535d240b14035e40e849c57465690184d8f76fcdb65d11ba9fb8"
+    },
+    "input/KernelSU-Next-Spoofed.apk": {
+      "size_bytes": 11859167,
+      "sha256": "84558aca2f82367f66534a7776aacb08f71d19fcb4e82d712c689d961f0e602b"
+    },
+    "input/OrangeFox_R12-Unofficial-rock.img": {
+      "size_bytes": 67108864,
+      "sha256": "5e150208a9a82d23c59ad8cce2ce607335c4c4de2f569f2bfe57af9c13dcf993"
+    }
+  },
+  "adb_enable_zip": {
+    "crc_ok": true,
+    "file_count": 6,
+    "files": {
+      "META-INF/com/google/android/update-binary": {
+        "size": 612,
+        "text": "#!/sbin/sh\n\n#################\n# Initialization\n#################\n\numask 022\n\n# echo before loading util_functions\nui_print() { echo \"$1\"; }\n\nrequire_new_magisk() {\n  ui_print \"*******************************\"\n  ui_print \" Please install Magisk v20.4+! \"\n  ui_print \"*******************************\"\n  exit 1\n}\n\n#########################\n# Load util_functions.sh\n#########################\n\nOUTFD=$2\nZIPFILE=$3\n\nmount /data 2>/dev/null\n\n[ -f /data/adb/magisk/util_functions.sh ] || require_new_magisk\n. /data/adb/magisk/util_functions.sh\n[ $MAGISK_VER_CODE -lt 20400 ] && require_new_magisk\n\ninstall_module\nexit 0\n"
+      },
+      "META-INF/com/google/android/updater-script": {
+        "size": 8,
+        "text": "#MAGISK\n"
+      },
+      "README.md": {
+        "size": 471,
+        "text": "# Magisk Module for enable adb permanently\n\nI use this script for my android which doesn't have a screen, and so that I always get adb access for remote scrcpy\n\n\n\nfeature:\nenable Adb by default by setting build.prop\n\n\n\n\n```\npersist.adb.notify=0\npersist.sys.usb.config=mtp,adb\nro.secure=0\nro.adb.secure=0\nro.debuggable=1\nservice.adb.root=1\npersist.sys.root_access=1\npersist.service.adb.enable=1\nservice.adb.tcp.port=7777\n```\nyou can edit file system.prop to update values\n"
+      },
+      "module.prop": {
+        "size": 114,
+        "text": "id=adb_enable\nname=adb enable\nversion=1.0\nversionCode=1\nauthor=mohamad supangat\ndescription=enable adb by default\n"
+      },
+      "sepolicy.rule": {
+        "size": 1122,
+        "text": "#https://android.googlesource.com/platform/system/sepolicy/+/master/private/adbd.te\n#userdebug_or_eng\nallow adbd adbd process setcurrent\nallow adbd su process dyntransition\n#https://android.googlesource.com/platform/system/sepolicy/+/master/private/su.te\nallow su * * *\n#https://android.googlesource.com/platform/system/sepolicy/+/refs/heads/master/public/init.te\nallow init overlayfs_file dir relabelfrom\nallow init overlayfs_file dir mounton\nallow init overlayfs_file dir write\nallow init overlayfs_file file append\nallow init system_block_device blk_file write\n#https://android.googlesource.com/platform/system/sepolicy/+/refs/heads/master/public/fsck.te\nallow fsck system_block_device blk_file ioctl\nallow fsck system_block_device blk_file read\nallow fsck system_block_device blk_file write\nallow fsck system_block_device blk_file getattr\nallow fsck system_block_device blk_file lock\nallow fsck system_block_device blk_file append\nallow fsck system_block_device blk_file map\nallow fsck system_block_device blk_file open\nallow fsck system_block_device blk_file watch\nallow fsck system_block_device blk_file watch_reads\n"
+      },
+      "system.prop": {
+        "size": 322,
+        "text": "# This file will be read by resetprop\n# Example: Change dpi\n# ro.sf.lcd_density=440\n\n#fix fingerprint when magiskhide enabled\npersist.adb.notify=0\npersist.sys.usb.config=mtp,adb\nro.secure=0\nro.adb.secure=0\nro.debuggable=1\nservice.adb.root=1\npersist.sys.root_access=1\npersist.service.adb.enable=1\nservice.adb.tcp.port=7777\n"
+      }
+    }
+  },
+  "kernelsu_next_apk": {
+    "size_bytes": 11859167,
+    "package": "yhaxhr.birgvn.bmwbne",
+    "versionName": "v3.4.0-spoofed",
+    "versionCode": 33294,
+    "minSdkVersion": 26,
+    "targetSdkVersion": 36,
+    "sharedUserId": "",
+    "abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "native_libs": [
+      "lib/arm64-v8a/libadbroot.so",
+      "lib/arm64-v8a/libandroidx.graphics.path.so",
+      "lib/arm64-v8a/libkernelsu.so",
+      "lib/arm64-v8a/libksud.so",
+      "lib/x86_64/libadbroot.so",
+      "lib/x86_64/libandroidx.graphics.path.so",
+      "lib/x86_64/libkernelsu.so",
+      "lib/x86_64/libksud.so"
+    ],
+    "assets_sample": [
+      "assets/dexopt/baseline.prof",
+      "assets/dexopt/baseline.profm",
+      "assets/eruda.min.js",
+      "assets/main.jar"
+    ],
+    "certs": [],
+    "uses_permissions": [
+      "android.permission.INTERNET",
+      "yhaxhr.birgvn.bmwbne.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "exported_unprotected_components": [
+      "activity:yhaxhr.birgvn.bmwbne.ui.MainActivity",
+      "activity-alias:yhaxhr.birgvn.bmwbne.FlashAnyKernel",
+      "activity-alias:yhaxhr.birgvn.bmwbne.FlashModule",
+      "activity:androidx.compose.ui.tooling.PreviewActivity"
+    ]
+  },
+  "orangefox_img": {
+    "size_bytes": 67108864,
+    "sha256": "5e150208a9a82d23c59ad8cce2ce607335c4c4de2f569f2bfe57af9c13dcf993",
+    "identical_to_rom_vendor_boot": false,
+    "magic": "VNDRBOOT",
+    "avb": {
+      "has_avb_footer": true,
+      "footer_version": "1.0",
+      "image_size": 67108864,
+      "original_image_size": 50806784,
+      "vbmeta_offset": 50806784,
+      "vbmeta_size": 640,
+      "vbmeta": {
+        "valid": true,
+        "total_bytes": 640,
+        "libavb_version": "1.0",
+        "algorithm_type": 0,
+        "pubkey_bytes": 0,
+        "rollback_index": 0,
+        "flags": 0,
+        "flags_hex": "0x0",
+        "verification_disabled": false,
+        "hashtree_disabled": false,
+        "release_string": "avbtool 1.2.0",
+        "descriptors": [
+          {
+            "type": "hash",
+            "partition_name": "vendor_boot",
+            "image_size": 50806784,
+            "hash_algorithm": "sha256",
+            "flags": 0
+          },
+          {
+            "type": "property",
+            "key": "com.android.build.vendor_boot.fingerprint",
+            "value": "POCO/twrp_rock/rock:99.87.36/SP2A.220405.004/runner09250312:eng/test-keys"
+          }
+        ]
+      }
+    },
+    "header_version": 4,
+    "page_size": 4096,
+    "vendor_ramdisk_size": 50595398,
+    "dtb_size": 197217,
+    "cmdline": "bootopt=64S3,32N2,64N2"
+  },
+  "kernel_config": {
+    "total_enabled_config_options": 1953,
+    "selected_options": {
+      "CONFIG_ARM64": "y",
+      "CONFIG_LOCALVERSION": "\"\"",
+      "CONFIG_MODULES": "y",
+      "CONFIG_MODVERSIONS": "y",
+      "CONFIG_MODULE_SIG": "NOT_SET",
+      "CONFIG_MODULE_SIG_FORCE": "NOT_SET",
+      "CONFIG_KPROBES": "y",
+      "CONFIG_OVERLAY_FS": "y",
+      "CONFIG_EROFS_FS": "y",
+      "CONFIG_F2FS_FS": "y",
+      "CONFIG_EXT4_FS": "y",
+      "CONFIG_ZRAM": "NOT_SET",
+      "CONFIG_ZSMALLOC": "NOT_SET",
+      "CONFIG_SECURITY_SELINUX": "y",
+      "CONFIG_SECURITY_SELINUX_DEVELOP": "y",
+      "CONFIG_SECURITY_SELINUX_BOOTPARAM": "NOT_SET",
+      "CONFIG_BPF": "y",
+      "CONFIG_BPF_SYSCALL": "y",
+      "CONFIG_BPF_JIT": "y",
+      "CONFIG_CGROUP_BPF": "y",
+      "CONFIG_USB_CONFIGFS": "y",
+      "CONFIG_USB_CONFIGFS_F_FS": "y",
+      "CONFIG_USB_OTG": "y",
+      "CONFIG_KSU": "NOT_SET",
+      "CONFIG_KSU_KPROBES_HOOK": "NOT_SET"
+    },
+    "modules_load_files": {
+      "[vendor_ramdisk]/lib/modules/modules.load": 340,
+      "[vendor_ramdisk]/lib/modules/modules.load.recovery": 374
+    },
+    "vendor_insmod_files": [
+      "vendor/bin/init.insmod.sh",
+      "vendor/etc/init.insmod.mt6789.cfg"
+    ],
+    "init_mtkgki_rc_present": true
+  },
+  "ksu_config_hex": "616c6c6f775f7368656c6c3d312062756e646c65643d31"
+}

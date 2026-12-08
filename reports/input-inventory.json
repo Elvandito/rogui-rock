@@ -1,0 +1,282 @@
+{
+  "generated_at_utc": "2026-12-08T06:50:39.767766+00:00",
+  "workspace_root": "D:\\workspace",
+  "inputs": [
+    {
+      "path": "input/ROGUI4.0_ROCKPORT_Android14.zip",
+      "size_bytes": 4755729599,
+      "sha256": "f9e94109afd9f880cbb3f46147a5be2d0392e9911787395755430404edb186d3",
+      "read_only": true,
+      "format": "zip_archive",
+      "zip_details": {
+        "crc_check_passed": true,
+        "first_bad_entry": null,
+        "entry_count": 30,
+        "entries": [
+          {
+            "filename": "META-INF/",
+            "file_size": 0,
+            "compress_size": 0,
+            "compress_type": 0,
+            "crc32": "00000000",
+            "format": "directory"
+          },
+          {
+            "filename": "META-INF/CERT.RSA",
+            "file_size": 1459,
+            "compress_size": 1124,
+            "compress_type": 8,
+            "crc32": "7dd0760b",
+            "format": "ota_metadata_or_signature"
+          },
+          {
+            "filename": "META-INF/CERT.SF",
+            "file_size": 1388,
+            "compress_size": 641,
+            "compress_type": 8,
+            "crc32": "4634c7b3",
+            "format": "ota_metadata_or_signature"
+          },
+          {
+            "filename": "META-INF/MANIFEST.MF",
+            "file_size": 1243,
+            "compress_size": 605,
+            "compress_type": 8,
+            "crc32": "f9a90b9c",
+            "format": "ota_metadata_or_signature"
+          },
+          {
+            "filename": "META-INF/com/",
+            "file_size": 0,
+            "compress_size": 0,
+            "compress_type": 0,
+            "crc32": "00000000",
+            "format": "directory"
+          },
+          {
+            "filename": "META-INF/com/android/",
+            "file_size": 0,
+            "compress_size": 0,
+            "compress_type": 0,
+            "crc32": "00000000",
+            "format": "directory"
+          },
+          {
+            "filename": "META-INF/com/android/metadata",
+            "file_size": 355,
+            "compress_size": 238,
+            "compress_type": 8,
+            "crc32": "67850a22",
+            "format": "ota_metadata_or_signature"
+          },
+          {
+            "filename": "META-INF/com/android/otacert",
+            "file_size": 1675,
+            "compress_size": 943,
+            "compress_type": 8,
+            "crc32": "c3fc0954",
+            "format": "ota_metadata_or_signature"
+          },
+          {
+            "filename": "META-INF/com/google/",
+            "file_size": 0,
+            "compress_size": 0,
+            "compress_type": 0,
+            "crc32": "00000000",
+            "format": "directory"
+          },
+          {
+            "filename": "META-INF/com/google/android/",
+            "file_size": 0,
+            "compress_size": 0,
+            "compress_type": 0,
+            "crc32": "00000000",
+            "format": "directory"
+          },
+          {
+            "filename": "META-INF/com/google/android/update-binary",
+            "file_size": 2115488,
+            "compress_size": 1010537,
+            "compress_type": 8,
+            "crc32": "0495a336",
+            "format": "elf_binary"
+          },
+          {
+            "filename": "META-INF/com/google/android/updater-script",
+            "file_size": 2641,
+            "compress_size": 638,
+            "compress_type": 8,
+            "crc32": "05e7a171",
+            "format": "ota_metadata_or_signature"
+          },
+          {
+            "filename": "boot.img",
+            "file_size": 67108864,
+            "compress_size": 21093060,
+            "compress_type": 8,
+            "crc32": "70c608c6",
+            "format": "android_boot_image",
+            "magic": "ANDROID!",
+            "header_version": 4
+          },
+          {
+            "filename": "dynamic_partitions_op_list",
+            "file_size": 556,
+            "compress_size": 193,
+            "compress_type": 8,
+            "crc32": "3c234701",
+            "format": "ota_metadata_or_signature"
+          },
+          {
+            "filename": "product.new.dat.br",
+            "file_size": 910501683,
+            "compress_size": 906855162,
+            "compress_type": 8,
+            "crc32": "859adbb9",
+            "format": "brotli_sparse_data"
+          },
+          {
+            "filename": "product.patch.dat",
+            "file_size": 0,
+            "compress_size": 2,
+            "compress_type": 8,
+            "crc32": "00000000",
+            "format": "android_ota_patch_data"
+          },
+          {
+            "filename": "product.transfer.list",
+            "file_size": 19324,
+            "compress_size": 5628,
+            "compress_type": 8,
+            "crc32": "42fa9b61",
+            "format": "android_ota_transfer_list"
+          },
+          {
+            "filename": "system.new.dat.br",
+            "file_size": 2721181935,
+            "compress_size": 2717903597,
+            "compress_type": 8,
+            "crc32": "bbbd3c86",
+            "format": "brotli_sparse_data"
+          },
+          {
+            "filename": "system.patch.dat",
+            "file_size": 0,
+            "compress_size": 2,
+            "compress_type": 8,
+            "crc32": "00000000",
+            "format": "android_ota_patch_data"
+          },
+          {
+            "filename": "system.transfer.list",
+            "file_size": 38621,
+            "compress_size": 11211,
+            "compress_type": 8,
+            "crc32": "eb57c8d8",
+            "format": "android_ota_transfer_list"
+          },
+          {
+            "filename": "system_ext.new.dat.br",
+            "file_size": 697395123,
+            "compress_size": 695961081,
+            "compress_type": 8,
+            "crc32": "0791c0ba",
+            "format": "brotli_sparse_data"
+          },
+          {
+            "filename": "system_ext.patch.dat",
+            "file_size": 0,
+            "compress_size": 2,
+            "compress_type": 8,
+            "crc32": "00000000",
+            "format": "android_ota_patch_data"
+          },
+          {
+            "filename": "system_ext.transfer.list",
+            "file_size": 11980,
+            "compress_size": 3293,
+            "compress_type": 8,
+            "crc32": "f53abe3c",
+            "format": "android_ota_transfer_list"
+          },
+          {
+            "filename": "vbmeta.img",
+            "file_size": 8388608,
+            "compress_size": 11175,
+            "compress_type": 8,
+            "crc32": "c3748e61",
+            "format": "avb_vbmeta_image",
+            "magic": "AVB0",
+            "algorithm_type": 1
+          },
+          {
+            "filename": "vbmeta_system.img",
+            "file_size": 8388608,
+            "compress_size": 9840,
+            "compress_type": 8,
+            "crc32": "80180837",
+            "format": "avb_vbmeta_image",
+            "magic": "AVB0",
+            "algorithm_type": 1
+          },
+          {
+            "filename": "vbmeta_vendor.img",
+            "file_size": 8388608,
+            "compress_size": 9535,
+            "compress_type": 8,
+            "crc32": "c34e8d7e",
+            "format": "avb_vbmeta_image",
+            "magic": "AVB0",
+            "algorithm_type": 1
+          },
+          {
+            "filename": "vendor.new.dat.br",
+            "file_size": 371833915,
+            "compress_size": 370179191,
+            "compress_type": 8,
+            "crc32": "c8c2f983",
+            "format": "brotli_sparse_data"
+          },
+          {
+            "filename": "vendor.patch.dat",
+            "file_size": 0,
+            "compress_size": 2,
+            "compress_type": 8,
+            "crc32": "00000000",
+            "format": "android_ota_patch_data"
+          },
+          {
+            "filename": "vendor.transfer.list",
+            "file_size": 9856,
+            "compress_size": 2860,
+            "compress_type": 8,
+            "crc32": "fe027422",
+            "format": "android_ota_transfer_list"
+          },
+          {
+            "filename": "vendor_boot.img",
+            "file_size": 67108864,
+            "compress_size": 42664893,
+            "compress_type": 8,
+            "crc32": "7f7a4740",
+            "format": "android_vendor_boot_image",
+            "magic": "VNDRBOOT",
+            "header_version": 4
+          }
+        ],
+        "metadata_texts": {
+          "META-INF/com/android/metadata": "anti-rollback-level=0\nota-required-cache=0                       \nota-type=BLOCK\npackage-type=full\npost-build=POCO/stone_p_id/stone:13/TP1A.220624.014/V14.0.5.0.TLUIDXM:user/release-keys\npost-build-incremental=1696994700\npost-sdk-level=33\npost-security-patch-level=2023-10-05\npost-security_patch=2023-08-05\npost-timestamp=1696994688\npre-device=ROCK,STONE\n",
+          "dynamic_partitions_op_list": "remove_all_groups\nadd_group main 10173579264\n# Add partition system to group main\nadd system main\n# Add partition system_ext to group main\nadd system_ext main\n# Add partition product to group main\nadd product main\n# Add partition vendor to group main\nadd vendor main\n# Grow partition system from 0 to 4103729152\nresize system 4103729152\n# Grow partition system_ext from 0 to 1299677184\nresize system_ext 1299677184\n# Grow partition product from 0 to 2071371776\nresize product 2071371776\n# Grow partition vendor from 0 to 1091858432\nresize vendor 1091858432",
+          "META-INF/com/google/android/updater-script": "apply_patch_space(52776960) || abort(\"E3006: Not enough free space on /cache to apply patches.\");\nui_print(\"Update operation Start\");\n\n# --- Start patching dynamic partitions ---\n\nui_print(\"              ROGUI 4.0 ROCK            \");\nui_print(\"               by:ChocoStyn             \");\n\n# Update dynamic partition metadata\n\nassert(update_dynamic_partitions(package_extract_file(\"dynamic_partitions_op_list\")));\n\n# Patch partition product\n\nshow_progress(0.700000, 280);\nui_print(\"Patching product image unconditionally...\");\nblock_image_update(map_partition(\"product\"), package_extract_file(\"product.transfer.list\"), \"product.new.dat.br\", \"product.patch.dat\") ||\n  abort(\"E2001: Failed to update product image.\");\nui_print(\"product image patched\");\n\n# Patch partition system\n\nui_print(\"Patching system image unconditionally...\");\n\nblock_image_update(map_partition(\"system\"), package_extract_file(\"system.transfer.list\"), \"system.new.dat.br\", \"system.patch.dat\") ||\n  abort(\"E1001: Failed to update system image.\");\nui_print(\"system image patched\");\n\n# Patch partition system_ext\n\nui_print(\"Patching system_ext image unconditionally...\");\nblock_image_update(map_partition(\"system_ext\"), package_extract_file(\"system_ext.transfer.list\"), \"system_ext.new.dat.br\", \"system_ext.patch.dat\") ||\n  abort(\"E1001: Failed to update system_ext image.\");\nui_print(\"system_ext image patched\");\n\n# Patch partition vendor\n\nui_print(\"Patching vendor image unconditionally...\");\nblock_image_update(map_partition(\"vendor\"), package_extract_file(\"vendor.transfer.list\"), \"vendor.new.dat.br\", \"vendor.patch.dat\") ||\n  abort(\"E2001: Failed to update vendor image.\");\nui_print(\"vendor image patched\");\n\n# --- End patching dynamic partitions ---\n\nui_print(\"Installing Boot\");\npackage_extract_file(\"boot.img\", \"/dev/block/by-name/boot_a\");\npackage_extract_file(\"boot.img\", \"/dev/block/by-name/boot_b\");\nui_print(\" Installing Vendor_Boot\");\npackage_extract_file(\"vendor_boot.img\", \"/dev/block/by-name/vendor_boot_a\");\npackage_extract_file(\"vendor_boot.img\", \"/dev/block/by-name/vendor_boot_b\");\nui_print(\" Installing Vbmeta \");\npackage_extract_file(\"vbmeta_system.img\", \"/dev/block/by-name/vbmeta_system_a\");\npackage_extract_file(\"vbmeta.img\", \"/dev/block/by-name/vbmeta_a\");\npackage_extract_file(\"vbmeta_vendor.img\", \"/dev/block/by-name/vbmeta_vendor_a\"); \npackage_extract_file(\"vbmeta_system.img\", \"/dev/block/by-name/vbmeta_system_b\");\npackage_extract_file(\"vbmeta.img\", \"/dev/block/by-name/vbmeta_b\");\npackage_extract_file(\"vbmeta_vendor.img\", \"/dev/block/by-name/vbmeta_vendor_b\"); \nshow_progress(0.100000, 10);\n\nui_print(\"Installed \");\nset_progress(1.000000);\n"
+        }
+      }
+    },
+    {
+      "path": "PLAN.md",
+      "size_bytes": 30078,
+      "sha256": "339296ff8daaa1a935b611566c48d68a758ce896896dd523ff20392d7b7795a7",
+      "read_only": false,
+      "format": "markdown_document"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+name,exec_path,exec_exists,resolved_path,source,line,class,user,group,seclabel,disabled,oneshot,duplicate_count
+wificond,/system/bin/wificond,YES,/system/bin/wificond,/system/etc/init/wificond.rc,1,main,wifi,wifi net_raw net_admin,,False,False,1
+vold,/system/bin/vold,YES,/system/bin/vold,/system/etc/init/vold.rc,1,core,root,root reserved_disk,,False,False,1
+usbd,/system/bin/usbd,YES,/system/bin/usbd,/system/etc/init/usbd.rc,1,late_start,root,root usb system,,False,True,1
+update_verifier_nonencrypted,/system/bin/update_verifier,YES,/system/bin/update_verifier,/system/etc/init/update_verifier.rc,1,,root,cache system,,False,False,1
+update_verifier,/system/bin/update_verifier,YES,/system/bin/update_verifier,/system/etc/init/update_verifier.rc,7,,root,cache system,,False,False,1
+update_engine,/system/bin/update_engine,YES,/system/bin/update_engine,/system/etc/init/update_engine.rc,1,late_start,root,root system wakelock inet cache media_rw,,True,False,1
+uncrypt,/system/bin/uncrypt,YES,/system/bin/uncrypt,/system/etc/init/uncrypt.rc,1,main,,,,True,True,1
+setup-bcb,/system/bin/uncrypt,YES,/system/bin/uncrypt,/system/etc/init/uncrypt.rc,7,main,,,,True,True,1
+clear-bcb,/system/bin/uncrypt,YES,/system/bin/uncrypt,/system/etc/init/uncrypt.rc,13,main,,,,True,True,1
+traced_perf,/system/bin/traced_perf,YES,/system/bin/traced_perf,/system/etc/init/traced_perf.rc,23,late_start,nobody,nobody readproc readtracefs,,True,False,1
+tombstoned,/system/bin/tombstoned,YES,/system/bin/tombstoned,/system/etc/init/tombstoned.rc,1,,tombstoned,system,,False,False,1
+surfaceflinger,/system/bin/surfaceflinger,YES,/system/bin/surfaceflinger,/system/etc/init/surfaceflinger.rc,1,core animation,system,graphics drmrpc readproc,,False,False,2
+storaged,/system/bin/storaged,YES,/system/bin/storaged,/system/etc/init/storaged.rc,1,main,root,package_info,,False,False,1
+snapuserd,/system/bin/snapuserd,YES,/system/bin/snapuserd,/system/etc/init/snapuserd.rc,1,,root,root system,u:r:snapuserd:s0,True,True,1
+snapuserd_proxy,/system/bin/snapuserd,YES,/system/bin/snapuserd,/system/etc/init/snapuserd.rc,10,,root,root system,u:r:snapuserd:s0,True,True,1
+servicemanager,/system/bin/servicemanager,YES,/system/bin/servicemanager,/system/etc/init/servicemanager.rc,1,core animation,system,system readproc,,False,False,2
+rss_hwm_reset,/system/bin/rss_hwm_reset,YES,/system/bin/rss_hwm_reset,/system/etc/init/rss_hwm_reset.rc,15,late_start,nobody,nobody readproc,,True,True,1
+racoon,/system/bin/racoon,YES,/system/bin/racoon,/system/etc/init/racoon.rc,1,main,vpn,vpn inet,,True,True,1
+prng_seeder,/system/bin/prng_seeder,YES,/system/bin/prng_seeder,/system/etc/init/prng_seeder.rc,8,,prng_seeder,prng_seeder,,False,False,1
+traced,/system/bin/traced,YES,/system/bin/traced,/system/etc/init/perfetto.rc,15,late_start,nobody,nobody,,True,False,1
+traced_probes,/system/bin/traced_probes,YES,/system/bin/traced_probes,/system/etc/init/perfetto.rc,24,late_start,nobody,nobody readproc log readtracefs,,True,False,1
+mm_events,/system/bin/mm_events,YES,/system/bin/mm_events,/system/etc/init/perfetto.rc,81,late_start,nobody,nobody,,True,True,1
+perfetto_trace_on_boot,/system/bin/perfetto,YES,/system/bin/perfetto,/system/etc/init/perfetto.rc,119,,shell,nobody,,True,True,1
+odsign,/system/bin/odsign,YES,/system/bin/odsign,/system/etc/init/odsign.rc,1,core,root,system,,True,False,1
+netd,/system/bin/netd,YES,/system/bin/netd,/system/etc/init/netd.rc,1,main,root,root net_admin,,False,False,1
+mtpd,/system/bin/mtpd,YES,/system/bin/mtpd,/system/etc/init/mtpd.rc,1,main,vpn,vpn inet,,True,True,1
+mediametrics,/system/bin/mediametrics,YES,/system/bin/mediametrics,/system/etc/init/mediametrics.rc,1,main,media,media,,False,False,1
+mediaextractor,/system/bin/mediaextractor,YES,/system/bin/mediaextractor,/system/etc/init/mediaextractor.rc,1,main,mediaex,drmrpc mediadrm,,False,False,1
+mdnsd,/system/bin/mdnsd,YES,/system/bin/mdnsd,/system/etc/init/mdnsd.rc,1,main,mdnsr,inet,,True,True,1
+lpdumpd,/system/bin/lpdumpd,YES,/system/bin/lpdumpd,/system/etc/init/lpdumpd.rc,17,,system,system,,True,True,2
+logd,/system/bin/logd,YES,/system/bin/logd,/system/etc/init/logd.rc,1,,logd,logd system package_info readproc,,False,False,2
+logd-reinit,/system/bin/logd,YES,/system/bin/logd,/system/etc/init/logd.rc,14,,logd,logd,,True,True,1
+logd-auditctl,/system/bin/auditctl,YES,/system/bin/auditctl,/system/etc/init/logd.rc,22,,logd,logd,,True,True,1
+lmkd,/system/bin/lmkd,YES,/system/bin/lmkd,/system/etc/init/lmkd.rc,1,core,lmkd,lmkd system readproc,,False,False,1
+llkd-0,/system/bin/llkd,YES,/system/bin/llkd,/system/etc/init/llkd.rc,37,late_start,llkd,llkd readproc,,True,False,1
+keystore2,/system/bin/keystore2,YES,/system/bin/keystore2,/system/etc/init/keystore2.rc,9,early_hal,keystore,keystore readproc log,,False,False,2
+installd,/system/bin/installd,YES,/system/bin/installd,/system/etc/init/installd.rc,2,main,root,,,False,False,1
+writekey,/vendor/bin/writekey,NO,MISSING,/system/etc/init/init.asus.unlock.rc,2,core,,,,True,True,1
+logcat-radio,/system/bin/logcat,YES,/system/bin/logcat,/system/etc/init/init.asus.sys_debug.rc,26,late_start,root,root,u:r:dumpstate:s0,True,False,1
+logcat-events,/system/bin/logcat,YES,/system/bin/logcat,/system/etc/init/init.asus.sys_debug.rc,34,late_start,root,root,u:r:dumpstate:s0,True,False,1
+logcat,/system/bin/logcat,YES,/system/bin/logcat,/system/etc/init/init.asus.sys_debug.rc,41,late_start,root,root sdcard_rw,u:r:dumpstate:s0,True,False,1
+savelogs,/system/bin/sh,YES,/system/bin/sh,/system/etc/init/init.asus.sys_debug.rc,50,late_start,root,sdcard_rw,u:r:dumpstate:s0,True,True,1
+savelogmtp_sys,/system/bin/sh,YES,/system/bin/sh,/system/etc/init/init.asus.sys_debug.rc,58,late_start,root,root shell system media_rw sdcard_rw wifi,u:r:dumpstate:s0,True,True,1
+asus_chk_asdf,/system/bin/sh,YES,/system/bin/sh,/system/etc/init/init.asus.sys_debug.rc,68,,root,root shell system media_rw sdcard_rw wifi,u:r:dumpstate:s0,True,True,1
+ssr_cfg,/system/bin/ssr_cfg.sh,YES,/system/bin/ssr_cfg.sh,/system/etc/init/init.asus.sys_debug.rc,80,core,system,system radio,,True,True,1
+tcpdump-warp,/system/bin/netlog,YES,/system/bin/netlog,/system/etc/init/init.asus.sys.rc,87,late_start,root,system,u:r:dumpstate:s0,True,False,1
+backup_batinfo,/system/bin/backup_batinfo.sh,NO,MISSING,/system/etc/init/init.asus.sys.rc,108,core,root,root system,u:r:asus_battery:s0,True,True,1
+erase_batinfo,/system/bin/erase_batinfo.sh,NO,MISSING,/system/etc/init/init.asus.sys.rc,116,core,root,root system,u:r:asus_battery:s0,True,True,1
+restore_batinfo,/system/bin/restore_batinfo.sh,NO,MISSING,/system/etc/init/init.asus.sys.rc,124,core,root,root system,u:r:asus_battery:s0,True,True,1
+incidentd,/system/bin/incidentd,YES,/system/bin/incidentd,/system/etc/init/incidentd.rc,15,main,incidentd,incidentd log readproc,,False,False,1
+idmap2d,/system/bin/idmap2d,YES,/system/bin/idmap2d,/system/etc/init/idmap2d.rc,1,main,system,system,,False,False,1
+hwservicemanager,/system/bin/hwservicemanager,YES,/system/bin/hwservicemanager,/system/etc/init/hwservicemanager.rc,1,animation,system,system readproc,,True,False,2
+heapprofd,/system/bin/heapprofd,YES,/system/bin/heapprofd,/system/etc/init/heapprofd.rc,14,late_start,nobody,nobody readproc,,True,False,1
+heapprofd_secondary,/system/bin/heapprofd,YES,/system/bin/heapprofd,/system/etc/init/heapprofd.rc,30,,nobody,nobody readproc,,True,True,1
+gsid,/system/bin/gsid,YES,/system/bin/gsid,/system/etc/init/gsid.rc,1,,root,root system media_rw,,True,True,1
+gpu,/system/bin/gpuservice,YES,/system/bin/gpuservice,/system/etc/init/gpuservice.rc,1,core,gpu_service,graphics readtracefs,,False,False,1
+gatekeeperd,/system/bin/gatekeeperd,YES,/system/bin/gatekeeperd,/system/etc/init/gatekeeperd.rc,1,late_start,system,,,False,False,1
+dumpstate,/system/bin/dumpstate,YES,/system/bin/dumpstate,/system/etc/init/dumpstate.rc,6,main,root,,,True,True,1
+dumpstatez,/system/bin/dumpstate,YES,/system/bin/dumpstate,/system/etc/init/dumpstate.rc,15,main,root,,,True,True,1
+bugreportd,/system/bin/dumpstate,YES,/system/bin/dumpstate,/system/etc/init/dumpstate.rc,23,main,root,,,True,True,1
+drm,/system/bin/drmserver,YES,/system/bin/drmserver,/system/etc/init/drmserver.rc,1,main,drm,drm system inet drmrpc readproc,,True,False,1
+drm64,/system/bin/drmserver64,YES,/system/bin/drmserver64,/system/etc/init/drmserver.rc,14,main,drm,drm system inet drmrpc readproc sdcard_rw media_rw,,True,False,1
+dmesgd,/system/bin/dmesgd,YES,/system/bin/dmesgd,/system/etc/init/dmesgd.rc,16,main,dmesgd,system,,True,True,1
+credstore,/system/bin/credstore,YES,/system/bin/credstore,/system/etc/init/credstore.rc,1,core,credstore,credstore,,False,False,1
+cppreopts,/system/bin/cppreopts.sh,YES,/system/bin/cppreopts.sh,/system/etc/init/cppreopts.rc,15,,root,,,True,True,1
+cameraserver,/system/bin/cameraserver,YES,/system/bin/cameraserver,/system/etc/init/cameraserver.rc,1,main,cameraserver,audio camera input drmrpc,,False,False,1
+bpfloader,/system/bin/bpfloader,YES,/system/bin/bpfloader,/system/etc/init/bpfloader.rc,20,,root,root graphics network_stack net_admin net_bw_acct net_bw_stats net_raw system,,False,True,1
+bootanim,/system/bin/bootanimation,YES,/system/bin/bootanimation,/system/etc/init/bootanim.rc,1,core animation,graphics,graphics audio,,True,True,1
+blank_screen,/system/bin/blank_screen,YES,/system/bin/blank_screen,/system/etc/init/blank_screen.rc,1,,system,system,,False,True,1
+audioserver,/system/bin/audioserver,YES,/system/bin/audioserver,/system/etc/init/audioserver.rc,1,core,audioserver,audio camera drmrpc media mediadrm net_bt net_bt_admin net_bw_acct wakelock log,,False,False,1
+boottrace,/system/bin/atrace,YES,/system/bin/atrace,/system/etc/init/atrace.rc,542,,root,,,True,True,1
+apexd,/system/bin/apexd,YES,/system/bin/apexd,/system/etc/init/apexd.rc,1,core,root,system,,True,True,1
+apexd-bootstrap,/system/bin/apexd,YES,/system/bin/apexd,/system/etc/init/apexd.rc,13,,root,system,,True,True,1
+apexd-snapshotde,/system/bin/apexd,YES,/system/bin/apexd,/system/etc/init/apexd.rc,23,,root,system,,True,True,1
+system_suspend,/system/bin/hw/android.system.suspend-service,YES,/system/bin/hw/android.system.suspend-service,/system/etc/init/android.system.suspend-service.rc,1,early_hal,system,system wakelock,,False,False,1
+hidl_memory,/system/bin/hw/android.hidl.allocator@1.0-service,YES,/system/bin/hw/android.hidl.allocator@1.0-service,/system/etc/init/android.hidl.allocator@1.0-service.rc,1,hal,system,system,,False,False,1
+AsusRouteMonitor,/system/bin/AsusRouteMonitor,YES,/system/bin/AsusRouteMonitor,/system/etc/init/AsusRouteMonitor.rc,1,main,root,root,u:r:AsusRouteMonitor:s0,False,False,1
+AsusFocusService,/system/bin/AsusFocusService,YES,/system/bin/AsusFocusService,/system/etc/init/AsusFocusService.rc,1,main,root,root,u:r:AsusFocusService:s0,True,True,1
+media32,/system/bin/mediaserver32,YES,/system/bin/mediaserver32,/system/etc/init/hw/mediaserver.zygote64_32.rc,1,main,media,audio camera inet net_bt net_bt_admin net_bw_acct drmrpc mediadrm,,True,False,1
+media64,/system/bin/mediaserver64,YES,/system/bin/mediaserver64,/system/etc/init/hw/mediaserver.zygote64.rc,1,main,media,audio camera inet net_bt net_bt_admin net_bw_acct drmrpc mediadrm,,True,False,1
+zygote_secondary,/system/bin/app_process32,YES,/system/bin/app_process32,/system/etc/init/hw/init.zygote64_32.rc,3,main,root,root readproc reserved_disk,,False,False,1
+zygote,/system/bin/app_process64,YES,/system/bin/app_process64,/system/etc/init/hw/init.zygote64.rc,1,main,root,root readproc reserved_disk,,False,False,3
+zygote,/system/bin/app_process,YES,/system/bin/app_process,/system/etc/init/hw/init.zygote32.rc,1,main,root,root readproc reserved_disk,,False,False,3
+adbd,/system/bin/adbd,NO,MISSING,/system/etc/init/hw/init.usb.rc,15,core,,,u:r:adbd:s0,True,False,4
+boringssl_self_test32,/system/bin/boringssl_self_test32,YES,/system/bin/boringssl_self_test32,/system/etc/init/hw/init.rc,486,,nobody,,,False,False,1
+boringssl_self_test64,/system/bin/boringssl_self_test64,YES,/system/bin/boringssl_self_test64,/system/etc/init/hw/init.rc,493,,nobody,,,False,False,1
+boringssl_self_test_apex32,/apex/com.android.conscrypt/bin/boringssl_self_test32,APEX,APEX_RUNTIME_MOUNT,/system/etc/init/hw/init.rc,500,,nobody,,,False,False,1
+boringssl_self_test_apex64,/apex/com.android.conscrypt/bin/boringssl_self_test64,APEX,APEX_RUNTIME_MOUNT,/system/etc/init/hw/init.rc,507,,nobody,,,False,False,1
+ueventd,/system/bin/ueventd,YES,/system/bin/ueventd,/system/etc/init/hw/init.rc,1280,core,root,,u:r:ueventd:s0,False,False,4
+console,/system/bin/sh,YES,/system/bin/sh,/system/etc/init/hw/init.rc,1287,core,shell,shell log readproc,u:r:shell:s0,True,False,3
+terservice,/system_ext/bin/terservice,YES,/system_ext/bin/terservice,/system_ext/etc/init/terserver.rc,4,core,radio,radio cache inet misc,,False,True,1
+netdiag,/system_ext/bin/netdiag,YES,/system_ext/bin/netdiag,/system_ext/etc/init/netdiag.rc,27,main,shell,log system radio sdcard_rw inet shell media_rw net_raw net_admin net_bw_stats readproc net_bt input,,False,False,1
+mtk.plpath.utils.link,/system_ext/bin/mtk_plpath_utils,YES,/system_ext/bin/mtk_plpath_utils,/system_ext/etc/init/mtk-plpath-utils.rc,33,main,root,root system,,True,True,3
+mobile_log_d,/system_ext/bin/mobile_log_d,YES,/system_ext/bin/mobile_log_d,/system_ext/etc/init/mobile_log_d.rc,11,main,,,,False,False,1
+bsplogstart,/system_ext/bin/mobile_log_d,YES,/system_ext/bin/mobile_log_d,/system_ext/etc/init/mobile_log_d.rc,14,,,,,True,True,1
+cplogstart,/system_ext/bin/mobile_log_d,YES,/system_ext/bin/mobile_log_d,/system_ext/etc/init/mobile_log_d.rc,18,,,,,True,True,1
+trace_buf_off,/system_ext/bin/mobile_log_d,YES,/system_ext/bin/mobile_log_d,/system_ext/etc/init/mobile_log_d.rc,22,,,,,True,True,1
+mobile_log_d_contorl,/system_ext/bin/mobile_log_d,YES,/system_ext/bin/mobile_log_d,/system_ext/etc/init/mobile_log_d.rc,26,,,,,True,True,1
+mobile_log_d_sublog_config,/system_ext/bin/mobile_log_d,YES,/system_ext/bin/mobile_log_d,/system_ext/etc/init/mobile_log_d.rc,30,,,,,True,True,1
+media,/system_ext/bin/mediahelper,YES,/system_ext/bin/mediahelper,/system_ext/etc/init/mediaserver_dynamic.rc,4,main,media,audio camera inet net_bt net_bt_admin net_bw_acct drmrpc mediadrm,,False,False,1
+mdlogger,/system/system_ext/bin/mdlogger,YES,/system_ext/bin/mdlogger,/system_ext/etc/init/mdlogger.rc,5,,shell,shell system radio sdcard_rw inet sdcard_r media_rw,,True,True,2
+magt,/system_ext/bin/magt,YES,/system_ext/bin/magt,/system_ext/etc/init/magt.rc,2,main,system,system,,True,False,1
+loghidlsysservice,/system_ext/bin/loghidlsysservice,YES,/system_ext/bin/loghidlsysservice,/system_ext/etc/init/loghidlsysservice.rc,3,main,shell,system,,True,False,3
+kpoc_charger,/system_ext/bin/kpoc_charger,YES,/system_ext/bin/kpoc_charger,/system_ext/etc/init/kpoc_charger.rc,9,,,system wakelock,,False,False,1
+vtservice,/system_ext/bin/vtservice,YES,/system_ext/bin/vtservice,/system_ext/etc/init/init.vtservice.rc,3,main,system,system camera graphics inet net_admin net_raw media sdcard_rw radio sdcard_r media_rw,,True,False,1
+thermald,/system_ext/bin/thermald,YES,/system_ext/bin/thermald,/system_ext/etc/init/init.thermald.rc,1,main,system,system net_admin,,False,False,1
+lbs_dbg_ext,/system_ext/bin/lbs_dbg_ext,YES,/system_ext/bin/lbs_dbg_ext,/system_ext/etc/init/init.lbs_dbg.rc,2,main,shell,log system gps inet misc sdcard_rw sdcard_r media_rw radio,,False,False,1
+surfaceflinger,/system/bin/surfaceflinger,YES,/system/bin/surfaceflinger,/system_ext/etc/init/init.hbt.rc,16,core animation,system,graphics drmrpc readproc,,False,False,2
+zygote,/system/bin/app_process,YES,/system/bin/app_process,/system_ext/etc/init/init.hbt.rc,29,main,root,root readproc reserved_disk,,False,False,3
+zygote_HBT,/system_ext/bin/hbt_translator,YES,/system_ext/bin/hbt_translator,/system_ext/etc/init/init.hbt.rc,66,main,root,root readproc reserved_disk,,True,True,1
+emdlogger,/system/system_ext/bin/emdlogger,YES,/system_ext/bin/emdlogger,/system_ext/etc/init/emdlogger.rc,6,main,shell,log system shell radio sdcard_rw inet sdcard_r media_rw,,False,False,1
+connsyslogger,/system_ext/bin/connsyslogger,YES,/system_ext/bin/connsyslogger,/system_ext/etc/init/consyslogger.rc,4,main,shell,log system shell radio sdcard_rw inet sdcard_r media_rw bluetooth gps wifi,,True,False,2
+bootlogoupdater,/system/bin/boot_logo_updater,NO,MISSING,/system_ext/etc/init/bootlogoupdater.rc,3,core,,graphics,,False,True,1
+batterywarning,/system/system_ext/bin/batterywarning,YES,/system_ext/bin/batterywarning,/system_ext/etc/init/batterywarning.rc,2,main,system,system,,True,False,1
+aee_aed64_v2,/system_ext/bin/aee_aed64_v2,YES,/system_ext/bin/aee_aed64_v2,/system_ext/etc/init/aee_aed64_v2.rc,1,,,root readproc system debuggerd log package_info radio,,False,False,1
+aee-reinit_v2,/system_ext/bin/aee_aed64_v2,YES,/system_ext/bin/aee_aed64_v2,/system_ext/etc/init/aee_aed64_v2.rc,5,,root,root,,True,True,1
+anrdump_v2,/system_ext/bin/aee_v2,YES,/system_ext/bin/aee_v2,/system_ext/etc/init/aee_aed64_v2.rc,11,,root,root,,True,True,1
+aee_set_md_ver_prop_v2,/system_ext/bin/aee_v2,YES,/system_ext/bin/aee_v2,/system_ext/etc/init/aee_aed64_v2.rc,17,,root,root,,True,True,1
+aee_callback_v2,/system_ext/bin/aee_v2,YES,/system_ext/bin/aee_v2,/system_ext/etc/init/aee_aed64_v2.rc,23,,root,root,,True,True,1
+aeedump_v2,/system_ext/bin/aee,YES,/system_ext/bin/aee,/system_ext/etc/init/aee_aed64_v2.rc,29,,root,root,,True,True,1
+aee_aed64,/system_ext/bin/aee_aed64,YES,/system_ext/bin/aee_aed64,/system_ext/etc/init/aee_aed64.rc,1,,,root readproc system debuggerd log package_info radio,,False,False,1
+aee_aed,/system_ext/bin/aee_aed,YES,/system_ext/bin/aee_aed,/system_ext/etc/init/aee_aed.rc,1,,,root readproc system debuggerd log package_info radio,,False,False,1
+aee-reinit,/system_ext/bin/aee_aed,YES,/system_ext/bin/aee_aed,/system_ext/etc/init/aee_aed.rc,5,,root,root,,True,True,1
+anrdump,/system_ext/bin/aee,YES,/system_ext/bin/aee,/system_ext/etc/init/aee_aed.rc,11,,root,root,,True,True,1
+aee_set_md_ver_prop,/system_ext/bin/aee,YES,/system_ext/bin/aee,/system_ext/etc/init/aee_aed.rc,17,,root,root,,True,True,1
+aee_callback,/system_ext/bin/aee,YES,/system_ext/bin/aee,/system_ext/etc/init/aee_aed.rc,23,,root,root,,True,True,1
+aeedump,/system_ext/bin/aee,YES,/system_ext/bin/aee,/system_ext/etc/init/aee_aed.rc,29,,root,root,,True,True,1
+ueventd,/system/bin/ueventd,YES,/system/bin/ueventd,/system_ext/etc/init/hw/meta_init.system.rc,365,core,,,u:r:ueventd:s0,False,False,4
+console,/system/bin/sh,YES,/system/bin/sh,/system_ext/etc/init/hw/meta_init.system.rc,370,core,shell,shell log readproc,u:r:shell:s0,True,False,3
+adbd,/apex/com.android.adbd/bin/adbd,APEX,APEX_RUNTIME_MOUNT,/system_ext/etc/init/hw/meta_init.system.rc,386,core,,,u:r:adbd:s0,True,False,4
+emdlogger1,/system/system_ext/bin/emdlogger1,NO,MISSING,/system_ext/etc/init/hw/meta_init.system.rc,395,main,shell,system shell radio sdcard_rw inet sdcard_r media_rw,,False,False,2
+connsyslogger,/system_ext/bin/connsyslogger,YES,/system_ext/bin/connsyslogger,/system_ext/etc/init/hw/meta_init.system.rc,400,main,shell,system shell radio sdcard_rw inet sdcard_r media_rw bluetooth gps wifi,,False,False,2
+loghidlsysservice,/system_ext/bin/loghidlsysservice,YES,/system_ext/bin/loghidlsysservice,/system_ext/etc/init/hw/meta_init.system.rc,406,main,shell,system shell radio,,False,False,3
+kpoc_adbd,/apex/com.android.adbd/bin/adbd,APEX,APEX_RUNTIME_MOUNT,/system_ext/etc/init/hw/init.usb.rc,1,core,,,u:r:adbd:s0,True,False,1
+wlan_assistant,/vendor/bin/wlan_assistant,YES,/vendor/bin/wlan_assistant,/vendor/etc/init/wlan_assistant.rc,1,main,wifi,system gps inet,,False,False,2
+volte_rcs_ua,/vendor/bin/volte_rcs_ua,YES,/vendor/bin/volte_rcs_ua,/vendor/etc/init/volte_rcs_ua.rc,11,hal,system,system log inet radio,,True,False,1
+volte_clientapi_ua,/vendor/bin/volte_clientapi_ua,YES,/vendor/bin/volte_clientapi_ua,/vendor/etc/init/volte_clientapi_ua.rc,10,hal,system,system log inet radio,,True,False,1
+vndservicemanager,/vendor/bin/vndservicemanager,YES,/vendor/bin/vndservicemanager,/vendor/etc/init/vndservicemanager.rc,1,core,system,system readproc,,False,False,2
+vendor.vibrator-default,/vendor/bin/hw/android.hardware.vibrator-service.mediatek,YES,/vendor/bin/hw/android.hardware.vibrator-service.mediatek,/vendor/etc/init/vibrator-mtk-default.rc,1,hal,system,system,,False,False,2
+vendor_flash_recovery,/vendor/bin/install-recovery.sh,NO,MISSING,/vendor/etc/init/vendor_flash_recovery.rc,1,main,,,,False,True,1
+vendor.vsimservice,/vendor/bin/vsimd,YES,/vendor/bin/vsimd,/vendor/etc/init/vendor.xiaomi.hardware.vsimapp@1.0-service.rc,1,hal,system,system,,False,False,1
+touchfeature-hal-1-0,/vendor/bin/hw/vendor.xiaomi.hardware.touchfeature@1.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.touchfeature@1.0-service,/vendor/etc/init/vendor.xiaomi.hardware.touchfeature@1.0-service.rc,11,main,system,system system,,False,False,2
+vendor.tidaservice-1-1,/vendor/bin/tidad@1.1,YES,/vendor/bin/tidad@1.1,/vendor/etc/init/vendor.xiaomi.hardware.tidaservice@1.1-service.rc,1,hal,system,system,,False,False,1
+vendor.mtdservice-1-3,/vendor/bin/mtd@1.3,YES,/vendor/bin/mtd@1.3,/vendor/etc/init/vendor.xiaomi.hardware.mtdservice@1.3-service.rc,1,hal,,system keystore drmrpc,,True,False,1
+vendor.mlipay-1-1,/vendor/bin/mlipayd@1.1,YES,/vendor/bin/mlipayd@1.1,/vendor/etc/init/vendor.xiaomi.hardware.mlipay@1.1-service.rc,1,hal,system,system,,False,False,1
+vendor.misys@4.0,/vendor/bin/hw/vendor.xiaomi.hardware.misys@4.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.misys@4.0-service,/vendor/etc/init/vendor.xiaomi.hardware.misys@4.0-service.rc,1,hal,root,root system,,False,False,1
+vendor.misys@3.0,/vendor/bin/hw/vendor.xiaomi.hardware.misys@3.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.misys@3.0-service,/vendor/etc/init/vendor.xiaomi.hardware.misys@3.0-service.rc,5,hal,system,system,,False,False,1
+vendor.misys@2.0,/vendor/bin/hw/vendor.xiaomi.hardware.misys@2.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.misys@2.0-service,/vendor/etc/init/vendor.xiaomi.hardware.misys@2.0-service.rc,5,hal,system,system,,False,False,1
+vendor.misys,/vendor/bin/hw/vendor.xiaomi.hardware.misys@1.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.misys@1.0-service,/vendor/etc/init/vendor.xiaomi.hardware.misys@1.0-service.rc,5,hal,system,system root,,False,False,1
+mimd-service,/vendor/bin/hw/vendor.xiaomi.hardware.mimd@1.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.mimd@1.0-service,/vendor/etc/init/vendor.xiaomi.hardware.mimd@1.0-service.rc,1,hal,root,system wakelock,,False,False,1
+micharge-hal-1-0,/vendor/bin/hw/vendor.xiaomi.hardware.micharge@1.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.micharge@1.0-service,/vendor/etc/init/vendor.xiaomi.hardware.micharge@1.0-service.rc,81,hal,system,system,,False,False,1
+vendor.mfidoca,/vendor/bin/fidoca,YES,/vendor/bin/fidoca,/vendor/etc/init/vendor.xiaomi.hardware.mfidoca@1.0-service.rc,1,hal,system,system,,False,False,1
+displayfeature-hal-1-0,/vendor/bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service,/vendor/etc/init/vendor.xiaomi.hardware.displayfeature@1.0-service.rc,5,hal,system,system graphics,,False,False,1
+soter-1-0,/vendor/bin/hw/vendor.microtrust.hardware.soter@1.0-service,YES,/vendor/bin/hw/vendor.microtrust.hardware.soter@1.0-service,/vendor/etc/init/vendor.microtrust.hardware.soter@1.0-service.rc,1,hal,system,system,,False,False,1
+pq-2-2,/vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service,YES,/vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service,/vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc,1,main,system,system graphics,,False,False,1
+nvram-hidl-1-1,/vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service,YES,/vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service,/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc,1,hal,root,system bluetooth media audio radio,,False,False,1
+power-hal-1-0,/vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service,YES,/vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service,/vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-service.rc,1,hal,system,system readproc wifi media media_rw camera audio,,False,False,1
+mms-1-6,/vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service,YES,/vendor/bin/hw/vendor.mediatek.hardware.mms@1.6-service,/vendor/etc/init/vendor.mediatek.hardware.mms@1.6-service.rc,1,main,system,system graphics,,True,True,1
+mmagent-1-1,/vendor/bin/hw/vendor.mediatek.hardware.mmagent@1.1-service,YES,/vendor/bin/hw/vendor.mediatek.hardware.mmagent@1.1-service,/vendor/etc/init/vendor.mediatek.hardware.mmagent@1.1-service.rc,1,main,system,system graphics,,True,True,1
+keymaster_attestation-1-1,/vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service,YES,/vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service,/vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc,1,hal,system,system,,True,False,1
+aee.log-1-1,/vendor/bin/hw/vendor.mediatek.hardware.aee@1.1-service,YES,/vendor/bin/hw/vendor.mediatek.hardware.aee@1.1-service,/vendor/etc/init/vendor.mediatek.hardware.aee@1.1-service.rc,1,hal,root,root debuggerd,,True,True,1
+v3avpud,/vendor/bin/v3avpud,YES,/vendor/bin/v3avpud,/vendor/etc/init/v3avpud.rc,1,main,media,system media drmrpc,,False,False,1
+tetheroffloadservice,/vendor/bin/hw/tetheroffloadservice,YES,/vendor/bin/hw/tetheroffloadservice,/vendor/etc/init/tetheroffloadservice.rc,1,hal,system,net_admin net_raw system misc,,True,True,1
+panel_color,/vendor/bin/panelcolor_bin,YES,/vendor/bin/panelcolor_bin,/vendor/etc/init/panelcolor.rc,2,main,root,,,True,True,1
+nvram_daemon,/vendor/bin/nvram_daemon,YES,/vendor/bin/nvram_daemon,/vendor/etc/init/nvram_daemon.rc,1,core,root,system radio wifi audio bluetooth media,,False,True,1
+netdagent,/vendor/bin/netdagent,YES,/vendor/bin/netdagent,/vendor/etc/init/netdagent.rc,1,late_start,system,net_admin net_raw system misc,,False,False,1
+vendor.muxreport-daemon,/vendor/bin/muxreport,YES,/vendor/bin/muxreport,/vendor/etc/init/muxreport.rc,1,core,radio,radio cache inet misc,,True,True,1
+vendor.ril-daemon-mtk,/vendor/bin/hw/mtkfusionrild,YES,/vendor/bin/hw/mtkfusionrild,/vendor/etc/init/mtkrild.rc,5,main,radio,radio net_admin net_raw cache inet misc audio log readproc wakelock sdcard_r sdcard_rw system,,True,True,1
+mtk_pkm_service,/vendor/bin/mtk_pkm_service,YES,/vendor/bin/mtk_pkm_service,/vendor/etc/init/mtk_pkm_service.rc,3,core,system,system inet net_admin net_raw,,True,False,1
+agpsd,/vendor/bin/mtk_agpsd,YES,/vendor/bin/mtk_agpsd,/vendor/etc/init/mtk_agpsd_p.rc,4,main,gps,gps radio inet sdcard_r sdcard_rw misc system,,False,False,1
+vendor.mrmd,/vendor/bin/mrmd_isee,YES,/vendor/bin/mrmd_isee,/vendor/etc/init/mrm_isee.rc,1,hal,system,system shell,,False,False,1
+teei_daemon,/vendor/bin/teei_daemon,YES,/vendor/bin/teei_daemon,/vendor/etc/init/microtrust.rc,2,core,system,system,,True,False,2
+beanpod_check_keybox_service,/vendor/bin/bp_kmsetkey_ca,YES,/vendor/bin/bp_kmsetkey_ca,/vendor/etc/init/microtrust.bp_kmsetkey_ca.rc,1,late_start,system,system,,False,True,1
+mi_ric_init,/vendor/bin/MI_RIC,YES,/vendor/bin/MI_RIC,/vendor/etc/init/mi_ric.rc,9,main,,,u:r:mi_ric:s0,True,True,1
+mi_ric_run,/vendor/bin/MI_RIC,YES,/vendor/bin/MI_RIC,/vendor/etc/init/mi_ric.rc,15,main,,,u:r:mi_ric:s0,True,False,1
+mi_ric_file,/vendor/bin/MI_RIC,YES,/vendor/bin/MI_RIC,/vendor/etc/init/mi_ric.rc,20,main,,,u:r:mi_ric:s0,True,True,1
+mi_ic,/vendor/bin/MI_IC,YES,/vendor/bin/MI_IC,/vendor/etc/init/mi_ic.rc,5,main,,,u:r:mi_ic:s0,True,True,1
+vendor.memtrack-default,/vendor/bin/hw/android.hardware.memtrack-service.mediatek,YES,/vendor/bin/hw/android.hardware.memtrack-service.mediatek,/vendor/etc/init/memtrack-mediatek.rc,1,hal,system,system,,False,False,1
+md_monitor,/vendor/bin/md_monitor,YES,/vendor/bin/md_monitor,/vendor/etc/init/md_monitor.rc,8,main,system,system radio sdcard_rw inet sdcard_r media_rw,,True,True,1
+loghidlvendorservice,/vendor/bin/loghidlvendorservice,YES,/vendor/bin/loghidlvendorservice,/vendor/etc/init/loghidlvendorservice.rc,3,main,shell,system,,True,False,2
+vendor.light-default,/vendor/bin/hw/android.hardware.lights-service.mediatek,YES,/vendor/bin/hw/android.hardware.lights-service.mediatek,/vendor/etc/init/lights-mtk-default.rc,1,hal,system,system,,False,False,1
+lbs_hidl_service,/vendor/bin/lbs_hidl_service,YES,/vendor/bin/lbs_hidl_service,/vendor/etc/init/lbs_hidl_service.rc,1,hal,system,system gps radio inet sdcard_r sdcard_rw,,False,False,1
+ipsec_mon,/vendor/bin/ipsec_mon,YES,/vendor/bin/ipsec_mon,/vendor/etc/init/ipsec_mon.rc,1,main,system,net_admin net_raw system misc,,False,True,1
+vendor.xcap,/vendor/bin/xcap,YES,/vendor/bin/xcap,/vendor/etc/init/init.xcap.rc,19,core,system,system log inet radio net_admin,,True,True,1
+vendor.epdg_wod,/vendor/bin/epdg_wod,YES,/vendor/bin/epdg_wod,/vendor/etc/init/init.wod.rc,35,late_start,system,system shell log inet radio net_admin,,True,False,1
+wfca,/vendor/bin/wfca,YES,/vendor/bin/wfca,/vendor/etc/init/init.wfca.rc,5,core,system,system log inet radio net_raw net_admin,,False,False,1
+vtservice_hidl,/vendor/bin/hw/vtservice_hidl,YES,/vendor/bin/hw/vtservice_hidl,/vendor/etc/init/init.vtservice_hidl.rc,3,hal,system,system camera graphics inet net_admin net_raw media sdcard_rw radio sdcard_r media_rw,,False,False,1
+vendor.volte_ua,/vendor/bin/volte_ua,YES,/vendor/bin/volte_ua,/vendor/etc/init/init.volte_ua.rc,3,main,radio,system log inet radio net_admin,,True,True,1
+vendor.volte_stack,/vendor/bin/volte_stack,YES,/vendor/bin/volte_stack,/vendor/etc/init/init.volte_stack.rc,4,main,system,system log inet radio,,True,True,1
+volte_md_status,/system/vendor/bin/volte_md_status,YES,/vendor/bin/volte_md_status,/vendor/etc/init/init.volte_md_status.rc,8,core,system,radio log system,,True,True,1
+volte_imsm_93,/vendor/bin/volte_imsm_93,YES,/vendor/bin/volte_imsm_93,/vendor/etc/init/init.volte_imsm_93.rc,51,main,system,radio cache inet misc log system wifi net_raw,,True,True,1
+vendor.volte_imcb,/vendor/bin/volte_imcb,YES,/vendor/bin/volte_imcb,/vendor/etc/init/init.volte_imcb.rc,3,main,system,system log inet radio,,True,True,1
+hqreadsvc,/vendor/bin/hqread_vndr,YES,/vendor/bin/hqread_vndr,/vendor/etc/init/init.miui.cit.rc,1,main,root,root system everybody,,True,True,1
+sarcalisvc,/vendor/bin/sns_sensors_test_and_cal,YES,/vendor/bin/sns_sensors_test_and_cal,/vendor/etc/init/init.miui.cit.rc,14,main,root,root system,,True,True,1
+vendor.ccci_rpcd,/vendor/bin/ccci_rpcd,YES,/vendor/bin/ccci_rpcd,/vendor/etc/init/init.cccirpcd.rc,3,core,radio,radio system,,False,True,1
+ccci_mdinit,/vendor/bin/ccci_mdinit,YES,/vendor/bin/ccci_mdinit,/vendor/etc/init/init.cccimdinit.rc,31,core,system,radio system,,False,True,3
+ccci3_mdinit,/vendor/bin/ccci_mdinit,YES,/vendor/bin/ccci_mdinit,/vendor/etc/init/init.cccimdinit.rc,39,core,system,radio system,,False,True,1
+vendor.bip_ap,/vendor/bin/bip_ap,YES,/vendor/bin/bip_ap,/vendor/etc/init/init.bip_ap.rc,19,core,system,system log inet radio net_admin,,True,True,1
+vendor.bip,/vendor/bin/bip,YES,/vendor/bin/bip,/vendor/etc/init/init.bip.rc,19,core,system,system log inet radio net_admin root,,True,True,1
+hostapd,/vendor/bin/hw/hostapd,YES,/vendor/bin/hw/hostapd,/vendor/etc/init/hostapd.android.rc,14,main,wifi,wifi net_raw net_admin,,True,True,1
+vendor.gsm0710muxd,/vendor/bin/gsm0710muxd,YES,/vendor/bin/gsm0710muxd,/vendor/etc/init/gsm0710muxd.rc,1,main,radio,radio cache inet misc,,True,True,1
+getgameserver,/vendor/bin/getgameserver,YES,/vendor/bin/getgameserver,/vendor/etc/init/getgameserver.rc,1,main,system,system,,False,False,1
+gbe,/vendor/bin/gbe,YES,/vendor/bin/gbe,/vendor/etc/init/gbe.rc,2,main,system,system readproc wifi media media_rw camera audio,,False,False,1
+fuelgauged_nvram,/vendor/bin/fuelgauged_nvram,YES,/vendor/bin/fuelgauged_nvram,/vendor/etc/init/fuelgauged_nvram_init.rc,1,main,system,system,,False,True,1
+fuelgauged,/vendor/bin/fuelgauged,YES,/vendor/bin/fuelgauged,/vendor/etc/init/fuelgauged_init.rc,1,core,system,system,,False,False,3
+fpsgo,/vendor/bin/fpsgo,YES,/vendor/bin/fpsgo,/vendor/etc/init/fpsgo.rc,2,main,system,system readproc wifi media media_rw camera audio,,False,False,1
+emhidl_user,/vendor/bin/em_hidl,YES,/vendor/bin/em_hidl,/vendor/etc/init/em_hidl_user.rc,1,hal,system,bluetooth radio gps system nfc,,True,True,1
+eara-io,/vendor/bin/eara_io_service,YES,/vendor/bin/eara_io_service,/vendor/etc/init/eara-io-service.rc,4,main,system,system,,False,False,1
+dmc_core,/vendor/bin/dmc_core,YES,/vendor/bin/dmc_core,/vendor/etc/init/dmc_core.rc,2,hal,system,system,,True,True,1
+camerahalserver,/vendor/bin/hw/camerahalserver,YES,/vendor/bin/hw/camerahalserver,/vendor/etc/init/camerahalserver.rc,1,main,cameraserver,audio camera input drmrpc sdcard_rw system media graphics,,False,False,1
+boringssl_self_test32_vendor,/vendor/bin/boringssl_self_test32,YES,/vendor/bin/boringssl_self_test32,/vendor/etc/init/boringssl_self_test.rc,7,,,,,False,False,1
+boringssl_self_test64_vendor,/vendor/bin/boringssl_self_test64,YES,/vendor/bin/boringssl_self_test64,/vendor/etc/init/boringssl_self_test.rc,12,,,,,False,False,1
+board_id,/vendor/bin/boardid_bin,YES,/vendor/bin/boardid_bin,/vendor/etc/init/boardid.rc,2,main,root,,,True,True,1
+audio-daemon,/vendor/bin/audiocmdservice_atci,YES,/vendor/bin/audiocmdservice_atci,/vendor/etc/init/audiocmdservice_atci.rc,1,main,system,system audio,,True,True,1
+atcid-daemon-u,/vendor/bin/atcid,YES,/vendor/bin/atcid,/vendor/etc/init/atcid.rc,1,main,system,radio system media bluetooth wifi,,True,True,2
+vendor.wifi_hal_legacy,/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy,YES,/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy,/vendor/etc/init/android.hardware.wifi@1.0-service-lazy.rc,1,hal,wifi,wifi gps,,True,True,1
+wpa_supplicant,/vendor/bin/hw/wpa_supplicant,YES,/vendor/bin/hw/wpa_supplicant,/vendor/etc/init/android.hardware.wifi.supplicant-service.rc,1,main,,,,True,True,1
+vendor.usb-hal-1-2,/vendor/bin/hw/android.hardware.usb@1.2-service-mediatekv2,YES,/vendor/bin/hw/android.hardware.usb@1.2-service-mediatekv2,/vendor/etc/init/android.hardware.usb@1.2-service-mediatekv2.rc,9,hal,root,root system shell mtp,,False,False,1
+vendor.thermal-hal-2-0.mtk,/vendor/bin/hw/android.hardware.thermal@2.0-service.mtk,YES,/vendor/bin/hw/android.hardware.thermal@2.0-service.mtk,/vendor/etc/init/android.hardware.thermal@2.0-service.mtk.rc,1,hal,system,system,,False,False,1
+vendor.sensors-hal-2-0-multihal,/vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek,YES,/vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek,/vendor/etc/init/android.hardware.sensors@2.0-service.multihal-mediatek.rc,1,hal,system,system wakelock context_hub,,False,False,1
+vendor.keymint-beanpod,/vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod,YES,/vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod,/vendor/etc/init/android.hardware.security.keymint-service.beanpod.rc,1,early_hal,nobody,,,False,False,1
+neuralnetworks_hal_service_shim_mtk,/vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk,YES,/vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk,/vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc,1,hal,system,system readproc,,True,False,1
+mediacodec,/vendor/bin/hw/android.hardware.media.omx@1.0-service,YES,/vendor/bin/hw/android.hardware.media.omx@1.0-service,/vendor/etc/init/android.hardware.media.omx@1.0-service.rc,1,main,mediacodec,camera drmrpc mediadrm media_rw sdcard_rw media system audio inet net_bt net_bt_admin net_bw_acct sdcard_r,,False,False,1
+android-hardware-media-c2-hal-1-2,/vendor/bin/hw/android.hardware.media.c2@1.2-mediatek,YES,/vendor/bin/hw/android.hardware.media.c2@1.2-mediatek,/vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc,1,hal,mediacodec,camera drmrpc mediadrm media_rw sdcard_rw media system audio inet net_bt net_bt_admin net_bw_acct sdcard_r,,False,False,1
+vendor.ir-hal-1-0,/vendor/bin/hw/android.hardware.ir@1.0-service,YES,/vendor/bin/hw/android.hardware.ir@1.0-service,/vendor/etc/init/android.hardware.ir@1.0-service.rc,1,hal,system,system,,False,False,1
+health-hal-2-1,/vendor/bin/hw/android.hardware.health@2.1-service,YES,/vendor/bin/hw/android.hardware.health@2.1-service,/vendor/etc/init/android.hardware.health@2.1-service.rc,1,hal charger,system,system,,False,False,2
+vendor.hwcomposer-2-3,/vendor/bin/hw/android.hardware.graphics.composer@2.3-service,YES,/vendor/bin/hw/android.hardware.graphics.composer@2.3-service,/vendor/etc/init/android.hardware.graphics.composer@2.3-service.rc,1,hal animation,system,graphics drmrpc,,False,False,1
+vendor.gralloc-4-0,/vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek,YES,/vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek,/vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc,1,hal animation,system,graphics drmrpc,,False,False,1
+vendor.gnss-default,/vendor/bin/hw/android.hardware.gnss-service.mediatek,YES,/vendor/bin/hw/android.hardware.gnss-service.mediatek,/vendor/etc/init/android.hardware.gnss-service.mediatek.rc,1,hal,system,system gps,,False,False,1
+vendor.gatekeeper-1-0,/vendor/bin/hw/android.hardware.gatekeeper@1.0-service,YES,/vendor/bin/hw/android.hardware.gatekeeper@1.0-service,/vendor/etc/init/android.hardware.gatekeeper@1.0-service.rc,1,hal,system,system,,False,False,1
+vendor.dumpstate-1-1,/vendor/bin/hw/android.hardware.dumpstate@1.1-service.xiaomi,YES,/vendor/bin/hw/android.hardware.dumpstate@1.1-service.xiaomi,/vendor/etc/init/android.hardware.dumpstate@1.1-service.xiaomi.rc,1,hal,system,system,,False,False,1
+vendor.move_data_sh,/system/bin/move_widevine_data.sh,NO,MISSING,/vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc,5,late_start,media,media mediadrm system,,True,True,1
+vendor.drm-widevine-hal-1-4,/vendor/bin/hw/android.hardware.drm@1.4-service.widevine,YES,/vendor/bin/hw/android.hardware.drm@1.4-service.widevine,/vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc,12,hal,media,media mediadrm drmrpc system,,False,False,1
+vendor.drm-clearkey-hal-1-4,/vendor/bin/hw/android.hardware.drm@1.4-service.clearkey,YES,/vendor/bin/hw/android.hardware.drm@1.4-service.clearkey,/vendor/etc/init/android.hardware.drm@1.4-service.clearkey.rc,1,hal,media,media mediadrm,,False,False,1
+vendor.cas-hal-1-2,/vendor/bin/hw/android.hardware.cas@1.2-service-lazy,YES,/vendor/bin/hw/android.hardware.cas@1.2-service-lazy,/vendor/etc/init/android.hardware.cas@1.2-service-lazy.rc,1,hal,media,mediadrm drmrpc,,True,True,1
+vendor.boot-hal-1-2,/vendor/bin/hw/android.hardware.boot@1.2-service,YES,/vendor/bin/hw/android.hardware.boot@1.2-service,/vendor/etc/init/android.hardware.boot@1.2-service.rc,1,early_hal,root,root,,False,False,1
+bluetooth-1-1,/vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek,YES,/vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek,/vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc,1,hal,bluetooth,bluetooth,,False,False,1
+vendor.fps_hal,/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service,YES,/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service,/vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc,1,late_start,system,system input uhid,,False,False,1
+vendor.audio-hal,/vendor/bin/hw/android.hardware.audio.service.mediatek,YES,/vendor/bin/hw/android.hardware.audio.service.mediatek,/vendor/etc/init/android.hardware.audio.service.mediatek.rc,4,hal,audioserver,audio camera drmrpc inet media mediadrm net_bt net_bt_admin net_bw_acct wakelock context_hub system sdcard_rw,,False,False,1
+vendor.atrace-hal-1-0,/vendor/bin/hw/android.hardware.atrace@1.0-service,YES,/vendor/bin/hw/android.hardware.atrace@1.0-service,/vendor/etc/init/android.hardware.atrace@1.0-service.rc,13,early_hal,system,system,,False,False,1
+aee_aedv64_v2,/vendor/bin/aee_aedv64_v2,YES,/vendor/bin/aee_aedv64_v2,/vendor/etc/init/aee_aedv64_v2.rc,1,,,root readproc system debuggerd log radio,,False,False,1
+aeev_set_last_shutdown_v2,/vendor/bin/aeev_v2,YES,/vendor/bin/aeev_v2,/vendor/etc/init/aee_aedv64_v2.rc,5,,root,root,,True,True,1
+thermal_manager,/vendor/bin/thermal_manager,NO,MISSING,/vendor/etc/init/hw/meta_init.rc,283,,root,system,,False,True,2
+loghidlvendorservice,/vendor/bin/loghidlvendorservice,YES,/vendor/bin/loghidlvendorservice,/vendor/etc/init/hw/meta_init.rc,288,main,shell,system shell radio,,False,False,2
+meta_tst,/vendor/bin/meta_tst,YES,/vendor/bin/meta_tst,/vendor/etc/init/hw/meta_init.rc,293,,root,radio system wifi audio bluetooth media gps,,False,False,2
+factory_no_image,/vendor/bin/factory,YES,/vendor/bin/factory,/vendor/etc/init/hw/meta_init.rc,298,,root,radio system wifi media gps audio bluetooth wakelock nfc,,False,False,3
+atcid-daemon-u,/vendor/bin/atcid,YES,/vendor/bin/atcid,/vendor/etc/init/hw/meta_init.rc,304,core,root,radio system,,False,True,2
+fuelgauged,/vendor/bin/fuelgauged,YES,/vendor/bin/fuelgauged,/vendor/etc/init/hw/meta_init.rc,313,main,system,system,,False,False,3
+spm_script,/vendor/bin/spm_loader,NO,MISSING,/vendor/etc/init/hw/meta_init.project.rc,10,,system,system,,False,True,2
+permission_check,/vendor/bin/permission_check,NO,MISSING,/vendor/etc/init/hw/meta_init.modem.rc,31,,root,system radio,,False,True,2
+ccci_mdinit,/vendor/bin/ccci_mdinit,YES,/vendor/bin/ccci_mdinit,/vendor/etc/init/hw/meta_init.modem.rc,36,,system,radio system,,False,True,3
+ccci_rpcd,/vendor/bin/ccci_rpcd,YES,/vendor/bin/ccci_rpcd,/vendor/etc/init/hw/meta_init.modem.rc,41,,radio,radio system,,False,True,2
+wmt_loader,/vendor/bin/wmt_loader,YES,/vendor/bin/wmt_loader,/vendor/etc/init/hw/meta_init.connectivity.rc,12,,system,system,,False,True,3
+wmt_launcher,/vendor/bin/wmt_launcher,YES,/vendor/bin/wmt_launcher,/vendor/etc/init/hw/meta_init.connectivity.rc,17,,system,system,,False,False,3
+mnld,/vendor/bin/mnld,YES,/vendor/bin/mnld,/vendor/etc/init/hw/meta_init.connectivity.common.rc,36,main,gps,gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock,,False,False,2
+wmt_loader,/vendor/bin/wmt_loader,YES,/vendor/bin/wmt_loader,/vendor/etc/init/hw/init_connectivity.rc,10,early_hal,system,system,,False,True,3
+wmt_launcher,/vendor/bin/wmt_launcher,YES,/vendor/bin/wmt_launcher,/vendor/etc/init/hw/init_connectivity.rc,16,early_hal,system,system,,False,False,3
+stp_dump,/vendor/bin/stp_dump3,YES,/vendor/bin/stp_dump3,/vendor/etc/init/hw/init_connectivity.rc,42,core,system,system sdcard_rw misc,,True,False,1
+fuse_usbotg,/system/bin/sdcard,YES,/system/bin/sdcard,/vendor/etc/init/hw/init.project.rc,99,late_start,,,,True,False,1
+panel-info-sh,/system/vendor/bin/sh,YES,/vendor/bin/sh,/vendor/etc/init/hw/init.project.rc,104,main,root,root system,u:r:meta_tst:s0,False,True,1
+setsarcal,/system/vendor/bin/setsarcal.sh,YES,/vendor/bin/setsarcal.sh,/vendor/etc/init/hw/init.project.rc,123,main,root,root system,u:r:meta_tst:s0,False,True,1
+service_nv_protect,/vendor/bin/misc_writer,YES,/vendor/bin/misc_writer,/vendor/etc/init/hw/init.project.rc,131,,,,,True,True,1
+insmod_sh,/vendor/bin/init.insmod.sh,YES,/vendor/bin/init.insmod.sh,/vendor/etc/init/hw/init.mtkgki.rc,1,main,root,root system,,True,True,1
+bugreport,/system/bin/dumpstate,YES,/system/bin/dumpstate,/vendor/etc/init/hw/init.mt6789.rc,1042,late_start,,,,True,True,1
+loghidlsysservice,/system/bin/loghidlsysservice,NO,MISSING,/vendor/etc/init/hw/init.mt6789.rc,1119,main,root,system,,True,False,3
+meta_tst,/vendor/bin/meta_tst,YES,/vendor/bin/meta_tst,/vendor/etc/init/hw/init.mt6789.rc,1126,core,root,radio gps system wifi audio bluetooth media,,True,True,2
+factory_no_image,/vendor/bin/factory,YES,/vendor/bin/factory,/vendor/etc/init/hw/init.mt6789.rc,1135,,root,radio system wifi media gps audio bluetooth wakelock nfc,,True,True,3
+charge_logger,/vendor/bin/charge_logger,YES,/vendor/bin/charge_logger,/vendor/etc/init/hw/init.mt6789.rc,1150,main,system,system,,True,True,1
+osi,/system/bin/osi,NO,MISSING,/vendor/etc/init/hw/init.mt6789.rc,1174,main,root,,,True,True,1
+initprop_bin,/system/vendor/bin/initprop_bin,YES,/vendor/bin/initprop_bin,/vendor/etc/init/hw/init.mt6789.rc,1182,main,root,,,True,True,1
+screenmode0,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1214,main,root,,,True,True,1
+screenmode1,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1220,main,root,,,True,True,1
+screenmode3,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1226,main,root,,,True,True,1
+openpocket,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1232,main,root,,,True,True,1
+closepocket,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1238,main,root,,,True,True,1
+enablefreqhop,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1244,main,root,,,True,True,1
+disablefreqhop,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1250,main,root,,,True,True,1
+enableswtp,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1256,main,root,,,True,True,1
+disableswtp,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1262,main,root,,,True,True,1
+gaogpio,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1268,main,root,,,True,True,1
+digpio,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1274,main,root,,,True,True,1
+maxcurrentNocall,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1280,main,root,,,True,True,1
+maxcurrentIncall,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1286,main,root,,,True,True,1
+displayfeature,/system/bin/displayfeature,NO,MISSING,/vendor/etc/init/hw/init.mt6789.rc,1293,late_start,root,root,,False,False,1
+mi_thermald,/system/vendor/bin/mi_thermald,YES,/vendor/bin/mi_thermald,/vendor/etc/init/hw/init.mt6789.rc,1309,main,root,system,u:r:mi_thermald:s0,False,False,1
+charger,/system/bin/charger,YES,/system/bin/charger,/vendor/etc/init/hw/init.mt6789.rc,1315,charger,,system graphics,u:r:healthd:s0,False,False,2
+headset_in_screenmode,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1323,main,root,,,True,True,1
+headset_out_screenmode,/system/vendor/bin/factory_bin,YES,/vendor/bin/factory_bin,/vendor/etc/init/hw/init.mt6789.rc,1329,main,root,,,True,True,1
+mnld,/vendor/bin/mnld,YES,/vendor/bin/mnld,/vendor/etc/init/hw/init.connectivity.common.rc,46,main,gps,gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock,,False,False,2
+lbs_dbg,/system/bin/lbs_dbg,NO,MISSING,/vendor/etc/init/hw/init.connectivity.common.rc,54,main,shell,log system gps inet misc sdcard_rw sdcard_r media_rw radio,,False,False,1
+ueventd,/system/bin/ueventd,YES,/system/bin/ueventd,/vendor/etc/init/hw/factory_init.rc,670,core,,,u:r:ueventd:s0,False,False,4
+console,/system/bin/sh,YES,/system/bin/sh,/vendor/etc/init/hw/factory_init.rc,675,core,shell,shell log readproc,u:r:shell:s0,True,False,3
+adbd,/apex/com.android.adbd/bin/adbd,APEX,APEX_RUNTIME_MOUNT,/vendor/etc/init/hw/factory_init.rc,697,core,,,u:r:adbd:s0,True,False,4
+thermal_manager,/vendor/bin/thermal_manager,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,708,,root,system,,False,True,2
+permission_check,/vendor/bin/permission_check,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,713,,root,system radio,,False,True,2
+ccci_mdinit,/vendor/bin/ccci_mdinit,YES,/vendor/bin/ccci_mdinit,/vendor/etc/init/hw/factory_init.rc,718,,system,radio system,,False,True,3
+ccci_rpcd,/vendor/bin/ccci_rpcd,YES,/vendor/bin/ccci_rpcd,/vendor/etc/init/hw/factory_init.rc,723,,radio,radio system,,False,True,2
+fuelgauged,/vendor/bin/fuelgauged,YES,/vendor/bin/fuelgauged,/vendor/etc/init/hw/factory_init.rc,729,main,system,system,,False,False,3
+mdlogger,/system/bin/mdlogger,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,734,main,shell,shell system radio sdcard_rw inet,,True,True,2
+dualmdlogger,/system/bin/dualmdlogger,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,741,main,shell,shell system radio sdcard_rw inet,,True,True,1
+factory_no_image,/vendor/bin/factory,YES,/vendor/bin/factory,/vendor/etc/init/hw/factory_init.rc,748,,root,radio system wifi media gps audio bluetooth wakelock nfc,,False,False,3
+emdlogger1,/system/system_ext/bin/emdlogger1,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,753,main,shell,system shell radio sdcard_rw inet sdcard_r media_rw,,True,True,2
+emdlogger2,/system/bin/emdlogger2,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,760,main,shell,system shell radio sdcard_rw inet sdcard_r media_rw,,True,True,1
+emdlogger3,/system/bin/emdlogger3,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,767,main,shell,system shell radio sdcard_rw inet sdcard_r media_rw,,True,True,1
+emdlogger5,/system/bin/emdlogger5,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,774,main,shell,system shell radio sdcard_rw inet sdcard_r media_rw,,True,True,1
+emdlogger6,/system/bin/emdlogger6,NO,MISSING,/vendor/etc/init/hw/factory_init.rc,781,main,shell,system shell radio sdcard_rw inet sdcard_r media_rw,,True,True,1
+msensord,/system/bin/msensord,NO,MISSING,/vendor/etc/init/hw/factory_init.project.rc,5,,system,system,,False,True,1
+akmd8963,/system/bin/akmd8963,NO,MISSING,/vendor/etc/init/hw/factory_init.project.rc,10,,system,system,,True,False,1
+spm_script,/vendor/bin/spm_loader,NO,MISSING,/vendor/etc/init/hw/factory_init.project.rc,26,,system,system,,False,True,2
+wmt_loader,/vendor/bin/wmt_loader,YES,/vendor/bin/wmt_loader,/vendor/etc/init/hw/factory_init.connectivity.rc,10,,system,system,,False,True,3
+wmt_launcher,/vendor/bin/wmt_launcher,YES,/vendor/bin/wmt_launcher,/vendor/etc/init/hw/factory_init.connectivity.rc,15,,system,system,,False,False,3
+wlan_assistant,/vendor/bin/wlan_assistant,YES,/vendor/bin/wlan_assistant,/vendor/etc/init/hw/factory_init.connectivity.common.rc,48,main,wifi,system gps inet,,False,False,2
+mtk_secure_element_hal_service,/vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek,YES,/vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek,/vendor/odm/etc/init/stone_p/android.hardware.secure_element@1.2-service-mediatek.rc,1,hal,secure_element,secure_element,,False,False,1
+vendor.nfc_hal_service,/vendor/bin/hw/android.hardware.nfc@1.2-service,YES,/vendor/bin/hw/android.hardware.nfc@1.2-service,/vendor/odm/etc/init/stone_p/android.hardware.nfc@1.2-service.rc,1,hal,nfc,nfc,,False,False,1
+teei_daemon,/vendor/bin/teei_daemon,YES,/vendor/bin/teei_daemon,[vendor_ramdisk]/init.microtrust.rc,2,,root,root,u:r:recovery:s0,True,False,2
+charger,/charger,NO,MISSING,[vendor_ramdisk]/init.recovery.hlthchrg.rc,3,,,,u:r:charger:s0,False,False,2
+logd,/system/bin/logd,YES,/system/bin/logd,[vendor_ramdisk]/init.recovery.logd.rc,4,core,root,root,u:r:logd:s0,False,False,2
+touchfeature-hal-1-0,/vendor/bin/hw/vendor.xiaomi.hardware.touchfeature@1.0-service,YES,/vendor/bin/hw/vendor.xiaomi.hardware.touchfeature@1.0-service,[vendor_ramdisk]/init.recovery.mt6789.rc,76,main,root,root,u:r:recovery:s0,False,False,2
+mtk.plpath.utils.link,/system/bin/mtk_plpath_utils,NO,MISSING,[vendor_ramdisk]/init.recovery.mt6789.rc,84,main,root,root system,u:r:recovery:s0,True,True,3
+keymint-beanpod,/vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod,YES,/vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod,[vendor_ramdisk]/init.recovery.mt6789.rc,92,,root,root drmrpc,u:r:recovery:s0,True,True,1
+gatekeeper-1-0,/vendor/bin/hw/android.hardware.gatekeeper@1.0-service,YES,/vendor/bin/hw/android.hardware.gatekeeper@1.0-service,[vendor_ramdisk]/init.recovery.mt6789.rc,101,,root,root,u:r:recovery:s0,True,False,1
+vendor.vibrator-default,/vendor/bin/hw/android.hardware.vibrator-service.mediatek,YES,/vendor/bin/hw/android.hardware.vibrator-service.mediatek,[vendor_ramdisk]/init.recovery.mt6789.rc,108,hal,root,root system,u:r:recovery:s0,False,False,2
+mountfix,/sbin/sh,NO,MISSING,[vendor_ramdisk]/init.recovery.mt6789.rc,114,,root,root,u:r:recovery:s0,True,True,1
+modules_mount,/system/bin/modules_mount.sh,NO,MISSING,[vendor_ramdisk]/init.recovery.mt6789.rc,161,,root,root,u:r:recovery:s0,True,True,1
+recovery,/system/bin/recovery,NO,MISSING,[vendor_ramdisk]/init.recovery.service.rc,4,,,,u:r:recovery:s0,False,False,1
+boot-hal-1-0,/system/bin/android.hardware.boot@1.0-service,NO,MISSING,[vendor_ramdisk]/system/etc/init/android.hardware.boot@1.0-service.rc,1,,root,root,u:r:recovery:s0,True,False,1
+boot-hal-1-1,/system/bin/android.hardware.boot@1.1-service,NO,MISSING,[vendor_ramdisk]/system/etc/init/android.hardware.boot@1.1-service.rc,1,,root,root,u:r:recovery:s0,True,False,1
+boot-hal-1-2,/system/bin/android.hardware.boot@1.2-service,NO,MISSING,[vendor_ramdisk]/system/etc/init/android.hardware.boot@1.2-service.rc,1,,root,root,u:r:recovery:s0,True,False,1
+health-hal-2-0,/system/bin/android.hardware.health@2.0-service,NO,MISSING,[vendor_ramdisk]/system/etc/init/android.hardware.health@2.0-service.rc,1,,root,root,u:r:recovery:s0,True,False,1
+health-hal-2-1,/system/bin/android.hardware.health@2.1-service,NO,MISSING,[vendor_ramdisk]/system/etc/init/android.hardware.health@2.1-service.rc,1,,root,root,u:r:recovery:s0,True,False,2
+ueventd,/system/bin/ueventd,YES,/system/bin/ueventd,[vendor_ramdisk]/system/etc/init/hw/init.rc,99,,,,u:r:ueventd:s0,False,False,4
+adbd,/system/bin/adbd,NO,MISSING,[vendor_ramdisk]/system/etc/init/hw/init.rc,103,,,,u:r:adbd:s0,True,False,4
+fastbootd,/system/bin/fastbootd,NO,MISSING,[vendor_ramdisk]/system/etc/init/hw/init.rc,118,,,system,u:r:fastbootd:s0,True,False,1
+hwservicemanager,/system/bin/hwservicemanager,YES,/system/bin/hwservicemanager,[vendor_ramdisk]/system/etc/init/hwservicemanager.rc,4,,root,root,u:r:recovery:s0,True,False,2
+keystore2,/system/bin/keystore2,YES,/system/bin/keystore2,[vendor_ramdisk]/system/etc/init/keystore2.rc,12,early_hal,root,keystore readproc log,u:r:recovery:s0,False,False,2
+lpdumpd,/system/bin/lpdumpd,YES,/system/bin/lpdumpd,[vendor_ramdisk]/system/etc/init/lpdumpd.rc,17,,root,root,u:r:recovery:s0,True,True,2
+mtk.plpath.utils.link,/system/bin/mtk_plpath_utils,NO,MISSING,[vendor_ramdisk]/system/etc/init/mtk-plpath-utils.rc,9,main,root,root system,u:r:recovery:s0,True,True,3
+servicemanager,/system/bin/servicemanager,YES,/system/bin/servicemanager,[vendor_ramdisk]/system/etc/init/servicemanager.rc,4,,root,root readproc,u:r:recovery:s0,True,False,2
+vndservicemanager,/system/bin/vndservicemanager,NO,MISSING,[vendor_ramdisk]/system/etc/init/vndservicemanager.rc,4,,root,root readproc,u:r:recovery:s0,True,False,2

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "DEVOPT-001",
+    "component": "ROGAsusSettings EnableVerboseVendorLoggingPreferenceController -> dumpstate HAL ANR",
+    "severity": "critical",
+    "status": "BLOCKED",
+    "evidence": [
+      "reports/phase5-summary.json:9-199",
+      "extracted/vendor/etc/vintf/manifest/android.hardware.dumpstate@1.1-service.xiaomi.xml:1-11",
+      "extracted/vendor/etc/init/android.hardware.dumpstate@1.1-service.xiaomi.rc:1-6",
+      "patches/packages/ROGAsusSettings/0001-Async-EnableVerboseVendorLoggingPreferenceController.patch",
+      "tests/scripts/test_verbose_vendor_logging_controller.py"
+    ],
+    "finding": "Bytecode disassembly of /system/priv-app/ROGAsusSettings/ROGAsusSettings.apk!classes.dex confirms EnableVerboseVendorLoggingPreferenceController.isAvailable() and updateState() run synchronously on the UI thread, calling ServiceManager.waitForDeclaredService('android.hardware.dumpstate.IDumpstateDevice/default') and HIDL V1_1/V1_0 IDumpstateDevice.getService(/*retry=*/ true) (Dalvik opcodes 1211 7110 6a09 0100). Because vendor VINTF declares android.hardware.dumpstate@1.1::IDumpstateDevice/default while android.hardware.dumpstate@1.1-service.xiaomi had undefined SELinux xattr hal_dumpstate_impl_exec, getService(true) enters libhidlbase Waiter::wait() on the Settings UI thread and causes an ANR. In-place rebuild of ROGAsusSettings.apk is BLOCKED offline because no Settings source tree is supplied and ROGAsusSettings.apk shares android.uid.system signed by ASUS private release key (f63e66425633e0bc) across 70 system APKs.",
+    "proposed_fix": "1) Restore hal_dumpstate_impl SELinux domain via patches/sepolicy/poco_m5_restored_vendor_types.cil so vendor.dumpstate-1-1 has a valid domain; 2) Apply patches/packages/ROGAsusSettings/0001-Async-EnableVerboseVendorLoggingPreferenceController.patch (non-blocking checkService/getService(false) + 500ms bounded timeout + Lifecycle cancellation) once Settings source or a re-signed platform build is available.",
+    "validation": "pytest tests/scripts/test_verbose_vendor_logging_controller.py (8 tests covering absent service, Binder failure, RemoteException, 500ms timeout, success, lifecycle cancellation, main-thread assertion, and static DEX blocking detector).",
+    "runtime_validation_required": true,
+    "limitations": "Physical opening of Settings -> System -> Developer options on POCO M5 is required to confirm ANR resolution."
+  },
+  {
+    "id": "OVL-002",
+    "component": "7 byte-identical duplicate RRO packages across /product/overlay and /vendor/overlay",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "reports/overlay-audit.csv",
+      "reports/phase5-summary.json:251-556",
+      "patches/overlays/README.md"
+    ],
+    "finding": "All 7 duplicate overlay filenames (FrameworkResOverlay, FrameworkResOverlayExt, WifiResOverlay, WifiResMainlineOverlay, MtkSettingsResOverlay, SettingsProviderResOverlay, CellbroadcastUIResOverlay) are byte-for-byte identical copies of POCO M5's /vendor/overlay/* APKs copied into /product/overlay/* so they outrank ROG 6D's /product/overlay/framework-res__auto_generated_rro_product.apk (priority=1). Leaving identical package names in both partitions causes PackageManager duplicate-package scan warnings. Also, AsusImsOverlayRes.apk (priority=700) outranks treble-overlay-xiaomi-pocom5.apk (priority=340) on ambient brightness threshold arrays.",
+    "proposed_fix": "Retain the /product/overlay/* copies (preserving priority > 1 over framework-res__auto_generated_rro_product.apk) and document optional deduplication of shadowed /vendor/overlay/* copies without altering untested brightness arrays.",
+    "validation": "Static overlay SHA-256, package-name, and priority precedence check (reports/overlay-audit.csv).",
+    "runtime_validation_required": true,
+    "limitations": "Runtime 'cmd overlay list' state and auto-brightness feel require physical display testing."
+  },
+  {
+    "id": "FOD-001",
+    "component": "False asus.hardware.fingerprint_on_display feature read by AsusSystemUI & AsusLauncher",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/etc/permissions/asus.hardware.fingerprint_on_display.xml",
+      "patches/framework/system_fod_and_buildprop.patch"
+    ],
+    "finding": "Bytecode string inspection confirms both /system/priv-app/AsusSystemUI/AsusSystemUI.apk and /system/priv-app/AsusLauncher/AsusLauncher.apk query 'asus.hardware.fingerprint_on_display', which is declared in /system/etc/permissions/ despite POCO M5 having a side-mounted capacitive fingerprint sensor.",
+    "proposed_fix": "Apply patches/framework/system_fod_and_buildprop.patch replacing <feature> with <unavailable-feature> for asus.hardware.fingerprint_on_display.",
+    "validation": "XML well-formedness and feature-flag audit.",
+    "runtime_validation_required": true,
+    "limitations": "Lockscreen fingerprint prompt UI behavior requires physical device verification."
+  },
+  {
+    "id": "BOOTANIM-001",
+    "component": "/system/media/bootanimation.zip format and POCO M5 display geometry",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "reports/phase5-summary.json:557-566"
+    ],
+    "finding": "/system/media/bootanimation.zip (17,331,071 bytes, 482 entries) has desc.txt '1080 2408 60' matching POCO M5's exact 1080x2408 FHD+ resolution, and 0 entries use DEFLATE compression (all frames properly STORED).",
+    "proposed_fix": "None required; preserve untouched.",
+    "validation": "Automated ZIP compression-type and desc.txt parser check.",
+    "runtime_validation_required": false,
+    "limitations": "Animation smoothness during early surfaceflinger init is runtime-only."
+  },
+  {
+    "id": "LENS-001",
+    "component": "Google Lens OEM camera target & TranssionCamera / Via Browser APK integration",
+    "severity": "low",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/product/etc/build.prop:42",
+      "reports/apk-audit.csv",
+      "patches/overlays/product_camera_and_overlay_plan.patch"
+    ],
+    "finding": "Via Browser (/product/app/AsusBrowser/AsusBrowser.apk, mark.via.gp v7.3.3, targetSdk 36, pure Java/WebView) and TranssionCamera (/system_ext/app/TranssionCamera/TranssionCamera.apk, com.transsion.camera v12.0.01.001, targetSdk 33, arm64-v8a) are ABI-compatible and unprivileged, but product/etc/build.prop:42 still sets ro.com.google.lens.oem_camera_package=com.asus.camera.",
+    "proposed_fix": "Apply patches/overlays/product_camera_and_overlay_plan.patch updating ro.com.google.lens.oem_camera_package=com.transsion.camera.",
+    "validation": "Static property-to-installed-package cross-check.",
+    "runtime_validation_required": true,
+    "limitations": "Google Lens intent handoff to TranssionCamera requires runtime app testing."
+  }
+]

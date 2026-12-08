@@ -1,0 +1,56 @@
+--- a/META-INF/com/google/android/updater-script
++++ b/META-INF/com/google/android/updater-script
+@@ -1,3 +1,5 @@
++getprop("ro.product.device") == "rock" || getprop("ro.build.product") == "rock" || getprop("ro.product.device") == "stone" || getprop("ro.build.product") == "stone" || abort("E3004: This package is for POCO M5 / Redmi 11 Prime 4G (rock/stone) only.");
++
+ apply_patch_space(52776960) || abort("E3006: Not enough free space on /cache to apply patches.");
+ ui_print("Update operation Start");
+ 
+@@ -43,19 +45,19 @@
+ # --- End patching dynamic partitions ---
+ 
+ ui_print("Installing Boot");
+-package_extract_file("boot.img", "/dev/block/by-name/boot_a");
+-package_extract_file("boot.img", "/dev/block/by-name/boot_b");
++package_extract_file("boot.img", "/dev/block/by-name/boot_a") || abort("E3010: Failed to flash boot_a.");
++package_extract_file("boot.img", "/dev/block/by-name/boot_b") || abort("E3011: Failed to flash boot_b.");
+ ui_print(" Installing Vendor_Boot");
+-package_extract_file("vendor_boot.img", "/dev/block/by-name/vendor_boot_a");
+-package_extract_file("vendor_boot.img", "/dev/block/by-name/vendor_boot_b");
++package_extract_file("vendor_boot.img", "/dev/block/by-name/vendor_boot_a") || abort("E3012: Failed to flash vendor_boot_a.");
++package_extract_file("vendor_boot.img", "/dev/block/by-name/vendor_boot_b") || abort("E3013: Failed to flash vendor_boot_b.");
+ ui_print(" Installing Vbmeta ");
+-package_extract_file("vbmeta_system.img", "/dev/block/by-name/vbmeta_system_a");
+-package_extract_file("vbmeta.img", "/dev/block/by-name/vbmeta_a");
+-package_extract_file("vbmeta_vendor.img", "/dev/block/by-name/vbmeta_vendor_a"); 
+-package_extract_file("vbmeta_system.img", "/dev/block/by-name/vbmeta_system_b");
+-package_extract_file("vbmeta.img", "/dev/block/by-name/vbmeta_b");
+-package_extract_file("vbmeta_vendor.img", "/dev/block/by-name/vbmeta_vendor_b"); 
++package_extract_file("vbmeta_system.img", "/dev/block/by-name/vbmeta_system_a") || abort("E3014: Failed to flash vbmeta_system_a.");
++package_extract_file("vbmeta.img", "/dev/block/by-name/vbmeta_a") || abort("E3015: Failed to flash vbmeta_a.");
++package_extract_file("vbmeta_vendor.img", "/dev/block/by-name/vbmeta_vendor_a") || abort("E3016: Failed to flash vbmeta_vendor_a.");
++package_extract_file("vbmeta_system.img", "/dev/block/by-name/vbmeta_system_b") || abort("E3017: Failed to flash vbmeta_system_b.");
++package_extract_file("vbmeta.img", "/dev/block/by-name/vbmeta_b") || abort("E3018: Failed to flash vbmeta_b.");
++package_extract_file("vbmeta_vendor.img", "/dev/block/by-name/vbmeta_vendor_b") || abort("E3019: Failed to flash vbmeta_vendor_b.");
+ show_progress(0.100000, 10);
+ 
+ ui_print("Installed ");
+--- a/META-INF/com/android/metadata
++++ b/META-INF/com/android/metadata
+@@ -2,10 +2,9 @@
+ ota-required-cache=0                       
+ ota-type=BLOCK
+ package-type=full
+-post-build=POCO/stone_p_id/stone:13/TP1A.220624.014/V14.0.5.0.TLUIDXM:user/release-keys
+-post-build-incremental=1696994700
+-post-sdk-level=33
+-post-security-patch-level=2023-10-05
+-post-security_patch=2023-08-05
+-post-timestamp=1696994688
+-pre-device=ROCK,STONE
++post-build=asus/WW_AI2203/ASUS_AI2203:14/UP1A.231005.007/34.0804.1204.107:user/release-keys
++post-build-incremental=34.0804.1204.107
++post-sdk-level=34
++post-security-patch-level=2025-01-01
++post-timestamp=1741075756
++pre-device=rock,stone

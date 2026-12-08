@@ -1,0 +1,646 @@
+[
+  {
+    "id": "PROP-001",
+    "component": "vendor/odm SKU build properties",
+    "severity": "critical",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/build.prop:694",
+      "extracted/vendor/build_rock.prop:4-16",
+      "extracted/vendor/build_rock_p.prop:4-16",
+      "extracted/vendor/odm/etc/build.prop:32",
+      "extracted/vendor/odm/etc/build_rock.prop:4-15",
+      "extracted/vendor/odm/etc/build_rock_p.prop:4-15"
+    ],
+    "finding": "On non-NFC POCO M5 (ro.boot.product.hardware.sku=rock_p) and Redmi 11 Prime 4G (rock), init imports build_rock_p.prop or build_rock.prop in both /vendor and /vendor/odm/etc. Those four files have blanked ro.product.{vendor,odm}.{brand,device,model,name} values and malformed fingerprints ('//:14/UP1A.231005.007/OS2.0.20.0.UMOCNXM:user/release-keys'), whereas only build_stone_p.prop (NFC SKU) was populated.",
+    "proposed_fix": "Populate build_rock.prop and build_rock_p.prop in /vendor and /vendor/odm/etc consistently with valid target/port identity properties instead of blank strings and malformed '//:14/...' fingerprints.",
+    "validation": "Offline property parser check confirming non-empty ro.product.{vendor,odm}.* and valid 6-segment build fingerprints across all three rock/rock_p/stone_p SKU files.",
+    "runtime_validation_required": true,
+    "limitations": "Actual bootloader-supplied ro.boot.product.hardware.sku value on each POCO M5 regional variant requires physical device verification."
+  },
+  {
+    "id": "PROP-002",
+    "component": "ASUS project/device codename properties",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/build.prop:6,161",
+      "extracted/vendor/build.prop:179,726",
+      "extracted/vendor/build_stone_p.prop:4,6,8,13",
+      "extracted/vendor/odm/etc/build.prop:6,8,9,15",
+      "extracted/vendor/odm/etc/build_stone_p.prop:4,6,7,8,13"
+    ],
+    "finding": "system, system_ext, and product identify the ROG Phone 6D source device as 'ASUS_AI2203' (capital letter 'I'), but vendor and odm override ro.product.{vendor,odm}.device and ro.product.board with typo 'ASUS_A12203' (digit '1'). Because ro.product.property_source_order=odm,vendor,product,system, Build.DEVICE resolves to 'ASUS_A12203', breaking ASUS framework/app checks expecting 'ASUS_AI2203'.",
+    "proposed_fix": "Correct 'ASUS_A12203' / 'CN_A12203' / 'WW_A12203' typos in vendor and odm prop files (or adjust property_source_order/device props cleanly) after checking ASUS APK/framework callers in Phase 5.",
+    "validation": "Static property resolution check across ro.product.property_source_order verifying consistent device/model strings.",
+    "runtime_validation_required": true,
+    "limitations": "Runtime behavior of ROG Armoury Crate / SystemUI under corrected Build.DEVICE cannot be confirmed without booting."
+  },
+  {
+    "id": "PROP-003",
+    "component": "vendor/build.prop concatenated blocks & SDK/release override",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/build.prop:16-23,30",
+      "extracted/vendor/build.prop:173-195",
+      "extracted/vendor/vendor_dlkm/etc/build.prop:12-19",
+      "extracted/system_ext/apex/"
+    ],
+    "finding": "vendor/build.prop concatenates a '# mihal' block (Android 14 SDK 34, incremental 31.04.51.63, security patch 2024-10-01, ro.vndk.version=31) with a '# rock' block that overwrites ro.vendor.build.version.release=12 and ro.vendor.build.version.sdk=31 (SP1A.210812.016), while vendor_dlkm reports HyperOS 2.0 OS2.0.20.0.UMOCNXM (SDK 34). Note: VNDK v31 is satisfied by /system_ext/apex/com.android.vndk.v31.apex.",
+    "proposed_fix": "Deduplicate conflicting ro.vendor.build.* and duplicated keys inside vendor/build.prop while preserving ro.vndk.version=31 andro.board.first_api_level=31 required by MT6789 GRF HALs.",
+    "validation": "Static duplicate-property check on vendor/build.prop confirming zero conflicting redefinitions of ro.vendor.build.*.",
+    "runtime_validation_required": true,
+    "limitations": "Keymint/attestation patch-level checks against bootloader OS patch level require device boot verification."
+  },
+  {
+    "id": "PROP-004",
+    "component": "system/build.prop malformed lines and spoofed props",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/build.prop:49-55,59,399",
+      "extracted/vendor/build.prop:702-706",
+      "extracted/boot/ramdisk/adb_debug.prop:1-3",
+      "extracted/images/META-INF/com/android/metadata:5-11"
+    ],
+    "finding": "system/build.prop lines 49-55 and 59 contain literal '[buildinfo.sh] KEY=VAL' stdout lines (invalid Android property names); line 399 appends a Pixel 8 Pro fingerprint (google/husky/husky:14/...); boot ramdisk adb_debug.prop forces ro.debuggable=1 and ro.adb.secure=0 (conflicting with system/build.prop:216-220); OTA metadata still claims stone Android 13 V14.0.5.0.TLUIDXM.",
+    "proposed_fix": "Comment or remove invalid '[buildinfo.sh]' lines in system/build.prop, align OTA metadata with rock Android 14, and review spoof/debuggable props during Phase 3 security audit.",
+    "validation": "Static build.prop syntax check ensuring every non-comment, non-import line matches valid Android property key syntax.",
+    "runtime_validation_required": false,
+    "limitations": "Play Integrity / banking app effects ofhusky fingerprint removal cannot be tested offline."
+  },
+  {
+    "id": "VINTF-001",
+    "component": "VINTF device manifest vs framework compatibility matrix (FCM level 6)",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "reports/vintf-audit.json",
+      "extracted/vendor/etc/vintf/manifest.xml",
+      "extracted/system/system/etc/vintf/compatibility_matrix.6.xml"
+    ],
+    "finding": "Across 68 VINTF XML documents, vendor declares target FCM level 6 (Android 12/S shipping GRF level for MT6789), and all non-optional HALs required by compatibility_matrix.6.xml and device compatibility_matrix.xml are statically present in the respective manifests.",
+    "proposed_fix": "No VINTF manifest removal required; keep target-level 6.",
+    "validation": "Automated VINTF XML cross-check in tools/audit/audit_phase1_compatibility.py (0 missing required HALs, 0 XML parse errors).",
+    "runtime_validation_required": true,
+    "limitations": "Static manifest presence does not prove HAL binder registration or runtime stability."
+  },
+  {
+    "id": "VINTF-002",
+    "component": "android.hardware.dumpstate@1.1-service.xiaomi (Developer options ANR target)",
+    "severity": "high",
+    "status": "UNKNOWN",
+    "evidence": [
+      "extracted/vendor/etc/vintf/manifest/android.hardware.dumpstate@1.1-service.xiaomi.xml:1-11",
+      "extracted/vendor/etc/init/android.hardware.dumpstate@1.1-service.xiaomi.rc:1-5",
+      "reports/service-audit.csv:232"
+    ],
+    "finding": "Vendor declares HIDL android.hardware.dumpstate@1.1::IDumpstateDevice/default backed by /vendor/bin/hw/android.hardware.dumpstate@1.1-service.xiaomi (present in vendor.img, class hal, user system). Whether ASUS Android 14 Settings EnableVerboseVendorLoggingPreferenceController blocks on this Xiaomi HIDL 1.1 HAL (or fails SELinux/binder call) must be confirmed by decompiling Settings.apk and sepolicy in Phases 3 and 5.",
+    "proposed_fix": "Audit Settings.apk bytecode and dumpstate_hal_exec SELinux transitions before patching Settings or disabling/wrapping the call path.",
+    "validation": "Bytecode call-graph inspection of Settings.apk and sepolicy domain transition check.",
+    "runtime_validation_required": true,
+    "limitations": "Actual binder latency/deadlock when opening Developer options requires physical device testing."
+  },
+  {
+    "id": "INIT-001",
+    "component": "HBT zygote override on zygote64_32 MT6789 target",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system_ext/etc/init/init.hbt.rc:16-51",
+      "extracted/vendor/build.prop:57,231"
+    ],
+    "finding": "system_ext/etc/init/init.hbt.rc (meant for 64-bit-only ARMv9 SoCs using MediaTek HBT binary translation) uses 'override' on 'service surfaceflinger' and 'service zygote'. Because init 'override' applies unconditionally at parse time, it replaces init.zygote64_32.rc's zygote definition on MT6789 (Cortex-A76/A55 native 64+32-bit) and drops 'onrestart restart zygote_secondary'.",
+    "proposed_fix": "Disable or remove the unconditional 'service surfaceflinger' / 'service zygote' override blocks in init.hbt.rc if MT6789 uses native zygote64_32 (verify ro.vendor.mtk.hbt_* props and init.zygote64_32.rc in Phase 2).",
+    "validation": "Static init service graph check verifying zygote and zygote_secondary match init.zygote64_32.rc without clobbered onrestart hooks.",
+    "runtime_validation_required": true,
+    "limitations": "Zygote restart recovery and 32-bit app launch behavior require runtime testing."
+  },
+  {
+    "id": "INIT-002",
+    "component": "Init services referencing missing executables & duplicate service names",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "reports/service-audit.csv:39,48-50,85,104,114,141,233,266,270,285,291",
+      "extracted/vendor/etc/init/hw/init.mt6789.rc:1119,1293",
+      "extracted/vendor/etc/init/hw/init.connectivity.common.rc:54"
+    ],
+    "finding": "12 normal-boot init service definitions reference missing binaries, including 4 non-disabled services: displayfeature (/system/bin/displayfeature, class late_start, non-oneshot), lbs_dbg (/system/bin/lbs_dbg, class main, non-oneshot), bootlogoupdater (/system/bin/boot_logo_updater), and vendor_flash_recovery (/vendor/bin/install-recovery.sh). Additionally, loghidlsysservice is defined in both init.mt6789.rc:1119 (missing /system/bin path) and system_ext/etc/init/loghidlsysservice.rc:3 (valid /system_ext/bin path).",
+    "proposed_fix": "In Phase 2, inspect property/action triggers for missing non-oneshot services (displayfeature, lbs_dbg) and duplicate loghidlsysservice to prevent init restart loops or shadowed valid definitions.",
+    "validation": "Static init parser verifying zero active non-oneshot services point to missing executables and zero conflicting duplicate service names.",
+    "runtime_validation_required": true,
+    "limitations": "Runtime init service start order and logcat init warnings require device boot."
+  },
+  {
+    "id": "OVL-001",
+    "component": "Duplicate RRO overlays between /product/overlay (ROG 6D) and /vendor/overlay (rock)",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "reports/phase1-summary.json",
+      "extracted/images/product.img:/overlay/",
+      "extracted/images/vendor.img:/overlay/"
+    ],
+    "finding": "7 overlay APK names exist simultaneously in /product/overlay (ROG Phone 6D mt6983) and /vendor/overlay (POCO M5 mt6789): FrameworkResOverlay.apk, FrameworkResOverlayExt.apk, WifiResOverlay.apk, WifiResMainlineOverlay.apk, MtkSettingsResOverlay.apk, SettingsProviderResOverlay.apk, and CellbroadcastUIResOverlay.apk. Because /product outranks /vendor in RRO precedence (or collides on identical manifest package name), ROG 6D hardware configs can shadow POCO M5 hardware configs.",
+    "proposed_fix": "Decompile all 7 overlay pairs in Phase 5 to compare manifest package names, targetPackage, priority, and hardware-critical resources (power_profile, brightness, display cutout, Wi-Fi/tethering).",
+    "validation": "Static RRO manifest and resource table diff across all 52 overlays.",
+    "runtime_validation_required": true,
+    "limitations": "Actual idmap2 overlay resolution state requires runtime 'cmd overlay list' verification on hardware."
+  },
+  {
+    "id": "FEAT-001",
+    "component": "ASUS ROG Phone 6D hardware feature XMLs on POCO M5",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/etc/permissions/asus.hardware.fingerprint_on_display.xml",
+      "extracted/system/system/etc/permissions/asus.hardware.rogvision.xml",
+      "extracted/system/system/etc/permissions/asus.software.dual_wifi.xml",
+      "extracted/system/system/etc/permissions/asus.software.pixelworks.xml",
+      "extracted/vendor/build.prop:669,680,708"
+    ],
+    "finding": "system/etc/permissions declares ROG Phone 6D-only hardware features that contradict POCO M5 vendor capabilities, notably asus.hardware.fingerprint_on_display (POCO M5 has a side-mounted capacitive sensor: ro.hardware.fp.sideCap=true), asus.hardware.rogvision (no rear matrix display), asus.software.pixelworks (no Pixelworks chip), and asus.software.dual_wifi (ro.hardware.wlan.dbs=0).",
+    "proposed_fix": "Do not blindly delete in Phase 1; in Phase 4/5 trace which ASUS Settings/SystemUI components read each feature flag so unsupported UI toggles fail gracefully without breaking ROG UI.",
+    "validation": "Cross-reference feature strings against decompiled Settings/SystemUI/AsusSystemServer consumers before gating.",
+    "runtime_validation_required": true,
+    "limitations": "UI presentation of fingerprint prompt and Armoury Crate toggles requires physical device inspection."
+  },
+  {
+    "id": "BOOT-001",
+    "component": "vendor_boot.img ramdisk provenance & kernel module vermagic mismatch",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "reports/boot-image-audit.json:20-23,73-110,185-188",
+      "extracted/boot/ramdisk/kernelsu.ko"
+    ],
+    "finding": "boot.img runs Google GKI kernel '5.10.198-android12-9-00085-g226a9632f13d-ab11136126' (AVB footer from HyperOS 1.0.12 V816.0.12.0.ULUMIXM) patched with ksuinit + kernelsu.ko (version=g1a879d6a866f, vermagic='5.10.252-dirty SMP preempt mod_unload modversions aarch64'). However, vendor_boot.img is a custom TWRP/recovery-repacked image ('POCO/twrp_rock/rock:99.87.36/SP2A.220405.004') bundling 193 first-stage .ko modules built against older '5.10.101-perf-android12-9-00866-g9f4696fdbc7e' and 2 flashlight modules from '5.10.168', whereas /vendor/lib/modules has 191 modules built against '5.10.198-perf-android12-9-g43b551a11afc' and 7 millet modules from '5.10.168'.",
+    "proposed_fix": "Do not blindly replace vendor_boot modules without physical boot logs (GKI KMI android12-9 + CONFIG_MODVERSIONS permits compatible symbol CRCs), but document the 5.10.101 vs 5.10.198 module split as a prime suspect if first-stage/flashlight/millet module symbol mismatches occur on kernel swaps.",
+    "validation": "Automated vermagic & KMI audit across boot, vendor_boot, and vendor modules in reports/boot-image-audit.json.",
+    "runtime_validation_required": true,
+    "limitations": "Actual insmod/modprobe success of all 193 first-stage modules and kernelsu.ko requires physical dmesg inspection."
+  },
+  {
+    "id": "BOOT-002",
+    "component": "AVB chain & stripped dynamic partition hashtrees",
+    "severity": "high",
+    "status": "PASS",
+    "evidence": [
+      "reports/boot-image-audit.json:192-383",
+      "extracted/boot/vendor_ramdisk/first_stage_ramdisk/fstab.mt6789:4-8"
+    ],
+    "finding": "system.img, system_ext.img, product.img, and vendor.img have stripped AVB hashtree footers (has_avb_footer=false), while vbmeta_system.img and vbmeta_vendor.img remain unmodified stock V816.0.12.0.ULUMIXM images (flags=0x0) referencing stock partition sizes. Boot succeeds only because top-level vbmeta.img sets flags=0x3 (VERIFICATION_DISABLED | HASHTREE_DISABLED) and first_stage_ramdisk/avb/ contains no GSI keys.",
+    "proposed_fix": "Preserve vbmeta.img flags=0x3 untouched; never enable AVB verification unless all four dynamic partitions are re-signed with matching avbtool add_hashtree_footer descriptors.",
+    "validation": "Offline AVB header/footer verification confirming vbmeta.img flags==0x3 whenever dynamic partition AVB footers are absent.",
+    "runtime_validation_required": true,
+    "limitations": "Bootloader unlocked-state handling of vbmeta flags=0x3 requires hardware boot verification."
+  },
+  {
+    "id": "FSTAB-001",
+    "component": "First-stage vs second-stage fstab.mt6789 discrepancy (ext4-only & FBE vs DFE)",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/boot/vendor_ramdisk/first_stage_ramdisk/fstab.mt6789:4-8,35",
+      "extracted/vendor/etc/fstab.mt6789:9-25,31"
+    ],
+    "finding": "First-stage fstab.mt6789 in vendor_boot only lists 'ext4' (omitting 'erofs') for system, system_ext, vendor, and product, and specifies 'fileencryption=aes-256-xts:...' (forced FBE) for /data, whereas second-stage /vendor/etc/fstab.mt6789 lists both ext4+erofs and patches /data to 'fileencryptable=...' (DFE / optional encryption). Repacking any partition as EROFS would break first-stage mount, and recovery reading vendor_boot's fstab sees forced fileencryption while Android userspace sees fileencryptable.",
+    "proposed_fix": "Enforce ext4-only guardrails in packaging CI unless first-stage fstab is updated in lockstep, and document the DFE ('fileencryptable') behavior prominently in release/recovery instructions.",
+    "validation": "Automated fstab cross-check verifying image filesystem magic matches first_stage_ramdisk/fstab.mt6789.",
+    "runtime_validation_required": true,
+    "limitations": "Orfox R12.0 /data decryption behavior on existing encrypted vs formatted userdata requires physical device testing."
+  },
+  {
+    "id": "FSTAB-002",
+    "component": "Dynamic partition sizes vs dynamic_partitions_op_list",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "extracted/images/dynamic_partitions_op_list:1-18",
+      "reports/phase2-summary.json:331-346"
+    ],
+    "finding": "Reconstructed byte sizes of system.img (4,103,729,152), system_ext.img (1,299,677,184), product.img (2,071,371,776), and vendor.img (1,091,858,432) match dynamic_partitions_op_list resize commands to the exact byte, and their sum (8,566,636,544 bytes) fits safely inside main super group limit (10,173,579,264 bytes) with 1,606,942,720 bytes (~1.50 GiB) headroom.",
+    "proposed_fix": "None required; maintain exact resize consistency in repack scripts.",
+    "validation": "Automated byte-size equality and super-group budget check.",
+    "runtime_validation_required": false,
+    "limitations": "Actual device super partition total capacity on all regional POCO M5 units is assumed >= 10.17 GB from stock op_list."
+  },
+  {
+    "id": "INIT-003",
+    "component": "Static init respawn-loop services (displayfeature, lbs_dbg, loghidlsysservice)",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/init/hw/init.mt6789.rc:1119,1147,1293,1302",
+      "extracted/vendor/etc/init/hw/init.connectivity.common.rc:54",
+      "extracted/system_ext/etc/init/loghidlsysservice.rc:3,9",
+      "reports/init-audit.csv"
+    ],
+    "finding": "Three normal-boot services lack 'oneshot' and target missing executables in /system/bin: (1) 'displayfeature' (/vendor/etc/init/hw/init.mt6789.rc:1293, class late_start, explicitly started when surfaceflinger runs at line 1302); (2) 'lbs_dbg' (/vendor/etc/init/hw/init.connectivity.common.rc:54, class main, superseded by /system_ext/bin/lbs_dbg_ext); (3) 'loghidlsysservice' (/vendor/etc/init/hw/init.mt6789.rc:1119 -> missing /system/bin/loghidlsysservice, colliding without 'override' against /system_ext/etc/init/loghidlsysservice.rc:3 -> valid /system_ext/bin/loghidlsysservice).",
+    "proposed_fix": "Disable or add 'disabled' + remove auto-start trigger for missing MIUI /system/bin/displayfeature and /system/bin/lbs_dbg in vendor init, and remove the stale duplicate loghidlsysservice block in init.mt6789.rc:1119 so system_ext's valid service definition wins.",
+    "validation": "Offline init-audit check confirming 0 non-updatable normal_boot services with RESTART_LOOP_RISK or DUPLICATE_NO_OVERRIDE.",
+    "runtime_validation_required": true,
+    "limitations": "Confirming absence of init respawn noise in dmesg requires physical boot."
+  },
+  {
+    "id": "INIT-004",
+    "component": "Stale start triggers targeting renamed/undefined vendor services",
+    "severity": "low",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/init/hw/init.aee.rc:9,10,26",
+      "extracted/vendor/etc/init/aee_aedv64_v2.rc:1,5",
+      "extracted/vendor/etc/init/vendor.xiaomi.hardware.mfidoca@1.0-service.rc:1,6"
+    ],
+    "finding": "init.aee.rc starts 'aee_aedv', 'aee_aedv64', and 'aeev_set_last_shutdown', whereas vendor only defines v2 service names ('aee_aedv64_v2', 'aeev_set_last_shutdown_v2'); vendor.xiaomi.hardware.mfidoca@1.0-service.rc defines 'service vendor.mfidoca' on line 1 but calls 'start fidoca' on line 6.",
+    "proposed_fix": "Document as vendor baseline defects from Xiaomi HyperOS vendor; patch only if minimal/safe without altering unrelated HAL lifecycle.",
+    "validation": "Static init trigger-to-service reference check in reports/init-audit.csv.",
+    "runtime_validation_required": true,
+    "limitations": "Impact on Xiaomi FIDO helper (mfidoca) cannot be verified without hardware."
+  },
+  {
+    "id": "PKG-001",
+    "component": "META-INF/com/google/android/updater-script safety & device assertions",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/images/META-INF/com/google/android/updater-script:1-62",
+      "extracted/images/META-INF/com/android/metadata:5-11"
+    ],
+    "finding": "updater-script has no getprop device assertion (allowing accidental flashing onto non-rock/stone devices before running remove_all_groups and raw A/B boot writes) and does not check the return status ('|| abort(...)') of any of its 10 package_extract_file writes to boot_{a,b}, vendor_boot_{a,b}, vbmeta_{a,b}, vbmeta_system_{a,b}, and vbmeta_vendor_{a,b}.",
+    "proposed_fix": "In Phase 9 packaging, add an explicit rock/stone/rock_p/stone_p device assertion and wrap all 10 raw partition writes in 'package_extract_file(...) || abort(...)' checks while preserving A/B slot flashing semantics.",
+    "validation": "Static edify script parser checking device assert presence and return-code guards on every block/raw write.",
+    "runtime_validation_required": true,
+    "limitations": "Actual Orfox R12.0 getprop values ('rock', 'stone', etc.) must match recovery's ro.product.device / ro.boot.hwname."
+  },
+  {
+    "id": "SELINUX-001",
+    "component": "Active vendor_sepolicy.cil replaced with ASUS ROG 6D policy (38 vendor binaries unlabeled)",
+    "severity": "critical",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/selinux/vendor_sepolicy.cil:31-80",
+      "extracted/vendor/etc/selinux/selinux.zip",
+      "reports/sepolicy-findings.csv"
+    ],
+    "finding": "The porter backed up POCO M5's stock HyperOS /vendor/etc/selinux/ into /vendor/etc/selinux/selinux.zip and overwrote active vendor_sepolicy.cil with ASUS ROG Phone 6D Ultimate's vendor policy. This deleted 191 Xiaomi/MT6789 SELinux types, leaving 35 on-disk security.selinux types (38 executables in /vendor/bin and /vendor/bin/hw, including hal_dumpstate_impl_exec, touchfeature_exec, hal_micharge_default_exec, hal_misys_default_exec, mi_thermald_exec, and 9 IMS/VoLTE daemons) undefined. At runtime the kernel remaps them to 'unlabeled', causing them to execute inside 'u:r:init:s0' under permissive mode and fail to start under enforcing mode.",
+    "proposed_fix": "Append patches/sepolicy/poco_m5_restored_vendor_types.cil (191 types / 1,736 CIL statements extracted verbatim from selinux.zip) and patches/sepolicy/vendor_file_contexts.patch so all 38 vendor binaries regain valid labels and domain transitions.",
+    "validation": "Offline CIL symbol closure & xattr check verifying 0 undefined on-disk security.selinux types across all 9,123 inodes.",
+    "runtime_validation_required": true,
+    "limitations": "Runtime secilc compilation in init and absence of secondary runtime AVC denials require physical device dmesg verification before switching to enforcing."
+  },
+  {
+    "id": "SELINUX-002",
+    "component": "Vibrator HAL sysfs labeling conflict ('Haptics: Pass, permissive')",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/selinux/vendor_file_contexts",
+      "extracted/vendor/etc/selinux/selinux.zip:vendor_sepolicy.cil",
+      "patches/sepolicy/vendor_file_contexts.patch"
+    ],
+    "finding": "Active ASUS vendor_file_contexts relabels '/sys/class/leds/vibrator(/.*)?' to 'u:object_r:awinic_sysfs:s0' (for ROG 6D's Awinic RichTap driver) and drops POCO M5's 5 '(genfscon sysfs .../leds/vibrator (u object_r sysfs_vibrator ...))' rules. POCO M5's '/vendor/bin/hw/android.hardware.vibrator-service.mediatek' (hal_vibrator_default) is only granted access to 'sysfs_vibrator', explaining why Haptics only works when SELinux is permissive.",
+    "proposed_fix": "Apply patches/sepolicy/vendor_file_contexts.patch (disabling the ASUS awinic_sysfs override on /sys/class/leds/vibrator) and restore POCO M5's 5 sysfs_vibrator genfscon rules in poco_m5_restored_vendor_types.cil.",
+    "validation": "Static CIL + file_contexts check confirming /sys/.../leds/vibrator resolves to sysfs_vibrator and hal_vibrator has read/write/open permissions on sysfs_vibrator.",
+    "runtime_validation_required": true,
+    "limitations": "Confirming zero AVC denials on vibrator sysfs nodes requires physical device audit logs."
+  },
+  {
+    "id": "SELINUX-003",
+    "component": "Global permissive SELinux (vendor_boot cmdline + typepermissive init_31_0)",
+    "severity": "high",
+    "status": "BLOCKED",
+    "evidence": [
+      "reports/boot-image-audit.json:45",
+      "extracted/vendor/etc/selinux/vendor_sepolicy.cil",
+      "reports/phase3-summary.json:19-23"
+    ],
+    "finding": "vendor_boot.img cmdline forces 'androidboot.selinux=permissive', active vendor_sepolicy.cil declares '(typepermissive init_31_0)', and precompiled_sepolicy is absent (forcing boot-time secilc compilation against plat_sepolicy_vers 31.0). While SELINUX-001 and SELINUX-002 resolve the static domain/xattr blockers, runtime cross-OEM denials (ASUS Android 14 system vs Xiaomi MT6789 vendor) cannot be enumerated without live hardware audit logs.",
+    "proposed_fix": "Apply source-backed domain/context restorations first while retaining permissive mode for initial physical test boot; collect live 'avc: denied' logs on hardware before building an enforcing candidate.",
+    "validation": "Static CIL symbol & domain transition audit (reports/sepolicy-findings.csv).",
+    "runtime_validation_required": true,
+    "limitations": "Enforcing mode cannot be safely certified or forced offline without risking a bootloop on unobserved ioctl/binder/sysfs denials."
+  },
+  {
+    "id": "PRIVAPP-001",
+    "component": "Privileged permission allowlists (ro.control_privapp_permissions=enforce) & X.509 platform certs",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "reports/privapp-permissions.csv",
+      "extracted/vendor/build.prop:152,701"
+    ],
+    "finding": "Across all 322 bundled APKs (202 priv-app or sharedUserId packages; 326 framework-defined privileged permissions), 0 priv-app packages have missing privapp-permissions XML entries. All 70 android.uid.system APKs, 10 android.uid.phone APKs, and 2 android.uid.systemui APKs share a single consistent ASUS AI2203 release X.509 certificate (SHA-256 prefix f63e66425633e0bc) with zero test-keys.",
+    "proposed_fix": "Preserve ro.control_privapp_permissions=enforce and do not re-sign individual android.uid.system APKs (such as Settings.apk) with mismatched keys without re-signing the entire sharedUserId group.",
+    "validation": "Automated AXML manifest + PKCS#7 X.509 certificate audit in tools/audit/audit_phase3_security.py.",
+    "runtime_validation_required": false,
+    "limitations": "APEX-internal APKs mounted at runtime were not unpacked in static ext4 scan."
+  },
+  {
+    "id": "APPSEC-001",
+    "component": "Bundled third-party port APKs (TranssionCamera & Via Browser)",
+    "severity": "medium",
+    "status": "PASS",
+    "evidence": [
+      "reports/apk-manifest-inventory.json",
+      "reports/phase3-summary.json:1311-1373"
+    ],
+    "finding": "TranssionCamera (/system_ext/app/TranssionCamera/TranssionCamera.apk, com.transsion.camera v12.0.01.001, targetSdk 33, signed by InfinixMobility) and Via Browser (/product/app/AsusBrowser/AsusBrowser.apk, mark.via.gp v7.3.3, targetSdk 36, signed by Various Tu) are both installed in unprivileged 'app/' directories without sharedUserId. TranssionCamera requests 2 privileged permissions (silently not granted in app/) and exposes 20 exported components without explicit permission attributes.",
+    "proposed_fix": "Keep both apps in unprivileged 'app/' (never move third-party signed APKs into priv-app/). Audit TranssionCamera's exported components in Phase 5 for intent exposure.",
+    "validation": "Static APK placement, sharedUserId, and signature check.",
+    "runtime_validation_required": true,
+    "limitations": "Whether TranssionCamera loses optional features without those 2 privileged permissions requires runtime camera testing."
+  },
+  {
+    "id": "ROOTSEC-001",
+    "component": "KernelSU LKM + /force_debuggable & /adb_debug.prop in boot.img",
+    "severity": "high",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/boot/ramdisk/init",
+      "extracted/boot/ramdisk/kernelsu.ko",
+      "extracted/boot/ramdisk/force_debuggable",
+      "extracted/boot/ramdisk/adb_debug.prop:1-3",
+      "extracted/vendor/build.prop:170,692,703"
+    ],
+    "finding": "boot.img embeds ksuinit + kernelsu.ko (g1a879d6a866f, vermagic 5.10.252-dirty) alongside /force_debuggable and /adb_debug.prop (ro.debuggable=1, ro.force.debuggable=1, ro.adb.secure=0). Setting ro.adb.secure=0 disables RSA host-key authorization prompts for USB debugging whenever adbd runs, while vendor/build.prop:170,692 and vendor/odm/etc/build.prop:30 force persist.sys.usb.config=none (explaining why USB ADB did not start by default without an external module/toggle) and vendor/build.prop:703 spoofs ro.boot.verifiedbootstate=green.",
+    "proposed_fix": "Document root/debug exposure clearly; in Phase 6 review removing ro.adb.secure=0 (so ADB requires host RSA confirmation) while fixing default USB gadget config cleanly without duplicate external modules.",
+    "validation": "Static boot ramdisk & USB property audit.",
+    "runtime_validation_required": true,
+    "limitations": "First-stage init evaluation order of /force_debuggable against actual bootloader verifiedbootstate requires hardware verification."
+  },
+  {
+    "id": "VOLTE-001",
+    "component": "IMS / VoLTE / VoWiFi stack (IMPLEMENTATION_PRESENT_UNVERIFIED)",
+    "severity": "medium",
+    "status": "UNKNOWN",
+    "evidence": [
+      "extracted/vendor/build.prop:120-127",
+      "reports/phase4-summary.json:571-589,843-991,1601-1625",
+      "reports/sepolicy-findings.csv"
+    ],
+    "finding": "VoLTE classification: IMPLEMENTATION_PRESENT_UNVERIFIED. /system_ext/priv-app/ImsService/ImsService.apk (com.mediatek.ims, android.uid.phone) includes HIDL vendor.mediatek.hardware.mtkradioex@3.0 bindings matching vendor's IMtkRadioEx@3.0 (imsSlot1/imsSlot2) and IRadio@1.6 (imsAospSlot1/imsAospSlot2), alongside all 9 vendor IMS/VoWiFi daemons (volte_ua, volte_stack, volte_imcb, volte_imsm_93, volte_md_status, wfca, epdg_wod, xcap, bip). However, all 9 vendor IMS daemons had undefined SELinux xattrs in active ASUS vendor_sepolicy.cil (restored in patches/sepolicy/poco_m5_restored_vendor_types.cil), and cross-generation mssi (Android 14 u0 ImsService vs s0 vendor RIL/modem) cannot be certified statically.",
+    "proposed_fix": "Apply patches/sepolicy/poco_m5_restored_vendor_types.cil so all 9 IMS daemons transition into their proper SELinux domains instead of u:r:init:s0; do not claim VoLTE works without live carrier testing.",
+    "validation": "Static VINTF interface + APK binding + SELinux transition audit.",
+    "runtime_validation_required": true,
+    "limitations": "Modem MBN carrier provisioning, IMS SIP registration, and voice/SMS-over-IMS call paths require live carrier SIM testing."
+  },
+  {
+    "id": "DT2W-001",
+    "component": "Double-Tap to Wake (ASUS framework vs Xiaomi TouchFeature HAL)",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/init/vendor.xiaomi.hardware.touchfeature@1.0-service.rc:6-15",
+      "extracted/system/system/etc/permissions/asus.hardware.touchgesture.double_tap.xml",
+      "reports/phase4-summary.json:2263-2267"
+    ],
+    "finding": "POCO M5 implements DT2W via kernel module nt36672c.ko exposing /dev/xiaomi-touch to vendor.xiaomi.hardware.touchfeature@1.0-service (ITouchFeature mode 14), whereas ASUS ROG system settings lack a Xiaomi TouchFeature client (explaining why an external DT2W fix module is required). Additionally, touchfeature-hal-1-0 had undefined xattr touchfeature_exec in active ASUS sepolicy (fixed in patches/sepolicy/). The separate DT2W module archive is not yet present in input/.",
+    "proposed_fix": "Restore touchfeature SELinux domain via patches/sepolicy/, and inspect the maintainer's DT2W module once downloaded in Phase 6 to ensure no wakelock or duplicate trigger issues.",
+    "validation": "Static kernel module, device-node, init service, and SELinux domain check.",
+    "runtime_validation_required": true,
+    "limitations": "Touch controller suspend state and power consumption during DT2W require physical hardware measurement."
+  },
+  {
+    "id": "FP-001",
+    "component": "Side-mounted capacitive fingerprint vs ASUS under-display FOD permission XML",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/etc/permissions/asus.hardware.fingerprint_on_display.xml",
+      "extracted/vendor/build.prop:669,708-711",
+      "reports/phase4-summary.json:2268-2284"
+    ],
+    "finding": "POCO M5 has a side-mounted capacitive FPC/Goodix fingerprint sensor (ro.hardware.fp.sideCap=true, persist.vendor.fingerprint.type=side), but /system/etc/permissions/asus.hardware.fingerprint_on_display.xml declares an optical under-display FOD sensor to ASUS Settings/SystemUI.",
+    "proposed_fix": "In Phase 5, verify ASUS Settings/SystemUI consumers of asus.hardware.fingerprint_on_display before gating/removing that XML so SystemUI does not render an on-screen FOD icon for a side-mounted sensor.",
+    "validation": "Static permission XML and SystemUI/Settings bytecode reference check.",
+    "runtime_validation_required": true,
+    "limitations": "Biometric enrollment and lockscreen UI rendering require physical fingerprint testing."
+  },
+  {
+    "id": "CAM-001",
+    "component": "Camera props, Google Lens OEM camera target, and TranssionCamera integration",
+    "severity": "low",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/build.prop:223-250",
+      "extracted/product/etc/build.prop:42",
+      "reports/phase4-summary.json:65-85"
+    ],
+    "finding": "The ROM bundles TranssionCamera (/system_ext/app/TranssionCamera/TranssionCamera.apk, com.transsion.camera v12.0.01.001) over POCO M5's 32-bit camerahalserver + MT6789 3A libraries, while product/etc/build.prop:42 sets ro.com.google.lens.oem_camera_package=com.asus.camera (absent) and system/build.prop:223-250 retains 28 ASUS 6-lens vendor.camera.* properties.",
+    "proposed_fix": "Preserve working camera HAL untouched; in Phase 5 review updating ro.com.google.lens.oem_camera_package to com.transsion.camera and auditing TranssionCamera's manifest/permissions.",
+    "validation": "Static package-name cross-reference check.",
+    "runtime_validation_required": true,
+    "limitations": "Actual photo/video/EIS capture across POCO M5 main/macro/depth/front sensors cannot be tested offline."
+  },
+  {
+    "id": "NFC-001",
+    "component": "NFC SKU gating (stone_p only) and world-writable /dev/nq-nci permissions",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/vendor/etc/init/init.rock.nfc.rc:1-8",
+      "extracted/vendor/odm/etc/init/stone_p/android.hardware.nfc@1.2-service.rc:1",
+      "extracted/vendor/odm/etc/permissions/sku_stone_p/android.hardware.nfc.xml"
+    ],
+    "finding": "NFC HAL and feature declarations are properly gated to SKU stone_p (POCO M5 NFC regional variant), so non-NFC rock/rock_p units do not expose broken NFC toggles. However, /vendor/etc/init/init.rock.nfc.rc sets 'chmod 0777 /dev/nq-nci' and 'mkdir /data/vendor/nfc 0777 nfc nfc', making the NFC controller character device world-writable.",
+    "proposed_fix": "Tighten /dev/nq-nci to 0660 (owned by nfc:nfc) and /data/vendor/nfc to 0770 in patches/init/ without altering the stone_p SKU gating.",
+    "validation": "Static init.rc permission check confirming zero 0777 character device nodes.",
+    "runtime_validation_required": true,
+    "limitations": "Requires physical stone_p NFC device to confirm NfcNci runs solely as uid/gid nfc."
+  },
+  {
+    "id": "DEVOPT-001",
+    "component": "ROGAsusSettings EnableVerboseVendorLoggingPreferenceController -> dumpstate HAL ANR",
+    "severity": "critical",
+    "status": "BLOCKED",
+    "evidence": [
+      "reports/phase5-summary.json:9-199",
+      "extracted/vendor/etc/vintf/manifest/android.hardware.dumpstate@1.1-service.xiaomi.xml:1-11",
+      "extracted/vendor/etc/init/android.hardware.dumpstate@1.1-service.xiaomi.rc:1-6",
+      "patches/packages/ROGAsusSettings/0001-Async-EnableVerboseVendorLoggingPreferenceController.patch",
+      "tests/scripts/test_verbose_vendor_logging_controller.py"
+    ],
+    "finding": "Bytecode disassembly of /system/priv-app/ROGAsusSettings/ROGAsusSettings.apk!classes.dex confirms EnableVerboseVendorLoggingPreferenceController.isAvailable() and updateState() run synchronously on the UI thread, calling ServiceManager.waitForDeclaredService('android.hardware.dumpstate.IDumpstateDevice/default') and HIDL V1_1/V1_0 IDumpstateDevice.getService(/*retry=*/ true) (Dalvik opcodes 1211 7110 6a09 0100). Because vendor VINTF declares android.hardware.dumpstate@1.1::IDumpstateDevice/default while android.hardware.dumpstate@1.1-service.xiaomi had undefined SELinux xattr hal_dumpstate_impl_exec, getService(true) enters libhidlbase Waiter::wait() on the Settings UI thread and causes an ANR. In-place rebuild of ROGAsusSettings.apk is BLOCKED offline because no Settings source tree is supplied and ROGAsusSettings.apk shares android.uid.system signed by ASUS private release key (f63e66425633e0bc) across 70 system APKs.",
+    "proposed_fix": "1) Restore hal_dumpstate_impl SELinux domain via patches/sepolicy/poco_m5_restored_vendor_types.cil so vendor.dumpstate-1-1 has a valid domain; 2) Apply patches/packages/ROGAsusSettings/0001-Async-EnableVerboseVendorLoggingPreferenceController.patch (non-blocking checkService/getService(false) + 500ms bounded timeout + Lifecycle cancellation) once Settings source or a re-signed platform build is available.",
+    "validation": "pytest tests/scripts/test_verbose_vendor_logging_controller.py (8 tests covering absent service, Binder failure, RemoteException, 500ms timeout, success, lifecycle cancellation, main-thread assertion, and static DEX blocking detector).",
+    "runtime_validation_required": true,
+    "limitations": "Physical opening of Settings -> System -> Developer options on POCO M5 is required to confirm ANR resolution."
+  },
+  {
+    "id": "OVL-002",
+    "component": "7 byte-identical duplicate RRO packages across /product/overlay and /vendor/overlay",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "reports/overlay-audit.csv",
+      "reports/phase5-summary.json:251-556",
+      "patches/overlays/README.md"
+    ],
+    "finding": "All 7 duplicate overlay filenames (FrameworkResOverlay, FrameworkResOverlayExt, WifiResOverlay, WifiResMainlineOverlay, MtkSettingsResOverlay, SettingsProviderResOverlay, CellbroadcastUIResOverlay) are byte-for-byte identical copies of POCO M5's /vendor/overlay/* APKs copied into /product/overlay/* so they outrank ROG 6D's /product/overlay/framework-res__auto_generated_rro_product.apk (priority=1). Leaving identical package names in both partitions causes PackageManager duplicate-package scan warnings. Also, AsusImsOverlayRes.apk (priority=700) outranks treble-overlay-xiaomi-pocom5.apk (priority=340) on ambient brightness threshold arrays.",
+    "proposed_fix": "Retain the /product/overlay/* copies (preserving priority > 1 over framework-res__auto_generated_rro_product.apk) and document optional deduplication of shadowed /vendor/overlay/* copies without altering untested brightness arrays.",
+    "validation": "Static overlay SHA-256, package-name, and priority precedence check (reports/overlay-audit.csv).",
+    "runtime_validation_required": true,
+    "limitations": "Runtime 'cmd overlay list' state and auto-brightness feel require physical display testing."
+  },
+  {
+    "id": "FOD-001",
+    "component": "False asus.hardware.fingerprint_on_display feature read by AsusSystemUI & AsusLauncher",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/system/system/etc/permissions/asus.hardware.fingerprint_on_display.xml",
+      "patches/framework/system_fod_and_buildprop.patch"
+    ],
+    "finding": "Bytecode string inspection confirms both /system/priv-app/AsusSystemUI/AsusSystemUI.apk and /system/priv-app/AsusLauncher/AsusLauncher.apk query 'asus.hardware.fingerprint_on_display', which is declared in /system/etc/permissions/ despite POCO M5 having a side-mounted capacitive fingerprint sensor.",
+    "proposed_fix": "Apply patches/framework/system_fod_and_buildprop.patch replacing <feature> with <unavailable-feature> for asus.hardware.fingerprint_on_display.",
+    "validation": "XML well-formedness and feature-flag audit.",
+    "runtime_validation_required": true,
+    "limitations": "Lockscreen fingerprint prompt UI behavior requires physical device verification."
+  },
+  {
+    "id": "BOOTANIM-001",
+    "component": "/system/media/bootanimation.zip format and POCO M5 display geometry",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "reports/phase5-summary.json:557-566"
+    ],
+    "finding": "/system/media/bootanimation.zip (17,331,071 bytes, 482 entries) has desc.txt '1080 2408 60' matching POCO M5's exact 1080x2408 FHD+ resolution, and 0 entries use DEFLATE compression (all frames properly STORED).",
+    "proposed_fix": "None required; preserve untouched.",
+    "validation": "Automated ZIP compression-type and desc.txt parser check.",
+    "runtime_validation_required": false,
+    "limitations": "Animation smoothness during early surfaceflinger init is runtime-only."
+  },
+  {
+    "id": "LENS-001",
+    "component": "Google Lens OEM camera target & TranssionCamera / Via Browser APK integration",
+    "severity": "low",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/product/etc/build.prop:42",
+      "reports/apk-audit.csv",
+      "patches/overlays/product_camera_and_overlay_plan.patch"
+    ],
+    "finding": "Via Browser (/product/app/AsusBrowser/AsusBrowser.apk, mark.via.gp v7.3.3, targetSdk 36, pure Java/WebView) and TranssionCamera (/system_ext/app/TranssionCamera/TranssionCamera.apk, com.transsion.camera v12.0.01.001, targetSdk 33, arm64-v8a) are ABI-compatible and unprivileged, but product/etc/build.prop:42 still sets ro.com.google.lens.oem_camera_package=com.asus.camera.",
+    "proposed_fix": "Apply patches/overlays/product_camera_and_overlay_plan.patch updating ro.com.google.lens.oem_camera_package=com.transsion.camera.",
+    "validation": "Static property-to-installed-package cross-check.",
+    "runtime_validation_required": true,
+    "limitations": "Google Lens intent handoff to TranssionCamera requires runtime app testing."
+  },
+  {
+    "id": "MOD-001",
+    "component": "adb_enable.zip (ADB debugging fix module)",
+    "severity": "critical",
+    "status": "FAIL",
+    "evidence": [
+      "input/adb_enable.zip:system.prop",
+      "input/adb_enable.zip:sepolicy.rule",
+      "input/adb_enable.zip:README.md",
+      "reports/phase6-summary.json"
+    ],
+    "finding": "adb_enable.zip (SHA-256 f431cff8...11ba9fb8) sets service.adb.tcp.port=7777, ro.secure=0, ro.adb.secure=0, ro.debuggable=1, service.adb.root=1, and persist.adb.notify=0 via resetprop, and injects 'allow su * * *' and 'allow adbd su process dyntransition' via sepolicy.rule. This exposes silent, unauthenticated root ADB over Wi-Fi TCP port 7777 on any network, duplicates boot.img's /adb_debug.prop, and overrides Android's native USB debugging controls.",
+    "proposed_fix": "Reject adb_enable.zip for production use. Instead, remove conflicting persist.sys.usb.config=none overrides in vendor/odm build.prop and restore ro.adb.secure=1 so Android's native Developer Options USB Debugging toggle + RSA host authorization work safely over USB only.",
+    "validation": "Offline module/prop/sepolicy inspection verifying no TCP ADB port exposure and ro.adb.secure=1.",
+    "runtime_validation_required": true,
+    "limitations": "USB host enumeration and RSA authorization dialog require physical USB connection testing."
+  },
+  {
+    "id": "ROOT-001",
+    "component": "KernelSU Next LKM (boot.img) & KernelSU-Next-Spoofed.apk",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/boot/ramdisk/kernelsu.ko",
+      "extracted/boot/ramdisk/ksu_config",
+      "extracted/boot/ramdisk/adb_debug.prop",
+      "input/KernelSU-Next-Spoofed.apk"
+    ],
+    "finding": "boot.img runs stock Google GKI 5.10.198-android12-9 (CONFIG_KSU not set, CONFIG_KPROBES=y, CONFIG_MODVERSIONS=y) with LKM ksuinit + kernelsu.ko (g1a879d6a866f, vermagic 5.10.252-dirty) and ksu_config='allow_shell=1 bundled=1', paired with /force_debuggable + /adb_debug.prop (ro.adb.secure=0). KernelSU-Next-Spoofed.apk (v3.4.0-spoofed, yhaxhr.birgvn.bmwbne, SHA-256 84558aca...1f0e602b) is a user-installed manager APK.",
+    "proposed_fix": "Document exact LKM install/uninstall path (stock boot.img restores non-rooted state) and tighten ro.adb.secure=1 when repacking boot.img so allow_shell=1 cannot be abused over unauthenticated USB.",
+    "validation": "Offline ramdisk CPIO, ksu_config, and APK manifest audit.",
+    "runtime_validation_required": true,
+    "limitations": "kernelsu.ko manager crown handshake with yhaxhr.birgvn.bmwbne and module mounting require physical boot."
+  },
+  {
+    "id": "BOOT-004",
+    "component": "OrangeFox_R12-Unofficial-rock.img vs ROM vendor_boot.img",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "input/OrangeFox_R12-Unofficial-rock.img",
+      "extracted/images/vendor_boot.img",
+      "reports/phase6-summary.json"
+    ],
+    "finding": "OrangeFox_R12-Unofficial-rock.img (SHA-256 5e150208...13dcf993) is the exact base image used to build the ROM's vendor_boot.img (identical 50,595,398 B vendor_ramdisk and 197,217 B DTB); the ROM's vendor_boot.img differs only by appending 'androidboot.selinux=permissive' to cmdline.",
+    "proposed_fix": "Document that flashing OrangeFox_R12-Unofficial-rock.img after flashing the ROM would remove 'androidboot.selinux=permissive' from vendor_boot cmdline (triggering SELINUX-001/002 failures unless SELinux patches are applied first).",
+    "validation": "Offline VNDRBOOT v4 header, ramdisk/DTB size, and cmdline comparison.",
+    "runtime_validation_required": true,
+    "limitations": "OrangeFox R12 UI/touch/decryption behavior on physical hardware is runtime-only."
+  },
+  {
+    "id": "MOD-002",
+    "component": "DT2W fix module (not yet supplied in input/)",
+    "severity": "medium",
+    "status": "BLOCKED",
+    "evidence": [
+      "input/README.md",
+      "reports/root-module-audit.csv"
+    ],
+    "finding": "The separate DT2W fix module referenced in PLAN.md has not been supplied in input/, so its boot triggers, wakelock behavior, and uninstall cleanliness cannot be audited yet.",
+    "proposed_fix": "Audit the DT2W module archive once supplied in input/ and verify it targets /dev/xiaomi-touch or vendor.xiaomi.hardware.touchfeature@1.0-service cleanly without holding persistent wakelocks.",
+    "validation": "Pending input archive.",
+    "runtime_validation_required": true,
+    "limitations": "Static audit blocked until DT2W module file is provided."
+  },
+  {
+    "id": "PERF-001",
+    "component": "Conflicting SurfaceFlinger refresh-rate & idle timer properties",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/product/etc/build.prop:55-58",
+      "extracted/vendor/build.prop:634,677-678",
+      "reports/tuning-audit.csv"
+    ],
+    "finding": "/product/etc/build.prop (ROG Phone 6D 165Hz OLED) sets ro.surface_flinger.set_idle_timer_ms=1500, set_touch_timer_ms=1500, debug.sf.frame_rate_multiple_threshold=120, and enable_frame_rate_override=0, conflicting with POCO M5's /vendor/build.prop (90Hz IPS LCD: 3000 ms timers, false).",
+    "proposed_fix": "Apply patches/overlays/product_sf_tuning_cleanup.patch removing the 4 conflicting ROG Phone 6D display timer props from /product/etc/build.prop.",
+    "validation": "Offline property conflict check confirming 0 conflicting ro.surface_flinger.* keys.",
+    "runtime_validation_required": true,
+    "limitations": "Actual 60/90 Hz frame pacing and idle power savings require physical dumpsys SurfaceFlinger measurement."
+  },
+  {
+    "id": "PERF-002",
+    "component": "Thermal safety, charging limits, zRAM & PSI LMK baseline",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "reports/phase7-summary.json",
+      "extracted/vendor/etc/fstab.enableswap:1",
+      "extracted/vendor/etc/init/hw/init.cgroup.rc:3-46",
+      "extracted/vendor/etc/init/hw/init.mt6789.rc:206-208"
+    ],
+    "finding": "Thermal daemons (android.hardware.thermal@2.0-service.mtk, mi_thermald) are active with 0 references to disable_thermal/disable_throttling configs; boot CPU/uclamp boosts reset cleanly on sys.boot_completed=1; zRAM (55% lz4) and PSI-based LMK remain adaptive.",
+    "proposed_fix": "No arbitrary tuning tweaks added; preserve stock MT6789 thermal and adaptive memory policies.",
+    "validation": "Automated thermal-config and init sysfs-write audit in tools/audit/audit_phase7_performance.py.",
+    "runtime_validation_required": true,
+    "limitations": "Sustained thermal throttling curve and battery drain require physical load testing."
+  },
+  {
+    "id": "PERF-003",
+    "component": "Dual freezer overlap (Xiaomi Millet + ASUS Freezer) & hardcoded ro.vendor.memsize",
+    "severity": "low",
+    "status": "UNKNOWN",
+    "evidence": [
+      "extracted/vendor/build.prop:687-690,715",
+      "reports/tuning-audit.csv"
+    ],
+    "finding": "vendor/build.prop enables Xiaomi Millet freezer properties (persist.sys.powmillet.enable=true) alongside ASUS AsusFreezer/AsusOptiFlex, and line 715 hardcodes ro.vendor.memsize=8 GB despite POCO M5 shipping with 4 GB / 6 GB RAM.",
+    "proposed_fix": "Do not blindly toggle Millet offline; test background app retention on physical hardware before disabling either freezer, and remove hardcoded ro.vendor.memsize=8 GB if Settings shows inaccurate RAM.",
+    "validation": "Static tuning-audit.csv inspection.",
+    "runtime_validation_required": true,
+    "limitations": "Background process freeze behavior and notification delivery require live standby testing."
+  }
+]

@@ -1,0 +1,11 @@
+--- a/product/etc/build.prop
++++ b/product/etc/build.prop
+@@ -52,8 +52,4 @@
+ persist.sys.fpsctrl.enable=1
+ persist.sys.autofps.mode=1
+ persist.sys.thermal_policy_update=1
+-ro.surface_flinger.set_idle_timer_ms=1500
+-ro.surface_flinger.set_touch_timer_ms=1500
+-debug.sf.frame_rate_multiple_threshold=120
+-ro.surface_flinger.enable_frame_rate_override=0
+ # end of file

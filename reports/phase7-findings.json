@@ -1,0 +1,50 @@
+[
+  {
+    "id": "PERF-001",
+    "component": "Conflicting SurfaceFlinger refresh-rate & idle timer properties",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/product/etc/build.prop:55-58",
+      "extracted/vendor/build.prop:634,677-678",
+      "reports/tuning-audit.csv"
+    ],
+    "finding": "/product/etc/build.prop (ROG Phone 6D 165Hz OLED) sets ro.surface_flinger.set_idle_timer_ms=1500, set_touch_timer_ms=1500, debug.sf.frame_rate_multiple_threshold=120, and enable_frame_rate_override=0, conflicting with POCO M5's /vendor/build.prop (90Hz IPS LCD: 3000 ms timers, false).",
+    "proposed_fix": "Apply patches/overlays/product_sf_tuning_cleanup.patch removing the 4 conflicting ROG Phone 6D display timer props from /product/etc/build.prop.",
+    "validation": "Offline property conflict check confirming 0 conflicting ro.surface_flinger.* keys.",
+    "runtime_validation_required": true,
+    "limitations": "Actual 60/90 Hz frame pacing and idle power savings require physical dumpsys SurfaceFlinger measurement."
+  },
+  {
+    "id": "PERF-002",
+    "component": "Thermal safety, charging limits, zRAM & PSI LMK baseline",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "reports/phase7-summary.json",
+      "extracted/vendor/etc/fstab.enableswap:1",
+      "extracted/vendor/etc/init/hw/init.cgroup.rc:3-46",
+      "extracted/vendor/etc/init/hw/init.mt6789.rc:206-208"
+    ],
+    "finding": "Thermal daemons (android.hardware.thermal@2.0-service.mtk, mi_thermald) are active with 0 references to disable_thermal/disable_throttling configs; boot CPU/uclamp boosts reset cleanly on sys.boot_completed=1; zRAM (55% lz4) and PSI-based LMK remain adaptive.",
+    "proposed_fix": "No arbitrary tuning tweaks added; preserve stock MT6789 thermal and adaptive memory policies.",
+    "validation": "Automated thermal-config and init sysfs-write audit in tools/audit/audit_phase7_performance.py.",
+    "runtime_validation_required": true,
+    "limitations": "Sustained thermal throttling curve and battery drain require physical load testing."
+  },
+  {
+    "id": "PERF-003",
+    "component": "Dual freezer overlap (Xiaomi Millet + ASUS Freezer) & hardcoded ro.vendor.memsize",
+    "severity": "low",
+    "status": "UNKNOWN",
+    "evidence": [
+      "extracted/vendor/build.prop:687-690,715",
+      "reports/tuning-audit.csv"
+    ],
+    "finding": "vendor/build.prop enables Xiaomi Millet freezer properties (persist.sys.powmillet.enable=true) alongside ASUS AsusFreezer/AsusOptiFlex, and line 715 hardcodes ro.vendor.memsize=8 GB despite POCO M5 shipping with 4 GB / 6 GB RAM.",
+    "proposed_fix": "Do not blindly toggle Millet offline; test background app retention on physical hardware before disabling either freezer, and remove hardcoded ro.vendor.memsize=8 GB if Settings shows inaccurate RAM.",
+    "validation": "Static tuning-audit.csv inspection.",
+    "runtime_validation_required": true,
+    "limitations": "Background process freeze behavior and notification delivery require live standby testing."
+  }
+]

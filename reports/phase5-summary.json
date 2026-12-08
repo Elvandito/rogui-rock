@@ -1,0 +1,567 @@
+{
+  "settings_files_found": [
+    "/system/app/AsusSettingsBackupHelper/AsusSettingsBackupHelper.apk",
+    "/system/priv-app/AsusLockscreenSettings/AsusLockscreenSettings.apk",
+    "/system/priv-app/ROGAsusSettings/ROGAsusSettings.apk",
+    "/product/priv-app/SettingsIntelligence/SettingsIntelligence.apk"
+  ],
+  "dumpstate_controller_bytecode": [
+    {
+      "container": "/system/priv-app/ROGAsusSettings/ROGAsusSettings.apk!classes.dex",
+      "class": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;",
+      "superclass": "Lcom/android/settingslib/development/DeveloperOptionsPreferenceController;",
+      "source_file": "EnableVerboseVendorLoggingPreferenceController.java",
+      "methods": [
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;-><clinit>():V",
+          "access_flags": "0x10008",
+          "calls": [
+            "Landroid/util/Log;->isLoggable():Z",
+            "Ljava/lang/StringBuilder;-><init>():V",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString():Ljava/lang/String;"
+          ],
+          "strings": [
+            "EnableVerboseVendorLoggingPreferenceController",
+            "/default"
+          ]
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;-><init>():V",
+          "access_flags": "0x10001",
+          "calls": [
+            "Lcom/android/settingslib/development/DeveloperOptionsPreferenceController;-><init>():V"
+          ],
+          "strings": []
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getDumpstateDeviceAidlService():Landroid/hardware/dumpstate/IDumpstateDevice;",
+          "access_flags": "0x0",
+          "calls": [
+            "Landroid/os/ServiceManager;->waitForDeclaredService():Landroid/os/IBinder;",
+            "Landroid/hardware/dumpstate/IDumpstateDevice$Stub;->asInterface():Landroid/hardware/dumpstate/IDumpstateDevice;",
+            "Ljava/lang/StringBuilder;-><init>():V",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString():Ljava/lang/String;",
+            "Landroid/util/Log;->e():I"
+          ],
+          "strings": [
+            "Get AIDL service fail: ",
+            "EnableVerboseVendorLoggingPreferenceController"
+          ]
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getDumpstateDeviceService():Landroid/hardware/dumpstate/V1_0/IDumpstateDevice;",
+          "access_flags": "0x0",
+          "calls": [
+            "Landroid/hardware/dumpstate/V1_1/IDumpstateDevice;->getService():Landroid/hardware/dumpstate/V1_1/IDumpstateDevice;",
+            "Ljava/lang/StringBuilder;-><init>():V",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString():Ljava/lang/String;",
+            "Landroid/util/Log;->e():I",
+            "Landroid/hardware/dumpstate/V1_0/IDumpstateDevice;->getService():Landroid/hardware/dumpstate/V1_0/IDumpstateDevice;",
+            "Ljava/lang/StringBuilder;-><init>():V",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString():Ljava/lang/String;",
+            "Landroid/util/Log;->e():I"
+          ],
+          "strings": [
+            "EnableVerboseVendorLoggingPreferenceController",
+            "Get HIDL v1.1 service fail: ",
+            "Get HIDL v1.0 service fail: "
+          ]
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getPreferenceKey():Ljava/lang/String;",
+          "access_flags": "0x1",
+          "calls": [],
+          "strings": [
+            "enable_verbose_vendor_logging"
+          ]
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getVerboseLoggingEnabled():Z",
+          "access_flags": "0x0",
+          "calls": [
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getDumpstateDeviceAidlService():Landroid/hardware/dumpstate/IDumpstateDevice;",
+            "Landroid/hardware/dumpstate/IDumpstateDevice;->getVerboseLoggingEnabled():Z",
+            "Ljava/lang/StringBuilder;-><init>():V",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString():Ljava/lang/String;",
+            "Landroid/util/Log;->e():I",
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getDumpstateDeviceService():Landroid/hardware/dumpstate/V1_0/IDumpstateDevice;",
+            "Landroid/hardware/dumpstate/V1_1/IDumpstateDevice;->getVerboseLoggingEnabled():Z",
+            "Ljava/lang/StringBuilder;-><init>():V",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString():Ljava/lang/String;",
+            "Landroid/util/Log;->e():I",
+            "Landroid/util/Log;->d():I"
+          ],
+          "strings": [
+            "EnableVerboseVendorLoggingPreferenceController",
+            "aidlService.getVerboseLoggingEnabled fail: ",
+            "HIDL v1.1 getVerboseLoggingEnabled fail: ",
+            "getVerboseLoggingEnabled not supported."
+          ]
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->isAvailable():Z",
+          "access_flags": "0x1",
+          "calls": [
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->isIDumpstateDeviceAidlServiceAvailable():Z",
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->isIDumpstateDeviceV1_1ServiceAvailable():Z"
+          ],
+          "strings": []
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->isIDumpstateDeviceAidlServiceAvailable():Z",
+          "access_flags": "0x0",
+          "calls": [
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getDumpstateDeviceAidlService():Landroid/hardware/dumpstate/IDumpstateDevice;"
+          ],
+          "strings": []
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->isIDumpstateDeviceV1_1ServiceAvailable():Z",
+          "access_flags": "0x0",
+          "calls": [
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getDumpstateDeviceService():Landroid/hardware/dumpstate/V1_0/IDumpstateDevice;",
+            "Landroid/util/Log;->d():I"
+          ],
+          "strings": [
+            "EnableVerboseVendorLoggingPreferenceController",
+            "IDumpstateDevice v1.1 service is not available."
+          ]
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->onDeveloperOptionsSwitchDisabled():V",
+          "access_flags": "0x4",
+          "calls": [
+            "Lcom/android/settingslib/development/DeveloperOptionsPreferenceController;->onDeveloperOptionsSwitchDisabled():V",
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->setVerboseLoggingEnabled():V",
+            "Landroidx/preference/TwoStatePreference;->setChecked():V"
+          ],
+          "strings": []
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->onPreferenceChange():Z",
+          "access_flags": "0x1",
+          "calls": [
+            "Ljava/lang/Boolean;->booleanValue():Z",
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->setVerboseLoggingEnabled():V"
+          ],
+          "strings": []
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->setVerboseLoggingEnabled():V",
+          "access_flags": "0x0",
+          "calls": [
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getDumpstateDeviceAidlService():Landroid/hardware/dumpstate/IDumpstateDevice;",
+            "Landroid/hardware/dumpstate/IDumpstateDevice;->setVerboseLoggingEnabled():V",
+            "Ljava/lang/StringBuilder;-><init>():V",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString():Ljava/lang/String;",
+            "Landroid/util/Log;->e():I",
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getDumpstateDeviceService():Landroid/hardware/dumpstate/V1_0/IDumpstateDevice;",
+            "Landroid/hardware/dumpstate/V1_1/IDumpstateDevice;->setVerboseLoggingEnabled():V",
+            "Ljava/lang/StringBuilder;-><init>():V",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->append():Ljava/lang/StringBuilder;",
+            "Ljava/lang/StringBuilder;->toString():Ljava/lang/String;",
+            "Landroid/util/Log;->e():I",
+            "Landroid/util/Log;->d():I"
+          ],
+          "strings": [
+            "EnableVerboseVendorLoggingPreferenceController",
+            "aidlService.setVerboseLoggingEnabled fail: ",
+            "HIDL v1.1 setVerboseLoggingEnabled fail: ",
+            "setVerboseLoggingEnabled not supported."
+          ]
+        },
+        {
+          "method": "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->updateState():V",
+          "access_flags": "0x1",
+          "calls": [
+            "Lcom/android/settings/development/EnableVerboseVendorLoggingPreferenceController;->getVerboseLoggingEnabled():Z",
+            "Landroidx/preference/TwoStatePreference;->setChecked():V"
+          ],
+          "strings": []
+        }
+      ]
+    }
+  ],
+  "xiaomi_dumpstate_hal_elf": {
+    "so_refs": [
+      "1.0.so",
+      "1.1.so",
+      "libbase.so",
+      "libc.so",
+      "libcutils.so",
+      "libdl.so",
+      "libdumpstateutil.so",
+      "libhidlbase.so",
+      "liblog.so",
+      "libm.so",
+      "libutils.so"
+    ],
+    "strings": [
+      "/sys/kernel/debug/ipc_logging/esoc-mdm/log",
+      "DumpstateDevice",
+      "_ZN7android2os9dumpstate12DumpFileToFdEiRKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEESA_",
+      "_ZN7android2os9dumpstate14CommandOptions11WithTimeoutEl",
+      "_ZN7android2os9dumpstate14CommandOptions21CommandOptionsBuilder5BuildEv",
+      "_ZN7android2os9dumpstate14RunCommandToFdEiRKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEERKNS2_6vectorIS8_NS6_IS8_EEEERKNS1_14CommandOptionsE",
+      "_ZN7android2os9dumpstate16PropertiesHelper11IsUserBuildEv",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice11linkToDeathERKNS_2spINS0_20hidl_death_recipientEEEm",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice12getDebugInfoENSt3__18functionIFvRKNS_4hidl4base4V1_09DebugInfoEEEE",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice12getHashChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_10hidl_arrayIhLm32EJEEEEEEEE",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice13unlinkToDeathERKNS_2spINS0_20hidl_death_recipientEEE",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice14interfaceChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_11hidl_stringEEEEEE",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice19interfaceDescriptorENSt3__18functionIFvRKNS0_11hidl_stringEEEE",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice21notifySyspropsChangedEv",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice21setHALInstrumentationEv",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice4pingEv",
+      "_ZN7android8hardware9dumpstate4V1_016IDumpstateDevice5debugERKNS0_11hidl_handleERKNS0_8hidl_vecINS0_11hidl_stringEEE",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice11linkToDeathERKNS_2spINS0_20hidl_death_recipientEEEm",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice12getDebugInfoENSt3__18functionIFvRKNS_4hidl4base4V1_09DebugInfoEEEE",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice12getHashChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_10hidl_arrayIhLm32EJEEEEEEEE",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice13unlinkToDeathERKNS_2spINS0_20hidl_death_recipientEEE",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice14interfaceChainENSt3__18functionIFvRKNS0_8hidl_vecINS0_11hidl_stringEEEEEE",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice17registerAsServiceERKNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice19interfaceDescriptorENSt3__18functionIFvRKNS0_11hidl_stringEEEE",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice21notifySyspropsChangedEv",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice21setHALInstrumentationEv",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice4pingEv",
+      "_ZN7android8hardware9dumpstate4V1_116IDumpstateDevice5debugERKNS0_11hidl_handleERKNS0_8hidl_vecINS0_11hidl_stringEEE",
+      "android.hardware.dumpstate",
+      "dumpstate",
+      "getDeviceLoggingEnabled",
+      "libdumpstateutil.so",
+      "setDeviceLoggingEnabled"
+    ]
+  },
+  "total_overlays": 59,
+  "colliding_overlay_packages": {
+    "com.android.wifi.mainline.resources.overlay": [
+      {
+        "partition": "product",
+        "runtime_path": "/product/overlay/WifiResMainlineOverlay/WifiResMainlineOverlay.apk",
+        "package": "com.android.wifi.mainline.resources.overlay",
+        "targetPackage": "com.google.android.wifi.resources",
+        "priority": 0,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 16,
+        "sample_resources": "bool/config_wifi5ghzSupport;bool/config_wifiSaeH2eSupported;bool/config_wifi_background_scan_support;bool/config_wifi_connected_mac_randomization_supported;bool/config_wifi_fast_bss_transition_enabled;bool/config_wifi_p2p_mac_randomization_supported;bool/config_wifi_softap_acs_supported;bool/config_wifi_softap_ieee80211ac_supported;bool/config_wifi_softap_sae_supported;integer/config_wifiDelayDisconnectOnImsLostMs;string/config_wifiSoftap2gChannelList;string/config_wifiSoftap5gChannelList",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "bool/config_wifi5ghzSupport",
+          "bool/config_wifiSaeH2eSupported",
+          "bool/config_wifi_background_scan_support",
+          "bool/config_wifi_connected_mac_randomization_supported",
+          "bool/config_wifi_fast_bss_transition_enabled",
+          "bool/config_wifi_p2p_mac_randomization_supported",
+          "bool/config_wifi_softap_acs_supported",
+          "bool/config_wifi_softap_ieee80211ac_supported",
+          "bool/config_wifi_softap_sae_supported",
+          "integer/config_wifiDelayDisconnectOnImsLostMs",
+          "string/config_wifiSoftap2gChannelList",
+          "string/config_wifiSoftap5gChannelList",
+          "string/config_wifiSoftap60gChannelList",
+          "string/config_wifiSoftap6gChannelList",
+          "string/config_wifi_random_mac_oui",
+          "string/config_wifi_tcp_buffers"
+        ]
+      },
+      {
+        "partition": "vendor",
+        "runtime_path": "/vendor/overlay/WifiResMainlineOverlay/WifiResMainlineOverlay.apk",
+        "package": "com.android.wifi.mainline.resources.overlay",
+        "targetPackage": "com.google.android.wifi.resources",
+        "priority": 0,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 16,
+        "sample_resources": "bool/config_wifi5ghzSupport;bool/config_wifiSaeH2eSupported;bool/config_wifi_background_scan_support;bool/config_wifi_connected_mac_randomization_supported;bool/config_wifi_fast_bss_transition_enabled;bool/config_wifi_p2p_mac_randomization_supported;bool/config_wifi_softap_acs_supported;bool/config_wifi_softap_ieee80211ac_supported;bool/config_wifi_softap_sae_supported;integer/config_wifiDelayDisconnectOnImsLostMs;string/config_wifiSoftap2gChannelList;string/config_wifiSoftap5gChannelList",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "bool/config_wifi5ghzSupport",
+          "bool/config_wifiSaeH2eSupported",
+          "bool/config_wifi_background_scan_support",
+          "bool/config_wifi_connected_mac_randomization_supported",
+          "bool/config_wifi_fast_bss_transition_enabled",
+          "bool/config_wifi_p2p_mac_randomization_supported",
+          "bool/config_wifi_softap_acs_supported",
+          "bool/config_wifi_softap_ieee80211ac_supported",
+          "bool/config_wifi_softap_sae_supported",
+          "integer/config_wifiDelayDisconnectOnImsLostMs",
+          "string/config_wifiSoftap2gChannelList",
+          "string/config_wifiSoftap5gChannelList",
+          "string/config_wifiSoftap60gChannelList",
+          "string/config_wifiSoftap6gChannelList",
+          "string/config_wifi_random_mac_oui",
+          "string/config_wifi_tcp_buffers"
+        ]
+      }
+    ],
+    "com.android.wifi.resources.overlay": [
+      {
+        "partition": "product",
+        "runtime_path": "/product/overlay/WifiResOverlay/WifiResOverlay.apk",
+        "package": "com.android.wifi.resources.overlay",
+        "targetPackage": "com.android.wifi.resources",
+        "priority": 0,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 16,
+        "sample_resources": "bool/config_wifi5ghzSupport;bool/config_wifiSaeH2eSupported;bool/config_wifi_background_scan_support;bool/config_wifi_connected_mac_randomization_supported;bool/config_wifi_fast_bss_transition_enabled;bool/config_wifi_p2p_mac_randomization_supported;bool/config_wifi_softap_acs_supported;bool/config_wifi_softap_ieee80211ac_supported;bool/config_wifi_softap_sae_supported;integer/config_wifiDelayDisconnectOnImsLostMs;string/config_wifiSoftap2gChannelList;string/config_wifiSoftap5gChannelList",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "bool/config_wifi5ghzSupport",
+          "bool/config_wifiSaeH2eSupported",
+          "bool/config_wifi_background_scan_support",
+          "bool/config_wifi_connected_mac_randomization_supported",
+          "bool/config_wifi_fast_bss_transition_enabled",
+          "bool/config_wifi_p2p_mac_randomization_supported",
+          "bool/config_wifi_softap_acs_supported",
+          "bool/config_wifi_softap_ieee80211ac_supported",
+          "bool/config_wifi_softap_sae_supported",
+          "integer/config_wifiDelayDisconnectOnImsLostMs",
+          "string/config_wifiSoftap2gChannelList",
+          "string/config_wifiSoftap5gChannelList",
+          "string/config_wifiSoftap60gChannelList",
+          "string/config_wifiSoftap6gChannelList",
+          "string/config_wifi_random_mac_oui",
+          "string/config_wifi_tcp_buffers"
+        ]
+      },
+      {
+        "partition": "vendor",
+        "runtime_path": "/vendor/overlay/WifiResOverlay/WifiResOverlay.apk",
+        "package": "com.android.wifi.resources.overlay",
+        "targetPackage": "com.android.wifi.resources",
+        "priority": 0,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 16,
+        "sample_resources": "bool/config_wifi5ghzSupport;bool/config_wifiSaeH2eSupported;bool/config_wifi_background_scan_support;bool/config_wifi_connected_mac_randomization_supported;bool/config_wifi_fast_bss_transition_enabled;bool/config_wifi_p2p_mac_randomization_supported;bool/config_wifi_softap_acs_supported;bool/config_wifi_softap_ieee80211ac_supported;bool/config_wifi_softap_sae_supported;integer/config_wifiDelayDisconnectOnImsLostMs;string/config_wifiSoftap2gChannelList;string/config_wifiSoftap5gChannelList",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "bool/config_wifi5ghzSupport",
+          "bool/config_wifiSaeH2eSupported",
+          "bool/config_wifi_background_scan_support",
+          "bool/config_wifi_connected_mac_randomization_supported",
+          "bool/config_wifi_fast_bss_transition_enabled",
+          "bool/config_wifi_p2p_mac_randomization_supported",
+          "bool/config_wifi_softap_acs_supported",
+          "bool/config_wifi_softap_ieee80211ac_supported",
+          "bool/config_wifi_softap_sae_supported",
+          "integer/config_wifiDelayDisconnectOnImsLostMs",
+          "string/config_wifiSoftap2gChannelList",
+          "string/config_wifiSoftap5gChannelList",
+          "string/config_wifiSoftap60gChannelList",
+          "string/config_wifiSoftap6gChannelList",
+          "string/config_wifi_random_mac_oui",
+          "string/config_wifi_tcp_buffers"
+        ]
+      }
+    ],
+    "com.mediatek.FrameworkResOverlayExt": [
+      {
+        "partition": "product",
+        "runtime_path": "/product/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk",
+        "package": "com.mediatek.FrameworkResOverlayExt",
+        "targetPackage": "android",
+        "priority": 2,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 7,
+        "sample_resources": "array/config_autoBrightnessLcdBacklightValues;array/config_autoBrightnessLevels;bool/config_automatic_brightness_available;bool/config_enableWifiDisplay;bool/config_suspendWhenScreenOffDueToProximity;integer/config_defaultPeakRefreshRate;integer/config_defaultRefreshRate",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "array/config_autoBrightnessLcdBacklightValues",
+          "array/config_autoBrightnessLevels",
+          "bool/config_automatic_brightness_available",
+          "bool/config_enableWifiDisplay",
+          "bool/config_suspendWhenScreenOffDueToProximity",
+          "integer/config_defaultPeakRefreshRate",
+          "integer/config_defaultRefreshRate"
+        ]
+      },
+      {
+        "partition": "vendor",
+        "runtime_path": "/vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk",
+        "package": "com.mediatek.FrameworkResOverlayExt",
+        "targetPackage": "android",
+        "priority": 2,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 7,
+        "sample_resources": "array/config_autoBrightnessLcdBacklightValues;array/config_autoBrightnessLevels;bool/config_automatic_brightness_available;bool/config_enableWifiDisplay;bool/config_suspendWhenScreenOffDueToProximity;integer/config_defaultPeakRefreshRate;integer/config_defaultRefreshRate",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "array/config_autoBrightnessLcdBacklightValues",
+          "array/config_autoBrightnessLevels",
+          "bool/config_automatic_brightness_available",
+          "bool/config_enableWifiDisplay",
+          "bool/config_suspendWhenScreenOffDueToProximity",
+          "integer/config_defaultPeakRefreshRate",
+          "integer/config_defaultRefreshRate"
+        ]
+      }
+    ],
+    "com.mediatek.MtkSettingsResOverlay": [
+      {
+        "partition": "product",
+        "runtime_path": "/product/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk",
+        "package": "com.mediatek.MtkSettingsResOverlay",
+        "targetPackage": "com.android.settings",
+        "priority": 1,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 0,
+        "sample_resources": "",
+        "duplicate_package_count": 2,
+        "all_resources": []
+      },
+      {
+        "partition": "vendor",
+        "runtime_path": "/vendor/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk",
+        "package": "com.mediatek.MtkSettingsResOverlay",
+        "targetPackage": "com.android.settings",
+        "priority": 1,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 0,
+        "sample_resources": "",
+        "duplicate_package_count": 2,
+        "all_resources": []
+      }
+    ],
+    "com.mediatek.SettingsProviderResOverlay": [
+      {
+        "partition": "product",
+        "runtime_path": "/product/overlay/SettingsProviderResOverlay/SettingsProviderResOverlay.apk",
+        "package": "com.mediatek.SettingsProviderResOverlay",
+        "targetPackage": "com.android.providers.settings",
+        "priority": 1,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 0,
+        "sample_resources": "",
+        "duplicate_package_count": 2,
+        "all_resources": []
+      },
+      {
+        "partition": "vendor",
+        "runtime_path": "/vendor/overlay/SettingsProviderResOverlay/SettingsProviderResOverlay.apk",
+        "package": "com.mediatek.SettingsProviderResOverlay",
+        "targetPackage": "com.android.providers.settings",
+        "priority": 1,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 0,
+        "sample_resources": "",
+        "duplicate_package_count": 2,
+        "all_resources": []
+      }
+    ],
+    "com.mediatek.cellbroadcastuiresoverlay": [
+      {
+        "partition": "product",
+        "runtime_path": "/product/overlay/CellbroadcastUIResOverlay/CellbroadcastUIResOverlay.apk",
+        "package": "com.mediatek.cellbroadcastuiresoverlay",
+        "targetPackage": "com.android.cellbroadcastreceiver.module",
+        "priority": 0,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 1,
+        "sample_resources": "array/additional_cbs_channels_strings",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "array/additional_cbs_channels_strings"
+        ]
+      },
+      {
+        "partition": "vendor",
+        "runtime_path": "/vendor/overlay/CellbroadcastUIResOverlay/CellbroadcastUIResOverlay.apk",
+        "package": "com.mediatek.cellbroadcastuiresoverlay",
+        "targetPackage": "com.android.cellbroadcastreceiver.module",
+        "priority": 0,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 1,
+        "sample_resources": "array/additional_cbs_channels_strings",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "array/additional_cbs_channels_strings"
+        ]
+      }
+    ],
+    "com.mediatek.frameworkresoverlay": [
+      {
+        "partition": "product",
+        "runtime_path": "/product/overlay/FrameworkResOverlay/FrameworkResOverlay.apk",
+        "package": "com.mediatek.frameworkresoverlay",
+        "targetPackage": "android",
+        "priority": 1,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 16,
+        "sample_resources": "array/config_availableColorModes;array/config_biometric_sensors;bool/config_dozeAfterScreenOff;bool/config_powerDecoupleAutoSuspendModeFromDisplay;bool/config_powerDecoupleInteractiveModeFromDisplay;bool/config_showNavigationBar;bool/config_supportsCamToggle;bool/config_supportsMicToggle;dimen/config_screenBrightnessSettingDefaultFloat;dimen/config_screenBrightnessSettingMaximumFloat;dimen/config_screenBrightnessSettingMinimumFloat;integer/config_num_physical_slots",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "array/config_availableColorModes",
+          "array/config_biometric_sensors",
+          "bool/config_dozeAfterScreenOff",
+          "bool/config_powerDecoupleAutoSuspendModeFromDisplay",
+          "bool/config_powerDecoupleInteractiveModeFromDisplay",
+          "bool/config_showNavigationBar",
+          "bool/config_supportsCamToggle",
+          "bool/config_supportsMicToggle",
+          "dimen/config_screenBrightnessSettingDefaultFloat",
+          "dimen/config_screenBrightnessSettingMaximumFloat",
+          "dimen/config_screenBrightnessSettingMinimumFloat",
+          "integer/config_num_physical_slots",
+          "integer/config_screenBrightnessDoze",
+          "integer/config_shortPressOnPowerBehavior",
+          "string/config_dozeComponent",
+          "xml/power_profile"
+        ]
+      },
+      {
+        "partition": "vendor",
+        "runtime_path": "/vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk",
+        "package": "com.mediatek.frameworkresoverlay",
+        "targetPackage": "android",
+        "priority": 1,
+        "cert_sha256_16": "c9009d01ebf9f5d0",
+        "resource_count": 16,
+        "sample_resources": "array/config_availableColorModes;array/config_biometric_sensors;bool/config_dozeAfterScreenOff;bool/config_powerDecoupleAutoSuspendModeFromDisplay;bool/config_powerDecoupleInteractiveModeFromDisplay;bool/config_showNavigationBar;bool/config_supportsCamToggle;bool/config_supportsMicToggle;dimen/config_screenBrightnessSettingDefaultFloat;dimen/config_screenBrightnessSettingMaximumFloat;dimen/config_screenBrightnessSettingMinimumFloat;integer/config_num_physical_slots",
+        "duplicate_package_count": 2,
+        "all_resources": [
+          "array/config_availableColorModes",
+          "array/config_biometric_sensors",
+          "bool/config_dozeAfterScreenOff",
+          "bool/config_powerDecoupleAutoSuspendModeFromDisplay",
+          "bool/config_powerDecoupleInteractiveModeFromDisplay",
+          "bool/config_showNavigationBar",
+          "bool/config_supportsCamToggle",
+          "bool/config_supportsMicToggle",
+          "dimen/config_screenBrightnessSettingDefaultFloat",
+          "dimen/config_screenBrightnessSettingMaximumFloat",
+          "dimen/config_screenBrightnessSettingMinimumFloat",
+          "integer/config_num_physical_slots",
+          "integer/config_screenBrightnessDoze",
+          "integer/config_shortPressOnPowerBehavior",
+          "string/config_dozeComponent",
+          "xml/power_profile"
+        ]
+      }
+    ]
+  },
+  "bootanimations": [
+    {
+      "path": "/system/media/bootanimation.zip",
+      "size_bytes": 17331071,
+      "entry_count": 482,
+      "desc_txt": "1080 2408 60\nc 0 0 part0 #000000\n",
+      "non_stored_compressed_entries_count": 0,
+      "non_stored_sample": []
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+category,key,values,conflict,occurrences,sources,finding,recommended_action,regression_risk
+art_dexopt,dalvik.vm.appimageformat,lz4,NO,2,/system/build.prop:266=lz4; [vendor_ramdisk]/prop.default:94=lz4,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dex2oat-Xms,64m,NO,2,/system/build.prop:261=64m; [vendor_ramdisk]/prop.default:88=64m,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dex2oat-Xmx,512m,NO,2,/system/build.prop:262=512m; [vendor_ramdisk]/prop.default:89=512m,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dex2oat-max-image-block-size,524288,NO,2,/system/build.prop:284=524288; [vendor_ramdisk]/prop.default:112=524288,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dex2oat-minidebuginfo,true,NO,2,/system/build.prop:286=true; [vendor_ramdisk]/prop.default:114=true,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dex2oat-resolve-startup-strings,true,NO,2,/system/build.prop:283=true; [vendor_ramdisk]/prop.default:111=true,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dex2oat-updatable-bcp-packages-file,/system/etc/updatable-bcp-packages.txt,NO,1,[vendor_ramdisk]/prop.default:110=/system/etc/updatable-bcp-packages.txt,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dex2oat64.enabled,true,NO,1,/vendor/build.prop:629=true,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dexopt.secondary,true,NO,2,/system/build.prop:264=true; [vendor_ramdisk]/prop.default:92=true,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.dexopt.thermal-cutoff,2,NO,2,/system/build.prop:265=2; [vendor_ramdisk]/prop.default:93=2,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.heapgrowthlimit,256m,NO,1,/vendor/build.prop:620=256m,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.heapmaxfree,8m,NO,1,/vendor/build.prop:295=8m,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.heapminfree,512k,NO,1,/vendor/build.prop:296=512k,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.heapsize,512m,NO,1,/vendor/build.prop:621=512m,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.heaptargetutilization,0.75,NO,1,/vendor/build.prop:297=0.75,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.image-dex2oat-Xms,64m,NO,2,/system/build.prop:259=64m; [vendor_ramdisk]/prop.default:86=64m,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.image-dex2oat-Xmx,64m,NO,2,/system/build.prop:260=64m; [vendor_ramdisk]/prop.default:87=64m,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.image-dex2oat-filter,extract,NO,1,[vendor_ramdisk]/prop.default:79=extract,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.isa.arm.features,default,NO,3,/vendor/build.prop:39=default; /vendor/build.prop:212=default; [vendor_ramdisk]/prop.default:162=default,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.isa.arm.variant,cortex-a55,NO,3,/vendor/build.prop:38=cortex-a55; /vendor/build.prop:211=cortex-a55; [vendor_ramdisk]/prop.default:161=cortex-a55,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.isa.arm64.features,default,NO,3,/vendor/build.prop:37=default; /vendor/build.prop:210=default; [vendor_ramdisk]/prop.default:160=default,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.isa.arm64.variant,cortex-a55,NO,3,/vendor/build.prop:36=cortex-a55; /vendor/build.prop:209=cortex-a55; [vendor_ramdisk]/prop.default:159=cortex-a55,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.lockprof.threshold,500,NO,1,[vendor_ramdisk]/prop.default:78=500,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.madvise.artfile.size,4294967295,NO,2,/system/build.prop:289=4294967295; [vendor_ramdisk]/prop.default:118=4294967295,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.madvise.odexfile.size,104857600,NO,2,/system/build.prop:288=104857600; [vendor_ramdisk]/prop.default:117=104857600,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.madvise.vdexfile.size,104857600,NO,2,/system/build.prop:287=104857600; [vendor_ramdisk]/prop.default:116=104857600,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.minidebuginfo,true,NO,2,/system/build.prop:285=true; [vendor_ramdisk]/prop.default:113=true,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.mtk-stack-trace-file,/data/anr/mtk_traces.txt,NO,1,/vendor/build.prop:290=/data/anr/mtk_traces.txt,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.ps-min-first-save-ms,150000,NO,1,/system/build.prop:255=150000,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.usap_pool_enabled,false,NO,1,/system/build.prop:290=false,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.usap_pool_refill_delay_ms,3000,NO,1,/system/build.prop:294=3000,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.usap_pool_size_max,3,NO,1,/system/build.prop:292=3,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.usap_pool_size_min,1,NO,1,/system/build.prop:293=1,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.usap_refill_threshold,1,NO,1,/system/build.prop:291=1,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.useartservice,true,NO,1,/system/build.prop:295=true,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.usejit,true,NO,2,/system/build.prop:263=true; [vendor_ramdisk]/prop.default:90=true,Retain (standard baseline),RETAIN,low
+art_dexopt,dalvik.vm.usejitprofiles,true,NO,1,[vendor_ramdisk]/prop.default:91=true,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.auto_latch_unsignaled,false,NO,1,/system/build.prop:353=false,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.disable_backpressure,1,NO,1,/vendor/build.prop:139=1,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.early.app.duration,20000000,NO,1,/system/build.prop:347=20000000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.early.sf.duration,27600000,NO,1,/system/build.prop:346=27600000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.earlyGl.app.duration,20000000,NO,1,/system/build.prop:349=20000000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.earlyGl.sf.duration,27600000,NO,1,/system/build.prop:348=27600000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.enable_gl_backpressure,0,NO,1,/system/build.prop:351=0,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.enable_hwc_vds,0,NO,1,/vendor/build.prop:239=0,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.enable_transaction_tracing,false,NO,1,/system/build.prop:355=false,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.frame_rate_multiple_threshold,120,NO,1,/product/etc/build.prop:57=120,ROG Phone 6D 120Hz+ threshold on POCO M5 90Hz IPS LCD,REVIEW_REMOVE,low
+display_surfaceflinger,debug.sf.high_fps.early.app.duration,11111110,NO,1,/vendor/build.prop:243=11111110,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.high_fps.early.sf.duration,16666665,NO,1,/vendor/build.prop:242=16666665,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.high_fps.earlyGl.app.duration,11111110,NO,1,/vendor/build.prop:245=11111110,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.high_fps.earlyGl.sf.duration,16666665,NO,1,/vendor/build.prop:244=16666665,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.high_fps.hwc.min.duration,17000000,NO,1,/vendor/build.prop:246=17000000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.high_fps.late.app.duration,11111110,NO,1,/vendor/build.prop:241=11111110,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.high_fps.late.sf.duration,16666665,NO,1,/vendor/build.prop:240=16666665,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.hwc.min.duration,23000000,NO,1,/system/build.prop:350=23000000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.latch_unsignaled,true,NO,1,/system/build.prop:352=true,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.late.app.duration,20000000,NO,1,/system/build.prop:345=20000000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.late.sf.duration,27600000,NO,1,/system/build.prop:344=27600000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.predict_hwc_composition_strategy,0,NO,1,/system/build.prop:354=0,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.region_sampling_period_ns,200000000,NO,1,/vendor/build.prop:667=200000000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.region_sampling_timer_timeout_ns,200000000,NO,1,/vendor/build.prop:666=200000000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.treat_170m_as_sRGB,1,NO,1,/vendor/build.prop:686=1,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,debug.sf.use_phase_offsets_as_durations,1,NO,1,/system/build.prop:343=1,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,persist.sys.autofps.mode,1,NO,1,/product/etc/build.prop:53=1,Retain (standard baseline),RETAIN,low
+xiaomi_millet_freezer,persist.sys.brightmillet.enable,true,NO,1,/vendor/build.prop:688=true,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,persist.sys.fpsctrl.enable,1,NO,1,/product/etc/build.prop:52=1,Retain (standard baseline),RETAIN,low
+xiaomi_millet_freezer,persist.sys.millet.handshake,true,NO,1,/vendor/build.prop:689=true,Xiaomi Millet freezer enabled alongside ASUS ROG AsusFreezer/AsusOptiFlex (potential dual-freezer contention),DOCUMENT_RUNTIME_TEST,medium
+xiaomi_millet_freezer,persist.sys.millet.newversion,true,NO,1,/vendor/build.prop:690=true,Xiaomi Millet freezer enabled alongside ASUS ROG AsusFreezer/AsusOptiFlex (potential dual-freezer contention),DOCUMENT_RUNTIME_TEST,medium
+memory_lmk,persist.sys.minfree_6g,"73728,92160,110592,340000,1282868,1677312",NO,1,"/vendor/build.prop:315=73728,92160,110592,340000,1282868,1677312",Retain (standard baseline),RETAIN,low
+memory_lmk,persist.sys.minfree_8g,"73728,92160,110592,340000,1677312,2064384",NO,1,"/vendor/build.prop:316=73728,92160,110592,340000,1677312,2064384",Retain (standard baseline),RETAIN,low
+memory_lmk,persist.sys.minfree_def,"73728,92160,110592,340000,510000,645120",NO,1,"/vendor/build.prop:314=73728,92160,110592,340000,510000,645120",Retain (standard baseline),RETAIN,low
+xiaomi_millet_freezer,persist.sys.powmillet.enable,true,NO,1,/vendor/build.prop:687=true,Xiaomi Millet freezer enabled alongside ASUS ROG AsusFreezer/AsusOptiFlex (potential dual-freezer contention),DOCUMENT_RUNTIME_TEST,medium
+thermal_charging,persist.sys.thermal_policy_update,1,NO,1,/product/etc/build.prop:54=1,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.ab-ota,speed-profile,NO,2,/system/build.prop:279=speed-profile; [vendor_ramdisk]/prop.default:106=speed-profile,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.bg-dexopt,speed-profile,NO,2,/system/build.prop:278=speed-profile; [vendor_ramdisk]/prop.default:105=speed-profile,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.boot-after-mainline-update,verify,NO,1,/system/build.prop:271=verify,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.boot-after-ota,extract | verify,YES,2,/system/build.prop:269=verify; [vendor_ramdisk]/prop.default:97=extract,"Conflicting values across partitions/blocks: ['extract', 'verify']",RESOLVE_CONFLICT,medium
+art_dexopt,pm.dexopt.cmdline,verify,NO,2,/system/build.prop:281=verify; [vendor_ramdisk]/prop.default:108=verify,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.first-boot,extract | verify,YES,2,/system/build.prop:268=verify; [vendor_ramdisk]/prop.default:96=extract,"Conflicting values across partitions/blocks: ['extract', 'verify']",RESOLVE_CONFLICT,medium
+art_dexopt,pm.dexopt.inactive,verify,NO,2,/system/build.prop:280=verify; [vendor_ramdisk]/prop.default:107=verify,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.install,speed-profile,NO,2,/system/build.prop:272=speed-profile; [vendor_ramdisk]/prop.default:99=speed-profile,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.install-bulk,speed-profile,NO,2,/system/build.prop:274=speed-profile; [vendor_ramdisk]/prop.default:101=speed-profile,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.install-bulk-downgraded,verify,NO,2,/system/build.prop:276=verify; [vendor_ramdisk]/prop.default:103=verify,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.install-bulk-secondary,verify,NO,2,/system/build.prop:275=verify; [vendor_ramdisk]/prop.default:102=verify,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.install-bulk-secondary-downgraded,extract,NO,2,/system/build.prop:277=extract; [vendor_ramdisk]/prop.default:104=extract,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.install-fast,skip,NO,2,/system/build.prop:273=skip; [vendor_ramdisk]/prop.default:100=skip,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.post-boot,extract,NO,2,/system/build.prop:270=extract; [vendor_ramdisk]/prop.default:98=extract,Retain (standard baseline),RETAIN,low
+art_dexopt,pm.dexopt.shared,speed,NO,2,/system/build.prop:282=speed; [vendor_ramdisk]/prop.default:109=speed,Retain (standard baseline),RETAIN,low
+memory_lmk,ro.config.per_app_memcg,false,NO,1,/system/build.prop:299=false,Retain (standard baseline),RETAIN,low
+scheduler_boost,ro.iorapd.enable,false | true,YES,2,/system/build.prop:207=false; [vendor_ramdisk]/prop.default:115=true,"Conflicting values across partitions/blocks: ['false', 'true']",RESOLVE_CONFLICT,medium
+memory_lmk,ro.lmk.kill_timeout_ms,100,NO,1,/vendor/build.prop:313=100,Retain (standard baseline),RETAIN,low
+memory_lmk,ro.lmk.low,1000,NO,1,/vendor/build.prop:312=1000,Retain (standard baseline),RETAIN,low
+memory_lmk,ro.lmk.psi_complete_stall_ms,35,NO,1,/vendor/build.prop:306=35,Retain (standard baseline),RETAIN,low
+memory_lmk,ro.lmk.psi_partial_stall_ms,35,NO,1,/vendor/build.prop:307=35,Retain (standard baseline),RETAIN,low
+memory_lmk,ro.lmk.swap_free_low_percentage,10,NO,1,/vendor/build.prop:308=10,Retain (standard baseline),RETAIN,low
+memory_lmk,ro.lmk.swap_util_max,90,NO,1,/vendor/build.prop:311=90,Retain (standard baseline),RETAIN,low
+memory_lmk,ro.lmk.thrashing_limit,30,NO,1,/vendor/build.prop:309=30,Retain (standard baseline),RETAIN,low
+memory_lmk,ro.lmk.thrashing_limit_decay,50,NO,1,/vendor/build.prop:310=50,Retain (standard baseline),RETAIN,low
+scheduler_boost,ro.mtk_perf_fast_start_win,1,NO,1,/system/build.prop:200=1,Retain (standard baseline),RETAIN,low
+scheduler_boost,ro.mtk_perf_response_time,1,NO,1,/system/build.prop:201=1,Retain (standard baseline),RETAIN,low
+scheduler_boost,ro.mtk_perf_simple_start_win,1,NO,1,/system/build.prop:199=1,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,ro.surface_flinger.enable_frame_rate_override,0 | false,YES,2,/product/etc/build.prop:58=0; /vendor/build.prop:634=false,"Conflicting values across partitions/blocks: ['0', 'false']",RESOLVE_CONFLICT,medium
+display_surfaceflinger,ro.surface_flinger.force_hwc_copy_for_virtual_displays,true,NO,1,/vendor/build.prop:159=true,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,ro.surface_flinger.has_HDR_display,false,NO,1,/vendor/build.prop:317=false,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,ro.surface_flinger.max_frame_buffer_acquired_buffers,6,NO,1,/vendor/build.prop:160=6,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,ro.surface_flinger.primary_display_orientation,ORIENTATION_0,NO,1,/vendor/build.prop:158=ORIENTATION_0,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,ro.surface_flinger.protected_contents,true,NO,1,/vendor/build.prop:238=true,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,ro.surface_flinger.set_idle_timer_ms,1500 | 3000,YES,2,/product/etc/build.prop:55=1500; /vendor/build.prop:678=3000,"Conflicting values across partitions/blocks: ['1500', '3000']",RESOLVE_CONFLICT,medium
+display_surfaceflinger,ro.surface_flinger.set_touch_timer_ms,1500 | 3000,YES,2,/product/etc/build.prop:56=1500; /vendor/build.prop:677=3000,"Conflicting values across partitions/blocks: ['1500', '3000']",RESOLVE_CONFLICT,medium
+display_surfaceflinger,ro.surface_flinger.use_content_detection_for_refresh_rate,true,NO,1,/vendor/build.prop:676=true,Retain (standard baseline),RETAIN,low
+hardware_info_spoof,ro.vendor.cpufreq,Mediatek Helio G99 (6nm),NO,1,/vendor/build.prop:713=Mediatek Helio G99 (6nm),Retain (standard baseline),RETAIN,low
+display_surfaceflinger,ro.vendor.fps.switch.default,true,NO,1,/vendor/build.prop:675=true,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,ro.vendor.idle_fps,60,NO,1,/vendor/build.prop:684=60,Retain (standard baseline),RETAIN,low
+hardware_info_spoof,ro.vendor.memsize,8 GB,NO,1,/vendor/build.prop:715=8 GB,Hardcoded '8 GB' UI display string in vendor/build.prop:715 (POCO M5 ships in 4GB/6GB RAM variants),REVIEW_REMOVE,low
+thermal_charging,ro.vendor.mtk_fast_charging_support,1,NO,1,/vendor/build.prop:618=1,Retain (standard baseline),RETAIN,low
+thermal_charging,ro.vendor.mtk_thermal_2_0,1,NO,1,/vendor/build.prop:626=1,Retain (standard baseline),RETAIN,low
+art_dexopt,ro.zygote.preload.enable,0,NO,1,/system/build.prop:189=0,Retain (standard baseline),RETAIN,low
+scheduler_boost,vendor.boostfwk.display60,1,NO,1,/system/build.prop:110=1,Retain (standard baseline),RETAIN,low
+scheduler_boost,vendor.boostfwk.frameidentify.option,0,NO,1,/system/build.prop:108=0,Retain (standard baseline),RETAIN,low
+scheduler_boost,vendor.boostfwk.log.enable,0,NO,1,/system/build.prop:102=0,Retain (standard baseline),RETAIN,low
+scheduler_boost,vendor.boostfwk.option,1,NO,1,/system/build.prop:104=1,Retain (standard baseline),RETAIN,low
+scheduler_boost,vendor.boostfwk.scrollidentify.option,1,NO,1,/system/build.prop:106=1,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy,0,NO,1,/vendor/build.prop:267=0,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.base_min_bl,310,NO,1,/vendor/build.prop:250=310,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.hw_comp_suspend,1,NO,1,/vendor/build.prop:253=1,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.hw_hfr_suspend,1,NO,1,/vendor/build.prop:254=1,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.lowbound_uclamp_min,165,NO,1,/vendor/build.prop:258=165,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.max_correct_offset,150,NO,1,/vendor/build.prop:248=150,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.min_120,165,NO,1,/vendor/build.prop:262=165,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.min_30_mml,165,NO,1,/vendor/build.prop:257=165,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.min_60,130,NO,1,/vendor/build.prop:260=130,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.min_60_mml,165,NO,1,/vendor/build.prop:256=165,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.min_90,165,NO,1,/vendor/build.prop:261=165,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.min_boost,165,NO,1,/vendor/build.prop:263=165,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.power_down_120,300000,NO,1,/vendor/build.prop:265=300000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.power_up_120,-300000,NO,1,/vendor/build.prop:264=-300000,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.re_hfr,0,NO,1,/vendor/build.prop:266=0,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.rt_bl_min,300,NO,1,/vendor/build.prop:249=300,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.sf_cpu_thres,290,NO,1,/vendor/build.prop:251=290,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.upbound_uclamp_max_ll,262,NO,1,/vendor/build.prop:252=262,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.upbound_uclamp_min,350,NO,1,/vendor/build.prop:247=350,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.upbound_uclamp_ret_sys,210,NO,1,/vendor/build.prop:259=210,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.cpupolicy.xgf_min,25,NO,1,/vendor/build.prop:255=25,Retain (standard baseline),RETAIN,low
+display_surfaceflinger,vendor.debug.sf.latch_unsignaled,1,NO,1,/vendor/build.prop:655=1,Retain (standard baseline),RETAIN,low

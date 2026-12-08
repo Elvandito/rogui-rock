@@ -1,0 +1,1230 @@
+{
+  "kernel_banners": [
+    "Linux version 5.10.198-android12-9-00085-g226a9632f13d-ab11136126 (build-user@build-host) (Android (7284624, based on r416183b) clang version 12.0.5 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf2016289302412d708641d52d2f7ee), LLD 12.0.5 (/buildbot/src/android/llvm-toolchain/out/llvm-project/lld c935d99d7cf2016289302412d708641d52d2f7ee)) #1 SMP PREEMPT Wed Nov 22 14:16:37 UTC 2023"
+  ],
+  "kernel_ksu_indicators": [
+    "4checksum",
+    "Checksum",
+    "__skb_checksum_complete",
+    "checksum",
+    "checksum.",
+    "checksumming",
+    "chksum",
+    "chksum_offset",
+    "compress_chksum",
+    "hksu",
+    "hksum",
+    "hksum16",
+    "hksum32",
+    "inode_checksum",
+    "journal_checksum",
+    "ksum",
+    "nf_conntrack_checksum",
+    "nojournal_checksum",
+    "rx-checksum",
+    "sb_checksum",
+    "skb_checksum",
+    "skb_checksum_help",
+    "tx-checksum-fcoe-crc",
+    "tx-checksum-ip-generic",
+    "tx-checksum-ipv4",
+    "tx-checksum-ipv6",
+    "tx-checksum-sctp",
+    "utbl_chksum"
+  ],
+  "vendor_boot_header": {
+    "header_version": 4,
+    "header_size": 2128,
+    "page_size": 4096,
+    "kernel_addr": "0x40000000",
+    "ramdisk_addr": "0x66f00000",
+    "tags_addr": "0x47c80000",
+    "dtb_addr": "0x47c80000",
+    "vendor_ramdisk_size": 50595398,
+    "dtb_size": 197217,
+    "board_name": "",
+    "cmdline": "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive",
+    "bootconfig_size": 0,
+    "bootconfig": "",
+    "vendor_ramdisk_table": [
+      {
+        "index": 0,
+        "ramdisk_size": 50595398,
+        "ramdisk_offset": 0,
+        "ramdisk_type": 1,
+        "ramdisk_name": "",
+        "board_id_nonzero": []
+      }
+    ],
+    "first_stage_avb_keys": []
+  },
+  "kernel_module_vermagics": {
+    "5.10.101-perf-android12-9-00866-g9f4696fdbc7e SMP preempt mod_unload modversions aarch64": {
+      "count": 193,
+      "sample_files": [
+        "[vendor_ramdisk]/lib/modules/8250_mtk.ko",
+        "[vendor_ramdisk]/lib/modules/adapter_class.ko",
+        "[vendor_ramdisk]/lib/modules/aee_aed.ko",
+        "[vendor_ramdisk]/lib/modules/aee_hangdet.ko",
+        "[vendor_ramdisk]/lib/modules/aee_rs.ko"
+      ]
+    },
+    "5.10.168-perf-android12-9-gfcae2acd95a4 SMP preempt mod_unload modversions aarch64": {
+      "count": 2,
+      "sample_files": [
+        "[vendor_ramdisk]/lib/modules/flashlight.ko",
+        "[vendor_ramdisk]/lib/modules/flashlights-led191.ko"
+      ]
+    },
+    "5.10.198-perf-android12-9-g43b551a11afc SMP preempt mod_unload modversions aarch64": {
+      "count": 191,
+      "sample_files": [
+        "/vendor/lib/modules/zsmalloc.ko",
+        "/vendor/lib/modules/zram.ko",
+        "/vendor/lib/modules/xiaomi.ko",
+        "/vendor/lib/modules/wmt_drv.ko",
+        "/vendor/lib/modules/wmt_chrdev_wifi.ko"
+      ]
+    },
+    "5.10.168-perf-android12-9-g88973d306918 SMP preempt mod_unload modversions aarch64": {
+      "count": 7,
+      "sample_files": [
+        "/vendor/lib/modules/millet_sig.ko",
+        "/vendor/lib/modules/millet_pkg.ko",
+        "/vendor/lib/modules/millet_oem_cgroup.ko",
+        "/vendor/lib/modules/millet_hs.ko",
+        "/vendor/lib/modules/millet_core.ko"
+      ]
+    }
+  },
+  "init_summary": {
+    "rc_file_count": 269,
+    "restart_loop_risks": [
+      {
+        "name": "adbd",
+        "exec_path": "/system/bin/adbd",
+        "source": "/system/etc/init/hw/init.usb.rc",
+        "line": 15,
+        "context": "normal_boot",
+        "override": false,
+        "disabled": true,
+        "oneshot": false,
+        "class": "core",
+        "explicit_starts": [
+          "/system/etc/init/hw/init.usb.configfs.rc:18",
+          "/system/etc/init/hw/init.usb.configfs.rc:33",
+          "/system/etc/init/hw/init.usb.configfs.rc:49",
+          "/system/etc/init/hw/init.usb.configfs.rc:65",
+          "/system/etc/init/hw/init.usb.configfs.rc:81",
+          "/system/etc/init/hw/init.usb.configfs.rc:98",
+          "/system/etc/init/hw/init.usb.configfs.rc:115",
+          "/system/etc/init/hw/init.usb.configfs.rc:132",
+          "/system/etc/init/hw/init.usb.rc:46",
+          "/system/etc/init/hw/init.usb.rc:65",
+          "/system/etc/init/hw/init.usb.rc:84",
+          "/system/etc/init/hw/init.usb.rc:103",
+          "/vendor/etc/init/hw/factory_init.project.rc:39",
+          "/vendor/etc/init/hw/factory_init.rc:802",
+          "/vendor/etc/init/hw/factory_init.rc:806",
+          "/vendor/etc/init/hw/factory_init.rc:821",
+          "/vendor/etc/init/hw/init.mt6789.usb.rc:467",
+          "/vendor/etc/init/hw/init.mt6789.usb.rc:554",
+          "/vendor/etc/init/hw/init.mt6789.usb.rc:624",
+          "/vendor/etc/init/hw/meta_init.rc:324",
+          "/vendor/etc/init/hw/meta_init.rc:364",
+          "[vendor_ramdisk]/init.recovery.usb.rc:80",
+          "[vendor_ramdisk]/init.recovery.usb.rc:83",
+          "[vendor_ramdisk]/system/etc/init/hw/init.rc:125",
+          "[vendor_ramdisk]/system/etc/init/hw/init.rc:156"
+        ]
+      },
+      {
+        "name": "displayfeature",
+        "exec_path": "/system/bin/displayfeature",
+        "source": "/vendor/etc/init/hw/init.mt6789.rc",
+        "line": 1293,
+        "context": "normal_boot",
+        "override": false,
+        "disabled": false,
+        "oneshot": false,
+        "class": "late_start",
+        "explicit_starts": [
+          "/vendor/etc/init/hw/init.mt6789.rc:1302"
+        ]
+      },
+      {
+        "name": "lbs_dbg",
+        "exec_path": "/system/bin/lbs_dbg",
+        "source": "/vendor/etc/init/hw/init.connectivity.common.rc",
+        "line": 54,
+        "context": "normal_boot",
+        "override": false,
+        "disabled": false,
+        "oneshot": false,
+        "class": "main",
+        "explicit_starts": []
+      },
+      {
+        "name": "loghidlsysservice",
+        "exec_path": "/system/bin/loghidlsysservice",
+        "source": "/vendor/etc/init/hw/init.mt6789.rc",
+        "line": 1119,
+        "context": "normal_boot",
+        "override": false,
+        "disabled": true,
+        "oneshot": false,
+        "class": "main",
+        "explicit_starts": [
+          "/system_ext/etc/init/loghidlsysservice.rc:9",
+          "/vendor/etc/init/hw/init.mt6789.rc:1147"
+        ]
+      }
+    ],
+    "undefined_service_starts": [
+      {
+        "service": "aee_aedv",
+        "callers": [
+          "/vendor/etc/init/hw/init.aee.rc:9"
+        ]
+      },
+      {
+        "service": "aee_aedv64",
+        "callers": [
+          "/vendor/etc/init/hw/init.aee.rc:10"
+        ]
+      },
+      {
+        "service": "aeev_set_last_shutdown",
+        "callers": [
+          "/vendor/etc/init/hw/init.aee.rc:26"
+        ]
+      },
+      {
+        "service": "audio_amp_cal",
+        "callers": [
+          "/system/etc/init/init.asus.sys.rc:187"
+        ]
+      },
+      {
+        "service": "audio_amp_reg_dump",
+        "callers": [
+          "/system/etc/init/init.asus.sys.rc:196"
+        ]
+      },
+      {
+        "service": "audio_proxy_service",
+        "callers": [
+          "/system/etc/init/audioserver.rc:36",
+          "/system/etc/init/audioserver.rc:43",
+          "/system/etc/init/audioserver.rc:57"
+        ]
+      },
+      {
+        "service": "audiologsizewatcher",
+        "callers": [
+          "/system/etc/init/init.asus.sys.rc:443"
+        ]
+      },
+      {
+        "service": "fidoca",
+        "callers": [
+          "/vendor/etc/init/vendor.xiaomi.hardware.mfidoca@1.0-service.rc:6"
+        ]
+      },
+      {
+        "service": "llkd-${ro.debuggable:-0}",
+        "callers": [
+          "/system/etc/init/llkd.rc:35"
+        ]
+      },
+      {
+        "service": "msensord",
+        "callers": [
+          "/vendor/etc/init/hw/init.mt6789.rc:1010",
+          "/vendor/etc/init/hw/init.mt6789.rc:1015"
+        ]
+      },
+      {
+        "service": "permission_check",
+        "callers": [
+          "/vendor/etc/init/hw/init.mt6789.rc:1011",
+          "/vendor/etc/init/hw/init.mt6789.rc:1016"
+        ]
+      },
+      {
+        "service": "saveaudio",
+        "callers": [
+          "/system/etc/init/init.asus.sys.rc:445"
+        ]
+      },
+      {
+        "service": "spm_script",
+        "callers": [
+          "/vendor/etc/init/hw/init.mt6789.rc:86"
+        ]
+      },
+      {
+        "service": "statsd",
+        "callers": [
+          "/system/etc/init/hw/init.rc:1069",
+          "/system/etc/init/hw/init.rc:1078",
+          "/system/etc/init/hw/init.rc:1087"
+        ]
+      },
+      {
+        "service": "vendor.audio-effect-hal-aidl",
+        "callers": [
+          "/system/etc/init/audioserver.rc:34",
+          "/system/etc/init/audioserver.rc:41",
+          "/system/etc/init/audioserver.rc:55"
+        ]
+      },
+      {
+        "service": "vendor.audio-hal-4-0-msd",
+        "callers": [
+          "/system/etc/init/audioserver.rc:35",
+          "/system/etc/init/audioserver.rc:42",
+          "/system/etc/init/audioserver.rc:56"
+        ]
+      },
+      {
+        "service": "vendor.audio-hal-aidl",
+        "callers": [
+          "/system/etc/init/audioserver.rc:33",
+          "/system/etc/init/audioserver.rc:40",
+          "/system/etc/init/audioserver.rc:54"
+        ]
+      }
+    ],
+    "missing_imports": [
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/odm/etc/ueventd.rc",
+        "source": "/system/etc/ueventd.rc",
+        "line": 2,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/system/etc/init/art_apex_boot_integrity.rc",
+        "source": "/system_ext/etc/init/hw/meta_init.system.rc",
+        "line": 15,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/system/etc/init/logd_e.rc",
+        "source": "/system_ext/etc/init/hw/meta_init.system.rc",
+        "line": 26,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/system/etc/init/logcatd.rc",
+        "source": "/system_ext/etc/init/hw/meta_init.system.rc",
+        "line": 27,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/system/etc/init/storagemanagerd.rc",
+        "source": "/system_ext/etc/init/hw/meta_init.system.rc",
+        "line": 28,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/system/etc/init/wait_for_keymaster.rc",
+        "source": "/system_ext/etc/init/hw/meta_init.system.rc",
+        "line": 31,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.boot-service.mtk.rc",
+        "source": "/system_ext/etc/init/hw/meta_init.system.rc",
+        "line": 38,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.boot-service.mtk-service-lazy.rc",
+        "source": "/system_ext/etc/init/hw/meta_init.system.rc",
+        "line": 39,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "factory_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/trustonic.rc",
+        "source": "/vendor/etc/init/hw/factory_init.rc",
+        "line": 10,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "factory_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.boot@1.2-service-lazy.rc",
+        "source": "/vendor/etc/init/hw/factory_init.rc",
+        "line": 17,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "factory_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/vendor.mediatek.hardware.thp@1.0-service.rc",
+        "source": "/vendor/etc/init/hw/factory_init.rc",
+        "line": 18,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "factory_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/hw/init.stnfc.rc",
+        "source": "/vendor/etc/init/hw/factory_init.rc",
+        "line": 22,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "factory_mode",
+        "type": "import",
+        "name_or_target": "/system/etc/init/art_apex_boot_integrity.rc",
+        "source": "/vendor/etc/init/hw/factory_init.rc",
+        "line": 26,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/FWUpgradeInit.rc",
+        "source": "/vendor/etc/init/hw/init.mt6789.rc",
+        "line": 7,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "init.mishow.ctl.rc",
+        "source": "/vendor/etc/init/hw/init.mt6789.rc",
+        "line": 19,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/trustonic.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 10,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.boot@1.2-service-lazy.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 15,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/aee_aedv.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 21,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/aee_aedv64.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 22,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/storageproxyd.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 23,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@3.0-service.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 24,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@3.0-service.trustonic.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 25,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 26,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.trustonic.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 27,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 28,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.lite.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 29,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.trustkernel.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 30,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.mtee.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 31,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 32,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.trustonic.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 33,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 34,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.lite.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 35,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.trustkernel.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 36,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.security.keymint-service.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 37,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/vendor.mediatek.hardware.keymanage@1.0-service.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 39,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.nfc@1.2-service-st.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 42,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/tee.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 43,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice-lazy.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 45,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.light@2.0-service-mediatek.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 46,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.light@2.0-service-mediatek-lazy.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 47,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/lights-mtk-lazy.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 49,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/merged_hal_service.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 50,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/spm_script.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 51,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/vendor.microtrust.hardware.thh@2.0-service.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 54,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/microtrust.init_thh.rc",
+        "source": "/vendor/etc/init/hw/meta_init.rc",
+        "line": 55,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.mtee.rc",
+        "source": "/vendor/etc/init/hw/meta_init.vendor.rc",
+        "line": 7,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "meta_mode",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.security.keymint-service.trustonic.rc",
+        "source": "/vendor/etc/init/hw/meta_init.vendor.rc",
+        "line": 8,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/aee_aedv.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 5,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/aee_aedv64.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 6,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/system/etc/init/logd_e.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 8,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/system/etc/init/logcatd.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 9,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/system/etc/init/storagemanagerd.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 10,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/system/etc/init/mobile_log_d.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 11,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/system/etc/init/android.system.suspend@1.0-service.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 12,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/system/etc/init/wait_for_keymaster.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 13,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/storageproxyd.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 15,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@3.0-service.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 16,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@3.0-service.trustonic.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 17,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 18,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.trustonic.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 19,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 20,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.beanpod.lite.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 21,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.trustkernel.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 22,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.0-service.mtee.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 23,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 24,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.trustonic.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 25,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 26,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.lite.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 27,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.trustkernel.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 28,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.keymaster@4.1-service.mtee.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 29,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.security.keymint-service.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 30,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.security.keymint-service.trustonic.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 31,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/vendor.mediatek.hardware.keymanage@1.0-service.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 34,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.nfc@1.2-service-st.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 37,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/tee.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 38,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice-lazy.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 40,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.light@2.0-service-mediatek.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 41,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/android.hardware.light@2.0-service-mediatek-lazy.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 42,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/lights-mtk-lazy.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 44,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/merged_hal_service.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 45,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/spm_script.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 46,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/vendor.microtrust.hardware.thh@2.0-service.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 49,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/microtrust.init_thh.rc",
+        "source": "/vendor/etc/init/hw/multi_init.rc",
+        "line": 50,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/init.factory.common.rc",
+        "source": "/vendor/etc/init/init.factory.rc",
+        "line": 3,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "normal_boot",
+        "type": "import",
+        "name_or_target": "/vendor/etc/init/init.factory.mtk.rc",
+        "source": "/vendor/etc/init/init.factory.rc",
+        "line": 5,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "recovery_or_vendor_ramdisk",
+        "type": "import",
+        "name_or_target": "/init.microtrust.rc",
+        "source": "[vendor_ramdisk]/init.recovery.mt6789.rc",
+        "line": 1,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "recovery_or_vendor_ramdisk",
+        "type": "import",
+        "name_or_target": "/init.recovery.logd.rc",
+        "source": "[vendor_ramdisk]/system/etc/init/hw/init.rc",
+        "line": 1,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "recovery_or_vendor_ramdisk",
+        "type": "import",
+        "name_or_target": "/init.recovery.ldconfig.rc",
+        "source": "[vendor_ramdisk]/system/etc/init/hw/init.rc",
+        "line": 2,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "recovery_or_vendor_ramdisk",
+        "type": "import",
+        "name_or_target": "/init.recovery.mksh.rc",
+        "source": "[vendor_ramdisk]/system/etc/init/hw/init.rc",
+        "line": 3,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "recovery_or_vendor_ramdisk",
+        "type": "import",
+        "name_or_target": "/init.recovery.usb.rc",
+        "source": "[vendor_ramdisk]/system/etc/init/hw/init.rc",
+        "line": 4,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "recovery_or_vendor_ramdisk",
+        "type": "import",
+        "name_or_target": "/init.recovery.service.rc",
+        "source": "[vendor_ramdisk]/system/etc/init/hw/init.rc",
+        "line": 5,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      },
+      {
+        "context": "recovery_or_vendor_ramdisk",
+        "type": "import",
+        "name_or_target": "/odm/etc/ueventd.rc",
+        "source": "[vendor_ramdisk]/system/etc/ueventd.rc",
+        "line": 2,
+        "status": "MISSING_IMPORT",
+        "detail": "MISSING"
+      }
+    ],
+    "duplicate_no_override": [
+      {
+        "context": "normal_boot",
+        "type": "service",
+        "name_or_target": "loghidlsysservice (/system_ext/bin/loghidlsysservice)",
+        "source": "/system_ext/etc/init/loghidlsysservice.rc",
+        "line": 3,
+        "status": "DUPLICATE_NO_OVERRIDE",
+        "detail": "class=main disabled=True oneshot=False override=False mode=0o100755"
+      },
+      {
+        "context": "normal_boot",
+        "type": "service",
+        "name_or_target": "loghidlsysservice (/system/bin/loghidlsysservice)",
+        "source": "/vendor/etc/init/hw/init.mt6789.rc",
+        "line": 1119,
+        "status": "MISSING_BINARY|RESTART_LOOP_RISK|DUPLICATE_NO_OVERRIDE",
+        "detail": "class=main disabled=True oneshot=False override=False mode=MISSING"
+      }
+    ],
+    "overrides": [
+      {
+        "context": "normal_boot",
+        "type": "service",
+        "name_or_target": "surfaceflinger (/system/bin/surfaceflinger)",
+        "source": "/system_ext/etc/init/init.hbt.rc",
+        "line": 16,
+        "status": "OVERRIDES_BASE_SERVICE",
+        "detail": "class=core animation disabled=False oneshot=False override=True mode=0o100755"
+      },
+      {
+        "context": "normal_boot",
+        "type": "service",
+        "name_or_target": "zygote (/system/bin/app_process)",
+        "source": "/system_ext/etc/init/init.hbt.rc",
+        "line": 29,
+        "status": "OVERRIDES_BASE_SERVICE",
+        "detail": "class=main disabled=False oneshot=False override=True mode=0o120755"
+      }
+    ]
+  },
+  "fstab_and_packaging_summary": {
+    "dynamic_group_max_bytes": 10173579264,
+    "dynamic_resized_sum_bytes": 8566636544,
+    "dynamic_op_list_sizes": {
+      "system": 4103729152,
+      "system_ext": 1299677184,
+      "product": 2071371776,
+      "vendor": 1091858432
+    },
+    "reconstructed_img_sizes": {
+      "system": 4103729152,
+      "system_ext": 1299677184,
+      "product": 2071371776,
+      "vendor": 1091858432
+    },
+    "sizes_match_exactly": true,
+    "updater_has_device_assert": false,
+    "updater_unchecked_raw_writes": [
+      {
+        "line": 46,
+        "statement": "package_extract_file(\"boot.img\", \"/dev/block/by-name/boot_a\");"
+      },
+      {
+        "line": 47,
+        "statement": "package_extract_file(\"boot.img\", \"/dev/block/by-name/boot_b\");"
+      },
+      {
+        "line": 49,
+        "statement": "package_extract_file(\"vendor_boot.img\", \"/dev/block/by-name/vendor_boot_a\");"
+      },
+      {
+        "line": 50,
+        "statement": "package_extract_file(\"vendor_boot.img\", \"/dev/block/by-name/vendor_boot_b\");"
+      },
+      {
+        "line": 52,
+        "statement": "package_extract_file(\"vbmeta_system.img\", \"/dev/block/by-name/vbmeta_system_a\");"
+      },
+      {
+        "line": 53,
+        "statement": "package_extract_file(\"vbmeta.img\", \"/dev/block/by-name/vbmeta_a\");"
+      },
+      {
+        "line": 54,
+        "statement": "package_extract_file(\"vbmeta_vendor.img\", \"/dev/block/by-name/vbmeta_vendor_a\");"
+      },
+      {
+        "line": 55,
+        "statement": "package_extract_file(\"vbmeta_system.img\", \"/dev/block/by-name/vbmeta_system_b\");"
+      },
+      {
+        "line": 56,
+        "statement": "package_extract_file(\"vbmeta.img\", \"/dev/block/by-name/vbmeta_b\");"
+      },
+      {
+        "line": 57,
+        "statement": "package_extract_file(\"vbmeta_vendor.img\", \"/dev/block/by-name/vbmeta_vendor_b\");"
+      }
+    ]
+  }
+}

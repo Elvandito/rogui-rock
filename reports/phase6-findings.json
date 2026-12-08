@@ -1,0 +1,67 @@
+[
+  {
+    "id": "MOD-001",
+    "component": "adb_enable.zip (ADB debugging fix module)",
+    "severity": "critical",
+    "status": "FAIL",
+    "evidence": [
+      "input/adb_enable.zip:system.prop",
+      "input/adb_enable.zip:sepolicy.rule",
+      "input/adb_enable.zip:README.md",
+      "reports/phase6-summary.json"
+    ],
+    "finding": "adb_enable.zip (SHA-256 f431cff8...11ba9fb8) sets service.adb.tcp.port=7777, ro.secure=0, ro.adb.secure=0, ro.debuggable=1, service.adb.root=1, and persist.adb.notify=0 via resetprop, and injects 'allow su * * *' and 'allow adbd su process dyntransition' via sepolicy.rule. This exposes silent, unauthenticated root ADB over Wi-Fi TCP port 7777 on any network, duplicates boot.img's /adb_debug.prop, and overrides Android's native USB debugging controls.",
+    "proposed_fix": "Reject adb_enable.zip for production use. Instead, remove conflicting persist.sys.usb.config=none overrides in vendor/odm build.prop and restore ro.adb.secure=1 so Android's native Developer Options USB Debugging toggle + RSA host authorization work safely over USB only.",
+    "validation": "Offline module/prop/sepolicy inspection verifying no TCP ADB port exposure and ro.adb.secure=1.",
+    "runtime_validation_required": true,
+    "limitations": "USB host enumeration and RSA authorization dialog require physical USB connection testing."
+  },
+  {
+    "id": "ROOT-001",
+    "component": "KernelSU Next LKM (boot.img) & KernelSU-Next-Spoofed.apk",
+    "severity": "medium",
+    "status": "FAIL",
+    "evidence": [
+      "extracted/boot/ramdisk/kernelsu.ko",
+      "extracted/boot/ramdisk/ksu_config",
+      "extracted/boot/ramdisk/adb_debug.prop",
+      "input/KernelSU-Next-Spoofed.apk"
+    ],
+    "finding": "boot.img runs stock Google GKI 5.10.198-android12-9 (CONFIG_KSU not set, CONFIG_KPROBES=y, CONFIG_MODVERSIONS=y) with LKM ksuinit + kernelsu.ko (g1a879d6a866f, vermagic 5.10.252-dirty) and ksu_config='allow_shell=1 bundled=1', paired with /force_debuggable + /adb_debug.prop (ro.adb.secure=0). KernelSU-Next-Spoofed.apk (v3.4.0-spoofed, yhaxhr.birgvn.bmwbne, SHA-256 84558aca...1f0e602b) is a user-installed manager APK.",
+    "proposed_fix": "Document exact LKM install/uninstall path (stock boot.img restores non-rooted state) and tighten ro.adb.secure=1 when repacking boot.img so allow_shell=1 cannot be abused over unauthenticated USB.",
+    "validation": "Offline ramdisk CPIO, ksu_config, and APK manifest audit.",
+    "runtime_validation_required": true,
+    "limitations": "kernelsu.ko manager crown handshake with yhaxhr.birgvn.bmwbne and module mounting require physical boot."
+  },
+  {
+    "id": "BOOT-004",
+    "component": "OrangeFox_R12-Unofficial-rock.img vs ROM vendor_boot.img",
+    "severity": "info",
+    "status": "PASS",
+    "evidence": [
+      "input/OrangeFox_R12-Unofficial-rock.img",
+      "extracted/images/vendor_boot.img",
+      "reports/phase6-summary.json"
+    ],
+    "finding": "OrangeFox_R12-Unofficial-rock.img (SHA-256 5e150208...13dcf993) is the exact base image used to build the ROM's vendor_boot.img (identical 50,595,398 B vendor_ramdisk and 197,217 B DTB); the ROM's vendor_boot.img differs only by appending 'androidboot.selinux=permissive' to cmdline.",
+    "proposed_fix": "Document that flashing OrangeFox_R12-Unofficial-rock.img after flashing the ROM would remove 'androidboot.selinux=permissive' from vendor_boot cmdline (triggering SELINUX-001/002 failures unless SELinux patches are applied first).",
+    "validation": "Offline VNDRBOOT v4 header, ramdisk/DTB size, and cmdline comparison.",
+    "runtime_validation_required": true,
+    "limitations": "OrangeFox R12 UI/touch/decryption behavior on physical hardware is runtime-only."
+  },
+  {
+    "id": "MOD-002",
+    "component": "DT2W fix module (not yet supplied in input/)",
+    "severity": "medium",
+    "status": "BLOCKED",
+    "evidence": [
+      "input/README.md",
+      "reports/root-module-audit.csv"
+    ],
+    "finding": "The separate DT2W fix module referenced in PLAN.md has not been supplied in input/, so its boot triggers, wakelock behavior, and uninstall cleanliness cannot be audited yet.",
+    "proposed_fix": "Audit the DT2W module archive once supplied in input/ and verify it targets /dev/xiaomi-touch or vendor.xiaomi.hardware.touchfeature@1.0-service cleanly without holding persistent wakelocks.",
+    "validation": "Pending input archive.",
+    "runtime_validation_required": true,
+    "limitations": "Static audit blocked until DT2W module file is provided."
+  }
+]
