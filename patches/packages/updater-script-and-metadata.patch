@@ -6,7 +6,7 @@
  apply_patch_space(52776960) || abort("E3006: Not enough free space on /cache to apply patches.");
  ui_print("Update operation Start");
  
-@@ -43,19 +45,19 @@
+@@ -43,18 +45,18 @@
  # --- End patching dynamic partitions ---
  
  ui_print("Installing Boot");
@@ -37,8 +37,10 @@
  ui_print("Installed ");
 --- a/META-INF/com/android/metadata
 +++ b/META-INF/com/android/metadata
-@@ -2,10 +2,9 @@
- ota-required-cache=0                       
+@@ -1,11 +1,10 @@
+ anti-rollback-level=0
+-ota-required-cache=0                       
++ota-required-cache=0
  ota-type=BLOCK
  package-type=full
 -post-build=POCO/stone_p_id/stone:13/TP1A.220624.014/V14.0.5.0.TLUIDXM:user/release-keys

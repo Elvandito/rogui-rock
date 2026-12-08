@@ -1,6 +1,6 @@
 # Static Validation & Offline Test Report — ROGUI 4.0 ROCK PORT
 
-**Generated:** 2026-12-08 08:29:43 UTC  
+**Generated:** 2026-12-08 08:42:00 UTC  
 **Target:** POCO M5 (MediaTek MT6789, codename `rock`) — Android 14  
 **Notice:** **Not physically tested; no connected device was used.** A static `PASS` confirms only the checked offline condition and does not certify boot or hardware operation.
 
@@ -16,7 +16,7 @@
 | `CHK-06` | Privapp-permissions allowlist & APK inventory | `PASS` | apks_parsed=322, privapp_allowlist_violations=0 |
 | `CHK-07` | Patch diff hygiene & zero ADB/fastboot guardrail | `PASS` | patch_files=9, malformed_patches=[], forbidden_device_cmds=[] |
 | `CHK-08` | Findings JSON schema & VoLTE discipline | `PASS` | aggregated_findings=40, schema_errors=[] |
-| `CHK-09` | Automated pytest offline unit & guardrail suite | `PASS` | 13 passed in 2.17s |
+| `CHK-09` | Automated pytest offline unit & guardrail suite | `PASS` | 13 passed in 2.58s |
 
 ## 2. Aggregated Findings Ledger (`reports/all-findings.json`)
 

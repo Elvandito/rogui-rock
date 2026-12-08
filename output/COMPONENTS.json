@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T08:29:02.481325+00:00",
+  "generated_at_utc": "2026-12-08T08:41:38.659693+00:00",
   "project": "ROGUI 4.0 ROCK PORT \u2014 Offline Audit & Improvement Release Bundle",
   "target_device": "POCO M5 / Redmi 11 Prime 4G (MT6789, rock / rock_p / stone_p)",
   "android_version": "14 (UP1A.231005.007)",
@@ -41,8 +41,8 @@
   "patches": [
     {
       "path": "patches/framework/system_fod_and_buildprop.patch",
-      "size_bytes": 1710,
-      "sha256": "65434c474560df14b2d9afe300bb0b67703d55a6334af811508d930e789d1374",
+      "size_bytes": 1787,
+      "sha256": "eba13f889f24e96b2f5621825c5a910aabfa748f28c2ac8a9776ff85446b1749",
       "crlf_present": false
     },
     {
@@ -53,14 +53,14 @@
     },
     {
       "path": "patches/init/init_mt6789_stop_respawn_loops.patch",
-      "size_bytes": 1817,
-      "sha256": "651e1ca78b171eee5c459609adea8dc446c0a6d503a48c0b9c577c6d9f4d6b6b",
+      "size_bytes": 2053,
+      "sha256": "7c10174e00a6758aae547a7b87e44e447672b9431bdaa7aa08f37daaee884689",
       "crlf_present": false
     },
     {
       "path": "patches/overlays/product_camera_and_overlay_plan.patch",
-      "size_bytes": 417,
-      "sha256": "529cc6b5f1b0a15cf404834ca6be7394a39941b535316594384ee8a193b1c644",
+      "size_bytes": 450,
+      "sha256": "40c6da75871a3ef623fc156179a6e7048575f59aec06543b39c3399f001f924c",
       "crlf_present": false
     },
     {
@@ -77,8 +77,8 @@
     },
     {
       "path": "patches/packages/updater-script-and-metadata.patch",
-      "size_bytes": 3386,
-      "sha256": "358b40cb5d2f51c5d7984a0bb5f16c7740cdc612c03fcb55b562c982ce817aa2",
+      "size_bytes": 3432,
+      "sha256": "1fceeec888d81c52fcb81aa4cca701c302d3762379eaa1d10086cfedd6c5261c",
       "crlf_present": false
     },
     {
@@ -89,14 +89,14 @@
     },
     {
       "path": "patches/sepolicy/vendor_file_contexts.patch",
-      "size_bytes": 15324,
-      "sha256": "26cebf74c713e991ec35be05fd5136a97619d25fec4efe07cab7c91669a62490",
-      "crlf_present": true
+      "size_bytes": 15150,
+      "sha256": "efeaaf47855edcbdd848cbe1adc1a9ea178d280c56211eb909fa640259adcf16",
+      "crlf_present": false
     },
     {
       "path": "patches/vendor/vendor_sku_and_codename_fixes.patch",
-      "size_bytes": 1890,
-      "sha256": "9ac73f53f5ddb55a873ea96daa2a464c345ed3b7296023b0916827025767a3c4",
+      "size_bytes": 5643,
+      "sha256": "f9533fcd81dffaa613bb9189483d8e2d9908c7ba8264a9f88ee59efeba10acd0",
       "crlf_present": false
     }
   ],

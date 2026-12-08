@@ -1,15 +1,17 @@
 --- a/system/etc/permissions/asus.hardware.fingerprint_on_display.xml
 +++ b/system/etc/permissions/asus.hardware.fingerprint_on_display.xml
-@@ -1,4 +1,5 @@
+@@ -1,5 +1,6 @@
  <?xml version="1.0" encoding="utf-8"?>
+ 
  <permissions>
 -    <feature name="asus.hardware.fingerprint_on_display" />
-+    <!-- Disabled on POCO M5 (rock): hardware uses side-mounted capacitive FPC/Goodix sensor (ro.hardware.fp.sideCap=true) -->
++    <!-- Disabled on POCO M5 (rock): side-mounted capacitive sensor -->
 +    <unavailable-feature name="asus.hardware.fingerprint_on_display" />
  </permissions>
+\ No newline at end of file
 --- a/system/build.prop
 +++ b/system/build.prop
-@@ -46,18 +46,18 @@
+@@ -46,17 +46,17 @@
  ro.build.host=android-RS720-E10-RS12E
  ro.build.tags=release-keys
  ro.build.flavor=sys_mssi_64_ww_armv82-user
@@ -31,5 +33,7 @@
  ro.build.epad.project=
  ro.product.locale.region=
 -[buildinfo.sh] SOFTWARE_VERSION=34_0804_1204_107
-+# [buildinfo.sh] SOFTWARE_VERSION=34_0804_107
++# [buildinfo.sh] SOFTWARE_VERSION=34_0804_1204_107
  ro.build.software.version=34_0804_1204_107
+ ro.vendor.build.software.version=34_0804_1204_107
+ ro.vendor.build.asus.number=34.0804.1204.107

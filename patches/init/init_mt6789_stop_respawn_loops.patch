@@ -1,20 +1,19 @@
 --- a/vendor/etc/init/hw/init.mt6789.rc
 +++ b/vendor/etc/init/hw/init.mt6789.rc
-@@ -1116,13 +1116,6 @@
-     disabled
-     oneshot
+@@ -1116,11 +1116,7 @@
+     write /dev/gauge/FG_daemon_log_level 7
  
+ # add loghidl client
 -service loghidlsysservice /system/bin/loghidlsysservice
 -    class main
 -    user root
 -    group system
 -    disabled
--    oneshot
--
++# Disabled duplicate stale loghidlsysservice (valid service is in /system_ext/etc/init/loghidlsysservice.rc)
+ 
+ # add meta_tst for ATM
  service meta_tst /vendor/bin/meta_tst
-     class core
-     user root
-@@ -1290,19 +1283,10 @@
+@@ -1290,19 +1286,16 @@
      disabled
  
  #L19A code for HQ-194194 by zhouhaitao at 20220516 start
@@ -31,26 +30,36 @@
 -
 -on property:init.svc.surfaceflinger=restarting
 -     stop displayfeature
-+# Disabled in ROGUI port: /system/bin/displayfeature (MIUI system daemon) does not exist;
-+# leaving it active causes continuous init respawn failures when surfaceflinger is running.
-+# Vendor displayfeature-hal-1-0 (/vendor/bin/hw/vendor.xiaomi.hardware.displayfeature@1.0-service)
-+# remains active.
++# Disabled missing MIUI /system/bin/displayfeature respawn loop (vendor displayfeature-hal-1-0 remains active)
++
++# on property:init.svc.surfaceflinger=stopped
++#      stop displayfeature
++
++# on property:init.svc.surfaceflinger=running
++#      start displayfeature
++
++# on property:init.svc.surfaceflinger=restarting
++#      stop displayfeature
  #L19A code for HQ-194194 by zhouhaitao at 20220516 end
  
  #L19A code for HQ-192464 by liwen at 2022.4.15
 --- a/vendor/etc/init/hw/init.connectivity.common.rc
 +++ b/vendor/etc/init/hw/init.connectivity.common.rc
-@@ -51,9 +51,10 @@
-     user gps
-     group gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock
+@@ -51,11 +51,12 @@
+     socket mnld stream 660 gps system
  
+ # GPS Debug Process
 -service lbs_dbg /system/bin/lbs_dbg
 -    class main
 -    user shell
 -    group log system gps inet misc sdcard_rw sdcard_r media_rw radio
-+# Disabled in Android 14 mssi port: /system/bin/lbs_dbg is superseded by
-+# /system_ext/bin/lbs_dbg_ext (/system_ext/etc/init/init.lbs_dbg.rc).
-+#service lbs_dbg /system/bin/lbs_dbg
-+#    class main
-+#    user shell
-+#    group log system gps inet misc sdcard_rw sdcard_r media_rw radio
+-    socket lbs_dbg stream 660 gps system
++# Disabled missing /system/bin/lbs_dbg (superseded by /system_ext/bin/lbs_dbg_ext)
++# service lbs_dbg /system/bin/lbs_dbg
++#     class main
++#     user shell
++#     group log system gps inet misc sdcard_rw sdcard_r media_rw radio
++#     socket lbs_dbg stream 660 gps system
+ 
+ on property:persist.vendor.em.dy.debug=1
+     stop lbs_dbg

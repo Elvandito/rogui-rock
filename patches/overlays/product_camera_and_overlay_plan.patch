@@ -8,3 +8,4 @@
 +ro.com.google.lens.oem_camera_package=com.transsion.camera
  ro.com.google.ime.config_file=/product/etc/gboardconfig-normal-screen.rc
  ro.setupwizard.rotation_locked=true
+ setupwizard.theme=glif_v3_light

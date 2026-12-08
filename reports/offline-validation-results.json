@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T08:29:43.060897+00:00",
+  "generated_at_utc": "2026-12-08T08:42:00.099882+00:00",
   "offline_only": true,
   "device_tested": false,
   "checks": [
@@ -55,7 +55,7 @@
       "id": "CHK-09",
       "name": "Automated pytest offline unit & guardrail suite",
       "status": "PASS",
-      "detail": "13 passed in 2.17s"
+      "detail": "13 passed in 2.58s"
     }
   ],
   "findings_count": 40
